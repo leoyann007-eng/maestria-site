@@ -30,4 +30,11 @@ npx serve .
 
 ## En ligne
 
-Hébergé sur Netlify : https://maestriaci.netlify.app (version cacao : https://cacao--maestriaci.netlify.app).
+Hébergé sur Netlify, relié à ce dépôt : chaque modification poussée sur `main` est publiée automatiquement.
+
+- Version officielle (noir et or) : https://maestriaci.netlify.app, depuis `main`
+- Version alternative (cacao) : https://cacao--maestriaci.netlify.app, depuis la branche `cacao`
+
+La branche `cacao` doit rester identique à `main` : après chaque mise à jour, pousser aussi `git push origin main:cacao`. On ne la modifie jamais séparément. La palette est choisie d'après l'adresse du site (`js/data.js`).
+
+Le site n'est pas référencé par les moteurs de recherche (`netlify.toml` et `robots.txt`) tant qu'il est en validation.

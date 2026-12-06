@@ -1,0 +1,10 @@
+# Site statique : aucune compilation, on publie le dossier tel quel.
+[build]
+  publish = "."
+
+# Site en cours de validation : non référencé par les moteurs de recherche.
+# Supprimer ce bloc et robots.txt à la mise en ligne définitive.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
