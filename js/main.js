@@ -13,6 +13,7 @@
 
   const links = [
     ["cabinet", "cabinet.html", "Le cabinet"],
+    ["fondatrice", "fondatrice.html", "La fondatrice"],
     ["formations", "formations.html", "Formations"],
     ["conseil", "conseil.html", "Conseil & accompagnement"],
     ["contact", "contact.html", "Contact"]
@@ -54,6 +55,7 @@
           <p class="footer__motto">Transformer les personnes.<br>Élever les organisations.<br>Faire grandir la société.</p></div>
         <div><h4>Le cabinet</h4><ul>
           <li><a href="cabinet.html">Vision et valeurs</a></li>
+          <li><a href="fondatrice.html">La fondatrice</a></li>
           <li><a href="cabinet.html#methode">Notre méthode</a></li></ul></div>
         <div><h4>Offres</h4><ul>
           ${D.poles.map(p => `<li><a href="formations.html#pole-${p.id}">${p.court}</a></li>`).join("")}
