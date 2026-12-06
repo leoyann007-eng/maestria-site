@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperçu 2 — Catalogue des formations — MAESTRIA</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+  <!-- APERÇU 2 : M « Galerie des pôles » et N « Index », avec une fiche programme plein écran. Styles locaux. -->
+  <style>
+    :root { --rule-dark: color-mix(in srgb, var(--c-light) 18%, var(--c-dark)); --eo: cubic-bezier(.16, 1, .3, 1); }
+    [data-v] { display: none; }
+    body[data-show="M"] [data-v="M"], body[data-show="N"] [data-v="N"] { display: block; }
+
+    /* Chiffres clés sous le bandeau */
+    .facts { background: var(--ink); color: var(--paper); }
+    .facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .facts div { padding: 26px 24px 26px 0; border-right: 1px solid var(--rule-dark); }
+    .facts div + div { padding-left: 28px; }
+    .facts div:last-child { border-right: 0; }
+    .facts b { display: block; font: 800 clamp(26px, 2.6vw, 36px)/1 var(--head); color: var(--c-accent); letter-spacing: -.02em; }
+    .facts span { font-size: 14px; color: var(--on-dark); }
+
+    /* =========== M · GALERIE DES PÔLES (au défilement) =========== */
+    .gal { position: relative; background: var(--ink); }
+    .motion .gal.is-live { height: 560vh; }
+    .gal__pin { overflow: hidden; }
+    .motion .gal.is-live .gal__pin { position: sticky; top: var(--mast-h, 118px); height: calc(100vh - var(--mast-h, 118px)); }
+    .gal__track { display: flex; flex-direction: column; }
+    .motion .gal.is-live .gal__track { flex-direction: row; width: 500%; height: 100%; transform: translate3d(calc(var(--x, 0) * -20%), 0, 0); will-change: transform; }
+    .motion .gal.is-live .gal__panel { flex: 0 0 20%; height: 100%; }
+    .gal__panel { position: relative; flex: none; color: var(--paper); display: flex; align-items: center; overflow: hidden; padding: 64px 0; }
+    .gal__panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 1.08; transition: scale 1.6s var(--eo); }
+    .gal__panel.on > img { scale: 1; }
+    .gal__panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--c-dark) 96%, transparent) 0 46%, color-mix(in srgb, var(--c-dark) 55%, transparent) 72%, color-mix(in srgb, var(--c-dark) 25%, transparent)); }
+    .gal__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; }
+    .gal__num { font: 800 clamp(90px, 11vw, 168px)/.8 var(--head); color: var(--c-accent); letter-spacing: -.05em; display: block; margin-bottom: 22px; }
+    .gal__panel .sc { color: var(--c-accent); }
+    .gal__panel h2 { font-size: clamp(30px, 3.6vw, 50px); font-weight: 800; margin: 10px 0 16px; max-width: 15ch; }
+    .gal__panel p.intro { color: var(--on-dark); max-width: 46ch; }
+    .gal__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule-dark); }
+    .gal__list button { width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule-dark); color: var(--paper); padding: 17px 0; display: grid; grid-template-columns: 1fr auto 22px; gap: 16px; align-items: center; cursor: pointer; font: 700 clamp(16px, 1.35vw, 19px)/1.35 var(--head); transition: color .25s, padding .35s var(--eo); }
+    .gal__list button span { font: 500 13px/1 var(--body); color: var(--on-dark); white-space: nowrap; }
+    .gal__list button i { font-style: normal; color: var(--c-accent); opacity: .5; transition: opacity .25s, translate .3s var(--eo); }
+    .gal__list button:hover { color: var(--c-accent); padding-left: 10px; }
+    .gal__list button:hover i { opacity: 1; translate: 4px 0; }
+    /* Apparition du contenu quand le panneau arrive */
+    .motion .gal.is-live .gal__in > * { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .9s var(--eo); }
+    .motion .gal.is-live .gal__panel.on .gal__in > * { opacity: 1; transform: none; }
+    .motion .gal.is-live .gal__panel.on .gal__in > :last-child { transition-delay: .12s; }
+    .gal__hud { display: none; }
+    .motion .gal.is-live .gal__hud { display: flex; position: absolute; z-index: 3; left: 0; right: 0; bottom: 28px; pointer-events: none; }
+    .gal__hud .wrap { display: flex; align-items: center; gap: 22px; }
+    .gal__count { font: 800 14px/1 var(--body); letter-spacing: .14em; color: var(--paper); }
+    .gal__count b { color: var(--c-accent); }
+    .gal__bar { flex: 1; height: 2px; background: var(--rule-dark); position: relative; max-width: 320px; }
+    .gal__bar::after { content: ""; position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
+    .gal__dots { display: flex; gap: 8px; margin-left: auto; pointer-events: auto; }
+    .gal__dots button { border: 1.5px solid var(--rule-dark); background: none; color: var(--on-dark); font: 700 12px/1 var(--body); padding: 8px 12px; border-radius: 40px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+    .gal__dots button[aria-current="true"] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-dark); }
+
+    /* =========== N · INDEX TYPOGRAPHIQUE =========== */
+    .idx { padding: var(--sec, 104px) 0; }
+    .idx__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-bottom: 48px; }
+    .idx__head h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; max-width: 18ch; }
+    .idx__filter { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+    .idx__filter button { background: none; border: 0; padding: 6px 0; font: 700 15px/1 var(--body); color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: color .25s, border-color .25s; }
+    .idx__filter button:hover { color: var(--ink); }
+    .idx__filter button[aria-pressed="true"] { color: var(--ink); border-color: var(--c-accent); }
+    .idx__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 56px; align-items: start; }
+    .idx__grp + .idx__grp { margin-top: 44px; }
+    .idx__grp > p { display: flex; align-items: center; gap: 14px; color: var(--accent-ink); margin-bottom: 6px; }
+    .idx__grp > p::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+    .idx__it { width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 18px 0; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline; cursor: pointer; color: var(--ink); transition: opacity .35s, color .25s; }
+    .idx__it b { font: 700 clamp(22px, 2.3vw, 32px)/1.15 var(--head); letter-spacing: -.02em; transition: translate .45s var(--eo); }
+    .idx__it span { font-size: 14px; color: var(--muted); white-space: nowrap; }
+    .idx__it small { display: none; }
+    @media (hover: hover) {
+      .idx__list:hover .idx__it { opacity: .32; }
+      .idx__list .idx__it:hover, .idx__list .idx__it:focus-visible { opacity: 1; }
+    }
+    .idx__it:hover b, .idx__it:focus-visible b { translate: 12px 0; color: var(--accent-ink); }
+    .idx__prev { position: sticky; top: calc(var(--mast-h, 118px) + 32px); }
+    .idx__frame { position: relative; aspect-ratio: 4 / 5; max-height: calc(100vh - var(--mast-h, 118px) - 80px); width: 100%; border-radius: var(--r, 4px); overflow: hidden; background: var(--ink); color: var(--paper); }
+    .idx__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.06; transition: opacity .6s ease, scale 1.4s var(--eo); }
+    .idx__frame img.on { opacity: 1; scale: 1; }
+    .idx__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--c-dark) 94%, transparent) 18%, transparent 70%); }
+    .idx__cap { position: absolute; z-index: 1; left: 26px; right: 26px; bottom: 26px; }
+    .idx__cap .sc { color: var(--c-accent); }
+    .idx__cap q { display: block; quotes: "« " " »"; font: 800 clamp(19px, 1.7vw, 24px)/1.3 var(--head); letter-spacing: -.015em; margin-top: 10px; }
+    .idx__cap > * { animation: capIn .5s var(--eo) both; }
+    @keyframes capIn { from { opacity: 0; transform: translateY(10px); } }
+
+    /* =========== FICHE PROGRAMME PLEIN ÉCRAN =========== */
+    .prog { position: fixed; inset: 0; z-index: 100; background: var(--paper); overflow-y: auto; overscroll-behavior: contain; visibility: hidden; transform: translateY(40px); opacity: 0; transition: opacity .35s ease, transform .6s var(--eo), visibility 0s .6s; }
+    .prog.open { visibility: visible; transform: none; opacity: 1; transition: opacity .35s ease, transform .6s var(--eo); }
+    .prog__hero { position: relative; min-height: 58vh; display: flex; align-items: flex-end; color: var(--paper); padding: 110px 0 56px; }
+    .prog__hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .prog__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--c-dark) 94%, transparent) 30%, color-mix(in srgb, var(--c-dark) 45%, transparent)); }
+    .prog__hero .wrap { position: relative; z-index: 1; }
+    .prog__top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; }
+    .prog__top .wrap { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    .prog__crumb { color: var(--on-dark); font-size: 14px; } .prog__crumb b { color: var(--c-accent); font-weight: 700; }
+    .prog__x { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid var(--rule-dark); background: color-mix(in srgb, var(--c-dark) 40%, transparent); color: var(--paper); border-radius: 40px; padding: 10px 16px; font: 700 14px/1 var(--body); cursor: pointer; }
+    .prog__x:hover { border-color: var(--c-accent); }
+    .prog__hero h1 { font-size: clamp(34px, 4.6vw, 64px); font-weight: 800; max-width: 18ch; margin: 14px 0 18px; letter-spacing: -.03em; }
+    .prog__hero q { quotes: "« " " »"; display: block; font: 500 italic clamp(18px, 1.6vw, 22px)/1.45 var(--body); color: var(--on-dark); max-width: 48ch; }
+    .prog__hero .sc { color: var(--c-accent); }
+    .prog__body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 72px; padding: 72px 0 96px; align-items: start; }
+    .prog__main h2 { font: 700 12px/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 14px; }
+    .prog__main section + section { margin-top: 52px; }
+    .prog__fin { font: 700 clamp(20px, 1.9vw, 26px)/1.4 var(--head); letter-spacing: -.015em; }
+    .prog__seq { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+    .prog__seq li { counter-increment: s; display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 20px 0; border-top: 1px solid var(--rule); font-size: 17px; }
+    .prog__seq li:last-child { border-bottom: 1px solid var(--rule); }
+    .prog__seq li::before { content: counter(s, decimal-leading-zero); font: 800 26px/1 var(--head); color: color-mix(in srgb, var(--c-accent) 70%, var(--c-light)); letter-spacing: -.03em; }
+    .prog__two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .prog__two ul { margin: 0; padding: 0; list-style: none; }
+    .prog__two li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--rule); position: relative; font-size: 15.5px; }
+    .prog__two li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--c-accent); }
+    .prog__note { padding: 20px 22px; background: var(--sand); border-left: 3px solid var(--c-accent); font-size: 15.5px; }
+    .prog__aside { position: sticky; top: 32px; background: var(--ink); color: var(--paper); border-radius: var(--r, 4px); padding: 32px 28px; }
+    .prog__aside dl { margin: 0 0 26px; }
+    .prog__aside dt { font: 700 11.5px/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--c-accent); }
+    .prog__aside dd { margin: 6px 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--rule-dark); font-size: 15px; color: var(--on-dark); }
+    .prog__aside dd b { display: block; font: 800 24px/1.1 var(--head); color: var(--paper); }
+    .prog__aside .btn { width: 100%; justify-content: center; }
+    .prog__aside .btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+    .prog__aside small { display: block; margin-top: 14px; color: var(--on-dark); font-size: 13px; }
+    .prog__nav { border-top: 1px solid var(--rule); }
+    .prog__nav .wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    .prog__nav button { background: none; border: 0; text-align: left; padding: 36px 0; cursor: pointer; color: var(--ink); display: grid; gap: 8px; transition: color .25s; }
+    .prog__nav button + button { text-align: right; border-left: 1px solid var(--rule); padding-left: 32px; }
+    .prog__nav span { font: 700 12px/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .prog__nav b { font: 700 clamp(18px, 1.8vw, 24px)/1.25 var(--head); letter-spacing: -.015em; }
+    .prog__nav button:hover b { color: var(--accent-ink); }
+    .prog.open .prog__hero .wrap > * { animation: capIn .8s var(--eo) both; }
+    .prog.open .prog__hero .wrap > :nth-child(2) { animation-delay: .08s; }
+    .prog.open .prog__hero .wrap > :nth-child(3) { animation-delay: .16s; }
+
+    /* Bascule d'aperçu */
+    .switch { position: fixed; z-index: 90; right: 20px; top: calc(var(--mast-h, 118px) + 16px); display: flex; gap: 4px; padding: 5px; background: var(--ink); border-radius: 40px; box-shadow: var(--shadow); }
+    .switch span { color: var(--on-dark); font: 700 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 0 8px 0 10px; align-self: center; }
+    .switch button { border: 0; background: none; color: var(--paper); font: 700 13px/1 var(--body); padding: 10px 14px; border-radius: 40px; cursor: pointer; white-space: nowrap; }
+    .switch button[aria-pressed="true"] { background: var(--c-accent); color: var(--c-dark); }
+
+    @media (max-width: 900px) {
+      .facts .wrap { grid-template-columns: 1fr 1fr; }
+      .facts div { padding: 18px 12px 18px 0 !important; border-right: 0; border-bottom: 1px solid var(--rule-dark); }
+      .gal__in, .idx__grid, .prog__body, .prog__two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .gal__panel { min-height: 0; padding: 72px 0; }
+      .gal__panel::after { background: color-mix(in srgb, var(--c-dark) 86%, transparent); }
+      .gal__num { font-size: 84px; margin-bottom: 12px; }
+      .idx__prev { display: none; }
+      .idx__it { grid-template-columns: 1fr; gap: 4px; }
+      .idx__it small { display: block; font-style: italic; color: var(--muted); font-size: 14px; }
+      .idx__it span { order: 3; }
+      .prog__hero { min-height: 70vh; padding-top: 96px; }
+      .prog__aside { position: static; }
+      .prog__nav .wrap { grid-template-columns: 1fr; }
+      .prog__nav button + button { text-align: left; border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; }
+      .switch { top: auto; right: 50%; bottom: 16px; translate: 50% 0; }
+    }
+  </style>
+</head>
+<body data-page="formations" data-show="M">
+  <div data-header></div>
+
+  <main id="contenu">
+    <header class="page-head">
+      <img class="page-head__bg" src="https://images.unsplash.com/photo-1653565684985-0b1a64cf7afc?auto=format&fit=crop&w=1800&q=70" alt="">
+      <div class="wrap">
+        <p class="crumb sc"><a href="index.html">Accueil</a><span>/</span><span>Formations</span></p>
+        <h1>Le répertoire <em>des formations.</em></h1>
+        <p>Vingt-deux formations autonomes, réparties en cinq pôles. Chacune peut être commandée seule. Les durées sont des repères, ajustés au niveau des participants, au secteur et à vos objectifs.</p>
+      </div>
+    </header>
+    <div class="facts"><div class="wrap">
+      <div><b>22</b><span>formations autonomes</span></div>
+      <div><b>5</b><span>pôles d’expertise</span></div>
+      <div><b>1 à 2 j</b><span>par formation</span></div>
+      <div><b>Inter · Intra</b><span>en entreprise ou en session</span></div>
+    </div></div>
+
+    <!-- M · Galerie des pôles -->
+    <section class="gal" data-v="M" data-gal aria-label="Les cinq pôles de formation">
+      <div class="gal__pin"><div class="gal__track" data-gal-track></div>
+        <div class="gal__hud"><div class="wrap"><p class="gal__count" data-gal-count><b>01</b> / 05</p><span class="gal__bar" data-gal-bar></span><nav class="gal__dots" data-gal-dots aria-label="Aller au pôle"></nav></div></div>
+      </div>
+    </section>
+
+    <!-- N · Index -->
+    <section class="idx" data-v="N" aria-labelledby="idx-t">
+      <div class="wrap">
+        <div class="idx__head">
+          <div><p class="eyebrow">Le catalogue</p><h2 id="idx-t">Vingt-deux formations, une seule exigence.</h2></div>
+          <nav class="idx__filter" data-idx-filter aria-label="Filtrer par pôle"></nav>
+        </div>
+        <div class="idx__grid">
+          <div class="idx__list" data-idx-list></div>
+          <aside class="idx__prev" aria-hidden="true"><div class="idx__frame" data-idx-frame><div class="idx__cap" data-idx-cap></div></div></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <img class="cta__bg" src="https://images.unsplash.com/photo-1675179181126-ccb9633ce790?auto=format&fit=crop&w=1800&q=70" alt="">
+      <div class="wrap">
+        <h2>Un besoin précis ? <em>Composons votre programme.</em></h2>
+        <div class="coda__row"><p>Nous combinons les formations, adaptons les durées et intégrons un suivi terrain selon vos objectifs.</p>
+          <a class="btn" href="contact.html">Demander une proposition <span class="arr">→</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fiche programme -->
+  <div class="prog" data-prog role="dialog" aria-modal="true" aria-labelledby="prog-t" aria-hidden="true"></div>
+
+  <div class="switch" role="group" aria-label="Choisir l’aperçu"><span>Aperçu</span>
+    <button type="button" data-sw="M" aria-pressed="true">M · Galerie</button>
+    <button type="button" data-sw="N" aria-pressed="false">N · Index</button>
+  </div>
+
+  <div data-footer></div>
+  <script src="js/data.js?v=4"></script>
+  <script>
+  (() => {
+    const D = window.MAESTRIA, F = D.formations, P = D.poles;
+    const pole = id => P.find(p => p.id === id);
+    const byCode = c => F.find(f => f.code === c);
+    const inPole = id => F.filter(f => f.pole === id);
+    const li = a => a.map(x => `<li>${x}</li>`).join("");
+    const motion = document.documentElement.classList.contains("motion");
+    const narrow = matchMedia("(max-width: 900px)");
+
+    /* ---------- M · Galerie ---------- */
+    const gal = document.querySelector("[data-gal]"), track = document.querySelector("[data-gal-track]");
+    track.innerHTML = P.map((p, i) => `<article class="gal__panel${i ? "" : " on"}" data-panel="${i}">
+      <img src="${D.photo(p.photo, 1800)}" alt="" ${i ? 'loading="lazy"' : ""}>
+      <div class="wrap gal__in">
+        <div><span class="gal__num" aria-hidden="true">${p.id}</span><p class="sc">Pôle ${p.id} · ${inPole(p.id).length} formations</p><h2>${p.nom}</h2><p class="intro">${p.intro}</p></div>
+        <ul class="gal__list">${inPole(p.id).map(f => `<li><button type="button" data-open="${f.code}">${f.titre}<span>${f.duree}</span><i aria-hidden="true">→</i></button></li>`).join("")}</ul>
+      </div></article>`).join("");
+    const dots = document.querySelector("[data-gal-dots]");
+    dots.innerHTML = P.map((p, i) => `<button type="button" data-go="${i}" aria-current="${!i}">${p.court}</button>`).join("");
+    let cur = 0;
+    const live = () => motion && !narrow.matches;
+    function galMode() { gal.classList.toggle("is-live", live()); galScroll(); }
+    /* Les panneaux marquent une pause, puis glissent : on lit tranquillement chaque pôle */
+    function galScroll() {
+      if (!gal.classList.contains("is-live") || document.body.dataset.show !== "M") return;
+      const r = gal.getBoundingClientRect(), run = gal.offsetHeight - (innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mast-h")) || 118));
+      const p = Math.min(1, Math.max(0, -r.top / run)), s = p * 4, k = Math.min(3, Math.floor(s)), f = s - k;
+      const t = Math.min(1, Math.max(0, (f - .45) / .55)), e = t * t * (3 - 2 * t);
+      const x = p >= 1 ? 4 : k + e;
+      track.style.setProperty("--x", x.toFixed(4));
+      gal.querySelector("[data-gal-bar]").style.setProperty("--p", p.toFixed(4));
+      const n = Math.round(x);
+      if (n !== cur) {
+        cur = n;
+        track.querySelectorAll("[data-panel]").forEach((el, i) => el.classList.toggle("on", i === n));
+        dots.querySelectorAll("[data-go]").forEach((b, i) => b.setAttribute("aria-current", i === n));
+        gal.querySelector("[data-gal-count]").innerHTML = `<b>0${n + 1}</b> / 05`;
+      }
+    }
+    dots.addEventListener("click", e => {
+      const b = e.target.closest("[data-go]"); if (!b) return;
+      const mast = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mast-h")) || 118;
+      const run = gal.offsetHeight - (innerHeight - mast), i = +b.dataset.go;
+      scrollTo({ top: gal.getBoundingClientRect().top + scrollY + run * (i / 4) - (i ? run * .02 : 0), behavior: "smooth" });
+    });
+    addEventListener("scroll", () => requestAnimationFrame(galScroll), { passive: true });
+    addEventListener("resize", galMode);
+    galMode();
+
+    /* ---------- N · Index ---------- */
+    const filt = document.querySelector("[data-idx-filter]"), list = document.querySelector("[data-idx-list]");
+    const frame = document.querySelector("[data-idx-frame]"), cap = document.querySelector("[data-idx-cap]");
+    filt.innerHTML = `<button type="button" data-pf="all" aria-pressed="true">Tous</button>` + P.map(p => `<button type="button" data-pf="${p.id}" aria-pressed="false">${p.court}</button>`).join("");
+    list.innerHTML = P.map(p => `<div class="idx__grp" data-grp="${p.id}"><p class="sc">Pôle ${p.id} · ${p.nom}</p>
+      ${inPole(p.id).map(f => `<button type="button" class="idx__it" data-open="${f.code}" data-prev="${f.code}"><b>${f.titre}</b><small>« ${f.citation} »</small><span>${f.duree}</span></button>`).join("")}</div>`).join("");
+    frame.insertAdjacentHTML("afterbegin", P.map((p, i) => `<img src="${D.photo(p.photo, 900)}" alt="" data-fp="${p.id}"${i ? "" : ' class="on"'}>`).join(""));
+    let shown;
+    function preview(code) {
+      if (code === shown) return; shown = code;
+      const f = byCode(code);
+      frame.querySelectorAll("[data-fp]").forEach(i => i.classList.toggle("on", i.dataset.fp === f.pole));
+      cap.innerHTML = `<p class="sc">${pole(f.pole).court} · ${f.duree}</p><q>${f.citation}</q>`;
+    }
+    preview(F[0].code);
+    list.addEventListener("pointerover", e => { const b = e.target.closest("[data-prev]"); if (b) preview(b.dataset.prev); });
+    list.addEventListener("focusin", e => { const b = e.target.closest("[data-prev]"); if (b) preview(b.dataset.prev); });
+    filt.addEventListener("click", e => {
+      const b = e.target.closest("[data-pf]"); if (!b) return;
+      filt.querySelectorAll("[data-pf]").forEach(x => x.setAttribute("aria-pressed", x === b));
+      list.querySelectorAll("[data-grp]").forEach(g => (g.hidden = b.dataset.pf !== "all" && g.dataset.grp !== b.dataset.pf));
+      const first = list.querySelector(".idx__grp:not([hidden]) [data-prev]"); if (first) preview(first.dataset.prev);
+    });
+
+    /* ---------- Fiche programme plein écran ---------- */
+    const prog = document.querySelector("[data-prog]");
+    let back, openCode = null;
+    function render(f) {
+      const i = F.indexOf(f), prev = F[(i - 1 + F.length) % F.length], next = F[(i + 1) % F.length], p = pole(f.pole);
+      prog.innerHTML = `
+        <header class="prog__hero"><img src="${D.photo(p.photo, 1800)}" alt="">
+          <div class="prog__top"><div class="wrap"><p class="prog__crumb">Formations / <b>${p.court}</b></p>
+            <button type="button" class="prog__x" data-close>Fermer <span aria-hidden="true">×</span></button></div></div>
+          <div class="wrap"><p class="sc">Pôle ${p.id} · ${p.nom}</p><h1 id="prog-t">${f.titre}</h1><q>${f.citation}</q></div>
+        </header>
+        <div class="wrap prog__body">
+          <div class="prog__main">
+            <section><h2>Finalité</h2><p class="prog__fin">${f.finalite}</p></section>
+            <section><h2>Contenu et séquences</h2><ol class="prog__seq">${li(f.contenu)}</ol></section>
+            <section class="prog__two"><div><h2>Pédagogie</h2><ul>${li(f.pedagogie || D.pedagogieCommune)}</ul></div>
+              <div><h2>Évaluation des acquis</h2><ul>${li(f.evaluation || D.evaluationCommune)}</ul></div></section>
+            ${f.note ? `<section><h2>Point de vigilance</h2><p class="prog__note">${f.note}</p></section>` : ""}
+          </div>
+          <aside class="prog__aside"><dl>
+            <dt>Durée</dt><dd><b>${f.duree}</b>${f.heures}</dd>
+            <dt>Public</dt><dd>${f.public}</dd>
+            <dt>Format</dt><dd>Inter ou intra-entreprise, contenu adapté après cadrage.</dd></dl>
+            <a class="btn" href="contact.html?formation=${encodeURIComponent(f.code)}">Demander cette formation <span class="arr">→</span></a>
+            <small>Réponse avec une proposition adaptée à votre contexte.</small></aside>
+        </div>
+        <nav class="prog__nav" aria-label="Autres formations"><div class="wrap">
+          <button type="button" data-open="${prev.code}"><span>← Formation précédente</span><b>${prev.titre}</b></button>
+          <button type="button" data-open="${next.code}"><span>Formation suivante →</span><b>${next.titre}</b></button></div></nav>`;
+    }
+    function open(code) {
+      const f = byCode(code); if (!f) return;
+      if (openCode === null) back = document.activeElement;
+      openCode = code; render(f);
+      prog.scrollTop = 0;
+      prog.classList.add("open"); prog.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      history.replaceState(null, "", "#f-" + code.replace(".", "-"));
+      prog.querySelector("[data-close]").focus({ preventScroll: true });
+    }
+    function close() {
+      openCode = null;
+      prog.classList.remove("open"); prog.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      history.replaceState(null, "", location.pathname + location.search);
+      if (back) back.focus({ preventScroll: true });
+    }
+    document.addEventListener("click", e => {
+      const o = e.target.closest("[data-open]"); if (o) { open(o.dataset.open); return; }
+      if (e.target.closest("[data-close]")) close();
+    });
+    addEventListener("keydown", e => { if (e.key === "Escape" && openCode !== null) close(); });
+    const h = location.hash.match(/^#f-(\d)-(\d)$/); if (h) open(`${h[1]}.${h[2]}`);
+
+    /* ---------- Bascule M / N ---------- */
+    const sw = document.querySelector(".switch");
+    sw.addEventListener("click", e => {
+      const b = e.target.closest("[data-sw]"); if (!b) return;
+      document.body.dataset.show = b.dataset.sw;
+      sw.querySelectorAll("[data-sw]").forEach(x => x.setAttribute("aria-pressed", x === b));
+      scrollTo({ top: document.querySelector(".facts").offsetTop, behavior: "instant" });
+      galScroll();
+    });
+  })();
+  </script>
+  <script src="js/main.js?v=5"></script>
+</body>
+</html>

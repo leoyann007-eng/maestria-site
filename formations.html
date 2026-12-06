@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue des formations — MAESTRIA</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta name="description" content="22 formations en culture de service, expérience client, management, développement humain et performance commerciale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/motion-plus.css?v=1">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+  <style>
+    :root { --rule-dark: color-mix(in srgb, var(--c-light) 18%, var(--c-dark)); --eo: cubic-bezier(.16, 1, .3, 1); }
+
+    /* Sous-navigation collante */
+    .subnav { position: sticky; top: var(--mast-h, 118px); z-index: 40; background: var(--surface); box-shadow: 0 1px 0 var(--rule); }
+    .subnav .wrap { display: flex; align-items: center; gap: 24px; height: 52px; }
+    .subnav .sc { color: var(--accent-ink); flex: none; }
+    .subnav nav { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+    .subnav nav a { font: 600 14px/1 var(--body); color: var(--muted); white-space: nowrap; padding: 6px 0; border-bottom: 2px solid transparent; transition: color .25s, border-color .25s; }
+    .subnav nav a:hover { color: var(--ink); border-color: var(--c-accent); }
+    .subnav .cal { flex: none; font: 700 14px/1 var(--body); color: var(--ink); padding-left: 22px; border-left: 1px solid var(--rule); }
+    .subnav .cal:hover { color: var(--accent-ink); }
+
+    /* Bandeau d'ouverture */
+    .hero4 { position: relative; isolation: isolate; color: var(--paper); padding: 96px 0 0; overflow: hidden; }
+    .hero4 > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .hero4::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--c-dark) 95%, transparent) 35%, color-mix(in srgb, var(--c-dark) 60%, transparent)); }
+    .hero4 .eyebrow { color: var(--c-accent); }
+    .hero4 h1 { font-size: clamp(38px, 5vw, 70px); font-weight: 800; letter-spacing: -.035em; max-width: 15ch; line-height: 1.04; }
+    .hero4 h1 em { font-style: normal; color: var(--c-accent); }
+    .hero4 p.lede { color: var(--on-dark); max-width: 58ch; font-size: 18px; margin: 22px 0 32px; }
+    .hero4__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 72px; }
+    .btn--line { background: transparent; color: var(--paper); border-color: var(--rule-dark); }
+    .btn--line:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+    .hero4__stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-dark); }
+    .hero4__stats div { padding: 26px 24px 30px 0; border-right: 1px solid var(--rule-dark); }
+    .hero4__stats div + div { padding-left: 28px; } .hero4__stats div:last-child { border-right: 0; }
+    .hero4__stats b { display: block; font: 800 clamp(28px, 3vw, 42px)/1 var(--head); color: var(--c-accent); letter-spacing: -.02em; }
+    .hero4__stats span { font-size: 14px; color: var(--on-dark); }
+
+    /* Raccourcis numérotés */
+    .jump { background: var(--ink); border-top: 1px solid var(--rule-dark); }
+    .jump .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .jump a { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline; padding: 22px 16px 22px 0; color: var(--on-dark); font: 600 14.5px/1.3 var(--body); border-right: 1px solid var(--rule-dark); transition: color .25s, background .3s; }
+    .jump a + a { padding-left: 18px; } .jump a:last-child { border-right: 0; }
+    .jump a b { font: 800 13px/1 var(--head); color: var(--c-accent); letter-spacing: .06em; }
+    .jump a:hover { color: var(--paper); }
+
+    /* Catalogue */
+    .cat4 { padding: var(--sec, 104px) 0; }
+    .cat4__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: end; margin-bottom: 36px; }
+    .cat4__head h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; }
+    .cat4__head p { color: var(--muted); }
+    .tabs4 { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tabs4 button { border: 1.5px solid var(--rule); background: none; border-radius: 2px; padding: 11px 16px; font: 700 12.5px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+    .tabs4 button:hover { border-color: var(--ink); }
+    .tabs4 button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .cat4__live { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+    .grid4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 36px; }
+    .tile { display: flex; flex-direction: column; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); font-family: var(--body); }
+    .tile[hidden] { display: none; }
+    .tile__img { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r, 4px); overflow: hidden; background: var(--ink); margin-bottom: 18px; }
+    .tile__img img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--eo); }
+    .tile:hover .tile__img img { scale: 1.05; }
+    .tile__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--c-dark) 55%, transparent), transparent 55%); }
+    .tile .sc { color: var(--accent-ink); margin-bottom: 8px; }
+    .tile h3 { font-size: 20px; font-weight: 800; line-height: 1.22; margin-bottom: 8px; }
+    .tile p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+    .tile__meta { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); margin-top: auto; }
+    .tile__meta b { color: var(--ink); font-weight: 700; }
+    .tile__go { font: 700 14.5px/1 var(--body); color: var(--ink); display: inline-flex; gap: 8px; padding-top: 4px; }
+    .tile__go span { color: var(--accent-ink); transition: translate .3s var(--eo); }
+    .tile:hover .tile__go span { translate: 5px 0; }
+    .tile:hover h3 { color: var(--accent-ink); }
+
+    /* Deux parcours d'inscription */
+    .paths { padding: var(--sec, 104px) 0; }
+    .paths h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 800; margin-bottom: 36px; max-width: 20ch; }
+    .paths__grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); }
+    .paths__grid > div { padding: 36px 40px 40px 0; }
+    .paths__grid > div + div { padding: 36px 0 40px 40px; border-left: 1px solid var(--rule); }
+    .paths .sc { color: var(--accent-ink); }
+    .paths h3 { font-size: 26px; font-weight: 800; margin: 8px 0 12px; }
+    .paths ul { margin: 0 0 26px; padding: 0; list-style: none; }
+    .paths li { padding: 9px 0 9px 24px; position: relative; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+    .paths li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink); font-weight: 800; }
+
+    /* ================= Fiche de formation (plein écran) ================= */
+    .fiche4 { position: fixed; inset: 0; z-index: 100; background: var(--paper); overflow-y: auto; overscroll-behavior: contain; visibility: hidden; opacity: 0; transform: translateY(32px); transition: opacity .3s, transform .55s var(--eo), visibility 0s .55s; }
+    .fiche4.open { visibility: visible; opacity: 1; transform: none; transition: opacity .3s, transform .55s var(--eo); }
+    .f4__top { position: sticky; top: 0; z-index: 6; background: var(--surface); box-shadow: 0 1px 0 var(--rule); }
+    .f4__top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .f4__top p { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .f4__top p b { color: var(--ink); }
+    .f4__x { flex: none; border: 1.5px solid var(--rule); background: none; border-radius: 40px; padding: 9px 16px; font: 700 14px/1 var(--body); color: var(--ink); cursor: pointer; }
+    .f4__hero { position: relative; isolation: isolate; color: var(--paper); padding: 72px 0 64px; }
+    .f4__hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .f4__hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--c-dark) 95%, transparent) 45%, color-mix(in srgb, var(--c-dark) 55%, transparent)); }
+    .f4__hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; }
+    .f4__hero .eyebrow { color: var(--c-accent); }
+    .f4__hero h1 { font-size: clamp(32px, 4vw, 56px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; }
+    .f4__hero .lede { color: var(--on-dark); font-size: 18px; margin: 18px 0 22px; max-width: 54ch; }
+    .f4__pts { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .f4__pts li { font-weight: 600; font-size: 15px; padding-left: 20px; position: relative; }
+    .f4__pts li::before { content: ""; position: absolute; left: 0; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--c-accent); }
+    .sheet4 { background: var(--paper); color: var(--ink); border-radius: var(--r, 4px); padding: 26px 26px 28px; box-shadow: var(--shadow); }
+    .sheet4 .sc { color: var(--accent-ink); margin-bottom: 12px; }
+    .sheet4 dl { margin: 0 0 20px; display: grid; grid-template-columns: auto 1fr; }
+    .sheet4 dt, .sheet4 dd { padding: 10px 0; border-bottom: 1px solid var(--rule); margin: 0; font-size: 14.5px; }
+    .sheet4 dt { color: var(--muted); padding-right: 18px; }
+    .sheet4 dd { font-weight: 700; text-align: right; }
+    .sheet4 .btn { width: 100%; justify-content: center; }
+    .f4__sec { padding: 80px 0; }
+    .f4__sec + .f4__sec { border-top: 1px solid var(--rule); }
+    .f4__sec h2 { font-size: clamp(26px, 2.8vw, 38px); font-weight: 800; margin-bottom: 28px; }
+    .f4__split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; }
+    .f4__obj { font: 700 clamp(20px, 2vw, 26px)/1.45 var(--head); letter-spacing: -.015em; }
+    .mods { list-style: none; padding: 0; margin: 0; counter-reset: m; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+    .mods li { counter-increment: m; display: grid; grid-template-columns: 56px 1fr; padding: 20px 0; border-top: 1px solid var(--rule); font-size: 16px; }
+    .mods li::before { content: counter(m, decimal-leading-zero); font: 800 26px/1 var(--head); color: color-mix(in srgb, var(--c-accent) 70%, var(--c-light)); letter-spacing: -.03em; }
+    .f4__sec--aud { background: var(--c-dark); color: var(--c-light); border-top: 0 !important; }
+    .f4__sec--aud + .f4__sec { border-top: 0; }
+    .f4__sec--aud .eyebrow { color: var(--c-accent); }
+    .f4__sec--aud h2 { color: var(--c-light); }
+    .f4__sec--aud .f4__note { color: color-mix(in srgb, var(--c-light) 65%, transparent); font-size: 15.5px; line-height: 1.6; max-width: 34ch; margin: 0; }
+    .f4__aud { list-style: none; margin: 0; padding: 0; counter-reset: a; border-top: 1px solid color-mix(in srgb, var(--c-light) 18%, transparent); }
+    .f4__aud li { counter-increment: a; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 24px; padding: 22px 0; border-bottom: 1px solid color-mix(in srgb, var(--c-light) 18%, transparent); font: 700 clamp(22px, 2.4vw, 32px)/1.2 var(--head); letter-spacing: -.02em; transition: color .25s, padding .25s; }
+    .f4__aud li::after { content: "→"; font-size: .7em; color: var(--c-accent); opacity: 0; transform: translateX(-8px); transition: opacity .25s, transform .25s; }
+    .f4__aud li:hover { color: var(--c-accent); padding-left: 10px; }
+    .f4__aud li:hover::after { opacity: 1; transform: none; }
+    .f4__two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .f4__two ul { margin: 0; padding: 0; list-style: none; }
+    .f4__two li { padding: 10px 0 10px 24px; position: relative; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+    .f4__two li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink); font-weight: 800; }
+    .f4__ins { background: var(--sand); }
+    .ins { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .ins > div { background: var(--surface); border-radius: var(--r, 4px); padding: 32px; border-top: 4px solid var(--c-accent); }
+    .ins > div + div { background: var(--ink); color: var(--paper); border-top-color: var(--c-accent); }
+    .ins .sc { color: var(--accent-ink); } .ins > div + div .sc { color: var(--c-accent); }
+    .ins strong { display: block; font: 800 30px/1.1 var(--head); margin: 10px 0 6px; letter-spacing: -.02em; }
+    .ins p { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; } .ins > div + div p { color: var(--on-dark); }
+    .ins ul { margin: 0 0 24px; padding: 0; list-style: none; }
+    .ins li { padding: 8px 0 8px 22px; position: relative; font-size: 15px; border-bottom: 1px solid var(--rule); }
+    .ins > div + div li { border-color: var(--rule-dark); }
+    .ins li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink); font-weight: 800; } .ins > div + div li::before { color: var(--c-accent); }
+    .ins .btn { width: 100%; justify-content: center; }
+    .faq details { border-bottom: 1px solid var(--rule); }
+    .faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; font: 700 18px/1.35 var(--head); position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font-size: 26px; color: var(--accent-ink); transition: transform .35s var(--eo); }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { padding: 0 0 22px; color: var(--muted); max-width: 70ch; }
+    .f4__bar { position: sticky; bottom: 0; z-index: 6; background: var(--ink); color: var(--paper); box-shadow: 0 -10px 30px -20px color-mix(in srgb, var(--c-dark) 60%, transparent); }
+    .f4__bar .wrap { display: flex; align-items: center; gap: 18px 28px; padding: 14px 0; flex-wrap: wrap; }
+    .f4__bar p { font-size: 14px; color: var(--on-dark); margin-right: auto; }
+    .f4__bar p b { color: var(--paper); font-size: 15.5px; }
+    .f4__bar .btn { padding: 12px 18px; font-size: 14px; }
+
+    @media (max-width: 1000px) {
+      .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .subnav .sc { display: none; }
+      .hero4 { padding-top: 64px; }
+      .hero4__stats, .jump .wrap { grid-template-columns: 1fr 1fr; }
+      .hero4__stats div, .hero4__stats div + div { padding: 16px 12px 18px 0; border-right: 0; border-bottom: 1px solid var(--rule-dark); }
+      .jump a, .jump a + a { padding: 14px 10px 14px 0; border-right: 0; }
+      .cat4__head, .f4__hero .wrap, .f4__split, .paths__grid, .ins, .f4__two, .mods { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .grid4 { grid-template-columns: minmax(0, 1fr); }
+      .paths__grid > div, .paths__grid > div + div { padding: 28px 0; border-left: 0; }
+      .paths__grid > div + div { border-top: 1px solid var(--rule); }
+      .f4__bar .wrap { flex-wrap: nowrap; gap: 10px; }
+      .f4__bar p { display: none; }
+      .f4__bar .btn { padding: 12px 14px; white-space: nowrap; justify-content: center; }
+      .f4__bar .btn:first-of-type { flex: 1; }
+    }
+  </style>
+</head>
+<body data-page="formations">
+  <div data-header></div>
+
+  <main id="contenu">
+
+    <div class="subnav"><div class="wrap">
+      <span class="sc">Formations</span>
+      <nav aria-label="Pôles" data-subnav></nav>
+      <a class="cal" href="contact.html">Demander un devis →</a>
+    </div></div>
+
+    <header class="hero4">
+      <img src="https://images.unsplash.com/photo-1653565684985-0b1a64cf7afc?auto=format&fit=crop&w=1800&q=70" alt="">
+      <div class="wrap">
+        <p class="eyebrow">Le catalogue MAESTRIA</p>
+        <h1>Vingt-deux formations pour <em>servir mieux.</em></h1>
+        <p class="lede">Culture de service, expérience client, management, développement humain et performance commerciale. Des formations courtes et concrètes, à Abidjan ou dans vos locaux, pour faire progresser vos équipes sans interrompre leur activité.</p>
+        <div class="hero4__cta">
+          <a class="btn" href="#catalogue">Découvrir les formations <span class="arr">→</span></a>
+          <a class="btn btn--line" href="contact.html">Demander un devis entreprise</a>
+        </div>
+        <div class="hero4__stats">
+          <div><b>22</b><span>formations autonomes</span></div>
+          <div><b>5</b><span>pôles d’expertise</span></div>
+          <div><b>1 à 2 j</b><span>par formation</span></div>
+          <div><b>Inter · Intra</b><span>en session ou dans vos locaux</span></div>
+        </div>
+      </div>
+    </header>
+    <nav class="jump" aria-label="Accès direct aux pôles"><div class="wrap" data-jump></div></nav>
+
+    <section class="cat4" id="catalogue" aria-labelledby="cat4-t">
+      <div class="wrap">
+        <div class="cat4__head"><div><p class="eyebrow">Le catalogue</p><h2 id="cat4-t">Le catalogue par pôle d’expertise.</h2></div>
+          <p>Filtrez par pôle pour trouver la formation qui correspond à vos équipes, puis ouvrez sa fiche pour le programme, les objectifs et les modalités d’inscription.</p></div>
+        <div class="tabs4" role="group" aria-label="Filtrer par pôle" data-tabs4></div>
+        <p class="cat4__live" aria-live="polite" data-live>Toutes les formations sont affichées.</p>
+        <div class="grid4" data-grid4></div>
+      </div>
+    </section>
+
+    <section class="paths" aria-labelledby="paths-t">
+      <div class="wrap">
+        <p class="eyebrow">Deux façons de participer</p>
+        <h2 id="paths-t">Vous inscrire, ou former toute une équipe.</h2>
+        <div class="paths__grid">
+          <div><p class="sc">Particulier ou petit groupe</p><h3>Session inter-entreprises</h3>
+            <ul><li>Sessions ouvertes à Abidjan.</li><li>Échanges avec des professionnels d’autres organisations.</li><li>Inscription d’un ou plusieurs collaborateurs.</li></ul>
+            <a class="btn" href="contact.html">Être informé des prochaines sessions <span class="arr">→</span></a></div>
+          <div><p class="sc">Entreprise</p><h3>Formation intra-entreprise</h3>
+            <ul><li>Dans vos locaux, aux dates qui vous conviennent.</li><li>Contenu adapté à votre secteur après cadrage.</li><li>Possibilité de combiner plusieurs formations.</li></ul>
+            <a class="btn btn--dark" href="contact.html">Demander un devis entreprise <span class="arr">→</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="fiche4" data-fiche role="dialog" aria-modal="true" aria-labelledby="f4-t" aria-hidden="true"></div>
+
+  <div data-footer></div>
+  <script src="js/data.js?v=5"></script>
+  <script>
+  (() => {
+    const D = window.MAESTRIA, F = D.formations, P = D.poles;
+    const pole = id => P.find(p => p.id === id);
+    const byCode = c => F.find(f => f.code === c);
+    const days = f => parseInt(f.duree, 10) || 1;
+    const li = a => a.map(x => `<li>${x}</li>`).join("");
+
+    /* Sous-navigation et raccourcis */
+    document.querySelector("[data-subnav]").innerHTML = P.map(p => `<a href="#catalogue" data-go="${p.id}">${p.court}</a>`).join("");
+    document.querySelector("[data-jump]").innerHTML = P.map(p => `<a href="#catalogue" data-go="${p.id}"><b>0${+p.id + 1}</b>${p.court}</a>`).join("");
+
+    /* Catalogue : grille de formations */
+    const grid = document.querySelector("[data-grid4]"), tabs = document.querySelector("[data-tabs4]"), live = document.querySelector("[data-live]");
+    /* Une photo propre à chaque formation (Unsplash, licence libre) */
+    const PHOTO = {
+      "0.1": "1682616443619-455923c3cae1", "0.2": "1622675363311-3e1904dc1885",
+      "1.1": "1713748940760-2b4812dd6f13", "1.2": "1788995860031-1e22a61c9a46", "1.3": "1640058909005-161a3a2db3b4",
+      "1.4": "1786912029736-2d0862e394a6", "1.5": "1765648763885-ca7c01007bfb",
+      "2.1": "1776039325163-f45315a484f3", "2.2": "1637856794303-d864ce316444", "2.3": "1744973149087-179e3ed54eae",
+      "2.4": "1739285452621-59d92842fcc8", "2.5": "1653566031486-dc4ead13a35d",
+      "3.1": "1666867540898-aaa1993ffabc", "3.2": "1630068846062-3ffe78aa5049", "3.3": "1707259731001-230e11a23fcb",
+      "3.4": "1573496267526-08a69e46a409", "3.5": "1739303987830-ca19742b19bc",
+      "4.1": "1758519288557-9a9dee0a7f58", "4.2": "1758876202167-f81c995c3fdc", "4.3": "1638262052640-82e94d64664a",
+      "4.4": "1739298061740-5ed03045b280", "4.5": "1573497701240-345a300b8d36"
+    };
+    const img = (f, w) => D.photo(PHOTO[f.code] || pole(f.pole).photo, w);
+    grid.innerHTML = F.map(f => {
+      return `<button type="button" class="tile" data-open="${f.code}" data-pole="${f.pole}">
+        <span class="tile__img"><img src="${img(f, 700)}" alt="" loading="lazy"></span>
+        <span class="sc">${pole(f.pole).court}</span><h3>${f.titre}</h3><p>${f.citation}</p>
+        <span class="tile__meta"><span><b>${f.duree}</b> · ${f.heures}</span><span>Inter · Intra</span></span>
+        <span class="tile__go">Découvrir la formation <span>→</span></span></button>`; }).join("");
+    tabs.innerHTML = `<button type="button" data-f="all" aria-pressed="true">Toutes les formations</button>` + P.map(p => `<button type="button" data-f="${p.id}" aria-pressed="false">${p.court}</button>`).join("");
+    function filter(id) {
+      tabs.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === id));
+      let n = 0; grid.querySelectorAll(".tile").forEach(t => { t.hidden = id !== "all" && t.dataset.pole !== id; if (!t.hidden) n++; });
+      live.textContent = id === "all" ? "Toutes les formations sont affichées." : `${n} formation${n > 1 ? "s" : ""} : ${pole(id).nom}.`;
+    }
+    tabs.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) filter(b.dataset.f); });
+    document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) filter(g.dataset.go); });
+
+    /* Fiche de formation plein écran */
+    const fiche = document.querySelector("[data-fiche]");
+    let back = null, isOpen = false;
+    const roles = f => f.public.replace(/\.$/, "").split(/,\s*|\s+et\s+/).map(s => s.trim()).filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1));
+    function render(f) {
+      const p = pole(f.pole), dev = `contact.html?formation=${encodeURIComponent(f.code)}`;
+      return `<div class="f4__top"><div class="wrap"><p>Formations / ${p.court} / <b>${f.titre}</b></p><button type="button" class="f4__x" data-close>Fermer ×</button></div></div>
+        <header class="f4__hero"><img src="${img(f, 1800)}" alt=""><div class="wrap">
+          <div><p class="eyebrow">Pôle ${p.id} · ${p.nom}</p><h1 id="f4-t">${f.titre}</h1><p class="lede">${f.citation}</p>
+            <ul class="f4__pts"><li>${f.duree} · ${f.heures}</li><li>Présentiel, inter ou intra</li><li>Évaluation des acquis</li></ul>
+            <a class="btn btn--line" href="#f4-prog" data-jumpto="f4-prog">Consulter le programme ↓</a></div>
+          <div class="sheet4"><p class="sc">Fiche pratique</p><dl>
+            <dt>Durée</dt><dd>${f.duree}</dd>
+            <dt>Volume horaire</dt><dd>${f.heures}</dd>
+            <dt>Format</dt><dd>Présentiel</dd>
+            <dt>Modalités</dt><dd>Inter ou intra-entreprise</dd>
+            <dt>Lieu</dt><dd>Abidjan ou vos locaux</dd>
+            <dt>Tarif</dt><dd>Sur devis</dd></dl>
+            <a class="btn" href="#f4-ins" data-jumpto="f4-ins">Organiser cette formation <span class="arr">→</span></a></div>
+        </div></header>
+        <section class="f4__sec"><div class="wrap f4__split"><div><p class="eyebrow">Objectif</p><h2>Ce que vos équipes sauront faire.</h2></div><p class="f4__obj">${f.finalite}</p></div></section>
+        <section class="f4__sec" id="f4-prog"><div class="wrap"><p class="eyebrow">Programme</p><h2>${f.contenu.length} séquences, du sens à la pratique.</h2><ol class="mods">${li(f.contenu)}</ol></div></section>
+        <section class="f4__sec f4__sec--aud"><div class="wrap f4__split"><div><p class="eyebrow">Public visé</p><h2>Pour qui ?</h2><p class="f4__note">Cette formation s’adresse en priorité à ces profils.</p></div><ul class="f4__aud">${roles(f).map(r => `<li>${r}</li>`).join("")}</ul></div></section>
+        <section class="f4__sec"><div class="wrap"><div class="f4__two"><div><p class="eyebrow">Pédagogie</p><ul>${li(f.pedagogie || D.pedagogieCommune)}</ul></div><div><p class="eyebrow">Évaluation des acquis</p><ul>${li(f.evaluation || D.evaluationCommune)}</ul></div></div>
+          ${f.note ? `<p style="margin-top:32px;padding:18px 20px;background:var(--sand);border-left:3px solid var(--c-accent)"><b>Point de vigilance.</b> ${f.note}</p>` : ""}</div></section>
+        <section class="f4__sec f4__ins" id="f4-ins"><div class="wrap"><p class="eyebrow">Inscription</p><h2>Deux façons de suivre cette formation.</h2>
+          <div class="ins">
+            <div><p class="sc">Session inter-entreprises</p><strong>Sur inscription</strong><p>Pour un ou quelques collaborateurs, aux côtés d’autres organisations, à Abidjan.</p>
+              <ul><li>Nous vous communiquons les prochaines dates.</li><li>Évaluation et bilan en fin de session.</li></ul>
+              <a class="btn" href="${dev}">Être informé des prochaines dates <span class="arr">→</span></a></div>
+            <div><p class="sc">Entreprise · intra</p><strong>Sur devis</strong><p>Pour former une équipe dans vos locaux, aux dates de votre choix.</p>
+              <ul><li>Contenu adapté à votre secteur après cadrage.</li><li>Combinable avec d’autres formations du catalogue.</li></ul>
+              <a class="btn" href="${dev}">Demander un devis entreprise <span class="arr">→</span></a></div>
+          </div></div></section>
+        <section class="f4__sec"><div class="wrap f4__split"><div><p class="eyebrow">Questions fréquentes</p><h2>Avant de vous inscrire.</h2></div><div class="faq">
+          <details><summary>Le contenu peut-il être adapté à notre organisation ?</summary><p>Oui. Après un échange de cadrage, les exemples, les cas pratiques et la durée sont ajustés au secteur, au niveau des participants et à vos objectifs.</p></details>
+          <details><summary>Quelle différence entre inter et intra-entreprise ?</summary><p>En inter, vos collaborateurs rejoignent une session ouverte à plusieurs organisations. En intra, la formation est organisée pour votre équipe seule, dans vos locaux ou un lieu choisi, aux dates qui vous conviennent.</p></details>
+          <details><summary>Comment les acquis sont-ils évalués ?</summary><p>Par une évaluation initiale et finale, l’observation d’une mise en situation et la formalisation d’un plan d’action.</p></details>
+          <details><summary>Peut-on combiner plusieurs formations ?</summary><p>Oui. Les formations sont autonomes et peuvent être assemblées en programme, avec un suivi terrain si besoin.</p></details>
+        </div></div></section>
+        <div class="f4__bar"><div class="wrap"><p><b>${f.titre}</b><br>${f.duree} · ${f.heures} · inter ou intra</p>
+          <a class="btn" href="${dev}">Demander cette formation <span class="arr">→</span></a>
+          <a class="btn btn--line" href="${dev}">Devis</a></div></div>`;
+    }
+    function open(code) {
+      const f = byCode(code); if (!f) return;
+      if (!isOpen) back = document.activeElement;
+      isOpen = true; fiche.innerHTML = render(f); fiche.scrollTop = 0;
+      fiche.classList.add("open"); fiche.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      history.replaceState(null, "", "#f-" + code.replace(".", "-"));
+      fiche.querySelector("[data-close]").focus({ preventScroll: true });
+    }
+    function close() {
+      isOpen = false; fiche.classList.remove("open"); fiche.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = ""; history.replaceState(null, "", location.pathname + location.search);
+      if (back) back.focus({ preventScroll: true });
+    }
+    document.addEventListener("click", e => {
+      const j = e.target.closest("[data-jumpto]");
+      if (j) { e.preventDefault(); const t = fiche.querySelector("#" + j.dataset.jumpto); fiche.scrollTo({ top: t.offsetTop - 60, behavior: "smooth" }); return; }
+      const o = e.target.closest("[data-open]"); if (o) { e.preventDefault(); open(o.dataset.open); return; }
+      if (e.target.closest("[data-close]")) close();
+    });
+    addEventListener("keydown", e => { if (e.key === "Escape" && isOpen) close(); });
+    const h = location.hash.match(/^#f-(\d)-(\d)$/); if (h) open(`${h[1]}.${h[2]}`);
+    /* Liens entrants vers un pôle : formations.html#pole-X */
+    function fromHash() {
+      const m = location.hash.match(/^#pole-(\d)$/); if (!m || !pole(m[1])) return;
+      filter(m[1]); document.getElementById("catalogue").scrollIntoView();
+    }
+    fromHash(); addEventListener("hashchange", fromHash);
+  })();
+  </script>
+  <script src="js/main.js?v=6"></script>
+  <script src="js/motion-plus.js?v=1"></script>
+</body>
+</html>

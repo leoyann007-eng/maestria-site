@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperçu 3 — Catalogue des formations — MAESTRIA</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+  <!-- APERÇU 3 : O « Programmes » (esprit Ritz-Carlton Leadership Center) et P « Catalogue » (esprit Cegos / AFNOR). Styles locaux. -->
+  <style>
+    :root { --rule-dark: color-mix(in srgb, var(--c-light) 18%, var(--c-dark)); --eo: cubic-bezier(.16, 1, .3, 1); }
+    [data-v] { display: none; }
+    body[data-show="O"] [data-v="O"], body[data-show="P"] [data-v="P"] { display: block; }
+    .badge { display: inline-block; font: 700 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 6px 8px; border-radius: 2px; background: var(--sand); color: var(--accent-ink); white-space: nowrap; }
+    .badge--gold { background: var(--c-accent); color: var(--c-dark); }
+    .badge--ink { background: var(--ink); color: var(--paper); }
+
+    /* ================= O · PROGRAMMES (esprit Ritz-Carlton) ================= */
+    .ways { background: var(--ink); color: var(--paper); }
+    .ways .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .ways a { display: grid; gap: 10px; padding: 34px 28px 34px 0; border-right: 1px solid var(--rule-dark); transition: background .3s; }
+    .ways a + a { padding-left: 28px; }
+    .ways a:last-child { border-right: 0; }
+    .ways .sc { color: var(--c-accent); }
+    .ways b { font: 800 20px/1.2 var(--head); letter-spacing: -.01em; }
+    .ways p { font-size: 14.5px; color: var(--on-dark); }
+    .ways i { font-style: normal; color: var(--c-accent); font-weight: 700; font-size: 14px; transition: letter-spacing .3s; }
+    .ways a:hover i { letter-spacing: .04em; }
+    .prg { padding: var(--sec, 104px) 0; }
+    .prg__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: end; margin-bottom: 56px; }
+    .prg__head h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; }
+    .prg__head p { color: var(--muted); }
+    .prg__pole + .prg__pole { margin-top: 72px; }
+    .prg__ph { display: flex; align-items: baseline; gap: 18px; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
+    .prg__ph span { font: 800 15px/1 var(--head); color: var(--accent-ink); }
+    .prg__ph h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; }
+    .prg__cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 120px; gap: 32px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .prg__cols span { font: 700 11.5px/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .prg__row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 120px; gap: 32px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 26px 0; cursor: pointer; color: var(--ink); font-family: var(--body); align-items: start; transition: background .3s, padding .35s var(--eo); }
+    .prg__row:hover { background: var(--sand); padding-inline: 16px; }
+    .prg__row b { display: block; font: 700 clamp(18px, 1.6vw, 21px)/1.3 var(--head); letter-spacing: -.01em; }
+    .prg__row b em { font-style: normal; color: var(--accent-ink); }
+    .prg__row .hook { display: block; color: var(--muted); font-size: 15px; margin-top: 6px; }
+    .prg__row .who { font-size: 15px; color: var(--muted); }
+    .prg__row .dur { font: 700 15px/1.3 var(--head); }
+    .prg__row .dur small { display: block; font: 500 13px/1.3 var(--body); color: var(--muted); margin-top: 4px; }
+
+    /* ================= P · CATALOGUE (esprit Cegos / AFNOR) ================= */
+    .kpi { background: var(--ink); color: var(--paper); }
+    .kpi .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .kpi div { padding: 24px 24px 24px 0; border-right: 1px solid var(--rule-dark); }
+    .kpi div + div { padding-left: 28px; } .kpi div:last-child { border-right: 0; }
+    .kpi b { display: block; font: 800 clamp(24px, 2.4vw, 34px)/1 var(--head); color: var(--c-accent); }
+    .kpi span { font-size: 14px; color: var(--on-dark); }
+    .cat { padding: 0 0 var(--sec, 104px); }
+    .cat__bar { position: sticky; top: var(--mast-h, 118px); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .cat__bar .wrap { display: flex; align-items: center; gap: 14px 28px; padding: 16px 0; flex-wrap: wrap; }
+    .cat__search { flex: 1 1 320px; display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--rule); background: var(--surface); border-radius: 40px; padding: 0 18px; transition: border-color .25s; }
+    .cat__search:focus-within { border-color: var(--c-accent); }
+    .cat__search svg { flex: none; color: var(--muted); }
+    .cat__search input { flex: 1; border: 0; background: none; font: 500 16px/1 var(--body); color: var(--ink); padding: 14px 0; outline: none; min-width: 0; }
+    .cat__sel { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--paper); border: 0; border-radius: 40px; padding: 12px 18px; font: 700 14px/1 var(--body); cursor: pointer; }
+    .cat__sel b { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 12px; background: var(--c-accent); color: var(--c-dark); font-size: 13px; padding: 0 6px; transition: transform .35s var(--eo); }
+    .cat__sel.bump b { transform: scale(1.25); }
+    .cat__grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; padding-top: 48px; align-items: start; }
+    .cat__nav { position: sticky; top: calc(var(--mast-h, 118px) + 100px); }
+    .cat__nav p { margin-bottom: 10px; color: var(--muted); }
+    .cat__nav a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-weight: 600; font-size: 15px; color: var(--muted); transition: color .25s; }
+    .cat__nav a span { font-size: 13px; }
+    .cat__nav a:hover, .cat__nav a.on { color: var(--ink); }
+    .cat__nav a.on { box-shadow: inset 3px 0 0 var(--c-accent); padding-left: 12px; transition: padding .35s var(--eo), color .25s; }
+    .cat__sec { scroll-margin-top: calc(var(--mast-h, 118px) + 90px); }
+    .cat__sec + .cat__sec { margin-top: 56px; }
+    .cat__sec h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; margin-bottom: 6px; }
+    .cat__sec > p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .cat__row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 20px; align-items: center; padding: 18px 0; border-top: 1px solid var(--rule); }
+    .cat__row:last-child { border-bottom: 1px solid var(--rule); }
+    .cat__row .t { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
+    .cat__row button.open { all: unset; cursor: pointer; font: 700 18px/1.3 var(--head); letter-spacing: -.01em; }
+    .cat__row button.open:hover { color: var(--accent-ink); }
+    .cat__row button.open:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+    .cat__row small { display: block; color: var(--muted); font-size: 14px; }
+    .cat__row .dur { font: 700 14px/1.3 var(--body); white-space: nowrap; text-align: right; }
+    .cat__row .dur span { display: block; font-weight: 500; font-size: 12.5px; color: var(--muted); }
+    .star { display: inline-flex; align-items: center; gap: 8px; background: none; border: 1.5px solid var(--rule); border-radius: 40px; padding: 8px 14px; font: 700 13px/1 var(--body); color: var(--ink); cursor: pointer; white-space: nowrap; transition: border-color .25s, background .25s, color .25s; }
+    .star svg { transition: transform .35s var(--eo); }
+    .star:hover { border-color: var(--c-accent); }
+    .star[aria-pressed="true"] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-dark); }
+    .star[aria-pressed="true"] svg { transform: scale(1.15); }
+    .star[aria-pressed="true"] svg path { fill: currentColor; }
+    .cat__none { padding: 40px 0; color: var(--muted); }
+    mark { background: color-mix(in srgb, var(--c-accent) 40%, transparent); color: inherit; padding: 0 2px; }
+
+    /* Volet « Ma sélection » */
+    .basket { position: fixed; z-index: 95; right: 24px; bottom: 24px; width: min(380px, calc(100% - 48px)); background: var(--ink); color: var(--paper); border-radius: var(--r, 4px); box-shadow: var(--shadow); padding: 24px; transform: translateY(calc(100% + 40px)); transition: transform .5s var(--eo); }
+    .basket.open { transform: none; }
+    .basket .sc { color: var(--c-accent); }
+    .basket h4 { font-size: 20px; font-weight: 800; margin: 6px 0 14px; }
+    .basket ul { list-style: none; margin: 0 0 16px; padding: 0; max-height: 34vh; overflow-y: auto; }
+    .basket li { display: grid; grid-template-columns: 1fr 24px; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule-dark); font-size: 14.5px; }
+    .basket li small { display: block; color: var(--on-dark); font-size: 12.5px; }
+    .basket li button, .basket__x { background: none; border: 0; color: var(--on-dark); cursor: pointer; font-size: 18px; line-height: 1; }
+    .basket__x { position: absolute; top: 16px; right: 16px; font-size: 22px; }
+    .basket .btn { width: 100%; justify-content: center; }
+    .basket p.sum { font-size: 14px; color: var(--on-dark); margin-bottom: 14px; } .basket p.sum b { color: var(--paper); }
+
+    /* ================= Fiche plein écran (commune) ================= */
+    .sheet { position: fixed; inset: 0; z-index: 100; background: var(--paper); overflow-y: auto; overscroll-behavior: contain; visibility: hidden; opacity: 0; transform: translateY(32px); transition: opacity .3s ease, transform .55s var(--eo), visibility 0s .55s; }
+    .sheet.open { visibility: visible; opacity: 1; transform: none; transition: opacity .3s ease, transform .55s var(--eo); }
+    .sheet__top { position: sticky; top: 0; z-index: 5; background: var(--surface); box-shadow: 0 1px 0 var(--rule); }
+    .sheet__top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+    .sheet__top p { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sheet__top p b { color: var(--ink); }
+    .sheet__x { flex: none; display: inline-flex; gap: 10px; align-items: center; border: 1.5px solid var(--rule); background: none; border-radius: 40px; padding: 9px 16px; font: 700 14px/1 var(--body); color: var(--ink); cursor: pointer; }
+    .sheet__x:hover { border-color: var(--c-accent); }
+    .sheet h2.lbl { font: 700 12px/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 16px; }
+
+    /* Fiche O : accroche d'abord */
+    .so__hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 62vh; }
+    .so__txt { background: var(--ink); color: var(--paper); padding: 72px max(48px, calc((100vw - var(--wrap, 1200px)) / 2)) 64px; padding-right: 56px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .so__txt .sc { color: var(--c-accent); }
+    .so__txt q { quotes: "« " " »"; display: block; font: 800 clamp(30px, 3.8vw, 52px)/1.12 var(--head); letter-spacing: -.03em; margin: 18px 0 22px; }
+    .so__txt h1 { font: 600 clamp(18px, 1.6vw, 22px)/1.35 var(--head); color: var(--on-dark); letter-spacing: -.01em; }
+    .so__img { position: relative; overflow: hidden; }
+    .so__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .so__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 72px; padding: 80px 0; }
+    .so__intro { font: 700 clamp(20px, 1.9vw, 26px)/1.4 var(--head); letter-spacing: -.015em; margin-bottom: 56px; }
+    .so__topics { list-style: none; padding: 0; margin: 0 0 56px; }
+    .so__topics li { padding: 18px 0; border-top: 1px solid var(--rule); font-size: 16.5px; }
+    .so__topics li:last-child { border-bottom: 1px solid var(--rule); }
+    .so__topics li b { font-weight: 800; }
+    .so__who { display: flex; flex-wrap: wrap; gap: 8px; }
+    .so__who span { border: 1.5px solid var(--rule); border-radius: 40px; padding: 8px 14px; font-size: 14.5px; font-weight: 600; }
+    .so__side { display: grid; gap: 28px; align-content: start; position: sticky; top: 96px; }
+    .so__avail { border-top: 2px solid var(--ink); }
+    .so__avail div { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .so__avail b { font: 700 16px/1.3 var(--head); }
+    .so__avail span { font-size: 14px; color: var(--muted); white-space: nowrap; }
+    .so__avail div.main b::after { content: " · conseillé"; font: 700 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+    .so__note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+    .so__contact { background: var(--sand); border-radius: var(--r, 4px); padding: 26px; }
+    .so__contact p { margin: 0 0 18px; font-size: 15px; }
+    .so__contact .btn { width: 100%; justify-content: center; }
+
+    /* Fiche P : infos pratiques + sommaire collant */
+    .sp__head { background: var(--ink); color: var(--paper); padding: 56px 0 0; }
+    .sp__badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .sp__head h1 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 800; max-width: 22ch; letter-spacing: -.03em; }
+    .sp__head q { quotes: "« " " »"; display: block; color: var(--on-dark); font-style: italic; margin: 14px 0 34px; font-size: 18px; }
+    .sp__facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-dark); }
+    .sp__facts div { padding: 22px 20px 26px 0; border-right: 1px solid var(--rule-dark); }
+    .sp__facts div + div { padding-left: 22px; } .sp__facts div:last-child { border-right: 0; }
+    .sp__facts span { display: block; font: 700 11.5px/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 6px; }
+    .sp__facts b { font: 700 16px/1.35 var(--head); }
+    .sp__nav { position: sticky; top: 64px; z-index: 4; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .sp__nav .wrap { display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; }
+    .sp__nav a { padding: 16px 0 14px; font: 700 14px/1 var(--body); color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; transition: color .25s, border-color .25s; }
+    .sp__nav a.on { color: var(--ink); border-color: var(--c-accent); }
+    .sp__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 64px; padding: 56px 0 96px; align-items: start; }
+    .sp__sec { scroll-margin-top: 140px; padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--rule); }
+    .sp__sec:last-child { border-bottom: 0; }
+    .sp__sec p, .sp__sec li { font-size: 16px; }
+    .sp__mods { list-style: none; padding: 0; margin: 0; counter-reset: m; }
+    .sp__mods li { counter-increment: m; display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--rule); }
+    .sp__mods li::before { content: "Module " counter(m); font: 700 12px/1.6 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+    .sp__ul { margin: 0; padding: 0; list-style: none; }
+    .sp__ul li { padding: 8px 0 8px 24px; position: relative; }
+    .sp__ul li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink); font-weight: 800; }
+    .sp__tabs { display: flex; gap: 6px; margin-bottom: 18px; }
+    .sp__tabs button { border: 1.5px solid var(--rule); background: none; border-radius: 40px; padding: 10px 18px; font: 700 14px/1 var(--body); color: var(--ink); cursor: pointer; }
+    .sp__tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .sp__panel { background: var(--sand); border-radius: var(--r, 4px); padding: 22px 24px; }
+    .sp__panel ul { margin: 10px 0 0; padding-left: 20px; }
+    .sp__aside { position: sticky; top: 130px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r, 4px); padding: 26px; display: grid; gap: 12px; }
+    .sp__aside .sc { color: var(--accent-ink); }
+    .sp__aside strong { font: 800 22px/1.2 var(--head); }
+    .sp__aside p { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    .sp__aside .btn { justify-content: center; }
+    .sp__aside .ghost { display: block; text-align: center; padding: 13px; border: 1.5px solid var(--ink); border-radius: var(--r, 4px); font: 700 15px/1 var(--body); color: var(--ink); background: none; cursor: pointer; }
+    .sp__aside .ghost:hover { background: var(--ink); color: var(--paper); }
+    .sp__aside .mini { font-size: 13.5px; text-align: center; color: var(--muted); }
+    .sp__aside .mini a { border-bottom: 1px solid var(--c-accent); color: var(--ink); }
+
+    /* Bascule */
+    .switch { position: fixed; z-index: 90; right: 20px; top: calc(var(--mast-h, 118px) + 16px); display: flex; gap: 4px; padding: 5px; background: var(--ink); border-radius: 40px; box-shadow: var(--shadow); }
+    .switch span { color: var(--on-dark); font: 700 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 0 8px 0 10px; align-self: center; }
+    .switch button { border: 0; background: none; color: var(--paper); font: 700 13px/1 var(--body); padding: 10px 14px; border-radius: 40px; cursor: pointer; white-space: nowrap; }
+    .switch button[aria-pressed="true"] { background: var(--c-accent); color: var(--c-dark); }
+    body[data-show="P"] .switch { top: auto; bottom: 20px; left: 20px; right: auto; }
+
+    @media (max-width: 900px) {
+      .ways .wrap, .kpi .wrap, .sp__facts { grid-template-columns: 1fr 1fr; }
+      .ways a, .ways a + a { padding: 22px 14px 22px 0; border-right: 0; border-bottom: 1px solid var(--rule-dark); }
+      .kpi div, .kpi div + div, .sp__facts div, .sp__facts div + div { padding: 16px 12px 16px 0; border-right: 0; }
+      .prg__head, .so__hero, .so__body, .sp__grid, .cat__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .prg__cols { display: none; }
+      .prg__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .prg__row:hover { padding-inline: 0; }
+      .cat__nav { display: none; } .cat__grid { padding-top: 28px; }
+      .cat__row { grid-template-columns: minmax(0, 1fr) auto; } .cat__row .dur { display: none; }
+      .star span { display: none; } .star { padding: 9px; }
+      .so__txt { padding: 56px 24px 40px; } .so__img { min-height: 240px; order: -1; }
+      .so__side, .sp__aside { position: static; }
+      .switch { top: auto; bottom: 14px; right: 50%; translate: 50% 0; }
+      body[data-show="P"] .switch { left: 50%; right: auto; translate: -50% 0; bottom: 14px; }
+      .basket { right: 12px; bottom: 70px; width: calc(100% - 24px); }
+    }
+  </style>
+</head>
+<body data-page="formations" data-show="O">
+  <div data-header></div>
+
+  <main id="contenu">
+    <header class="page-head">
+      <img class="page-head__bg" src="https://images.unsplash.com/photo-1653565684985-0b1a64cf7afc?auto=format&fit=crop&w=1800&q=70" alt="">
+      <div class="wrap">
+        <p class="crumb sc"><a href="index.html">Accueil</a><span>/</span><span>Formations</span></p>
+        <h1>Le répertoire <em>des formations.</em></h1>
+        <p>Vingt-deux formations autonomes, réparties en cinq pôles. Chacune peut être commandée seule. Les durées sont des repères, ajustés au niveau des participants, au secteur et à vos objectifs.</p>
+      </div>
+    </header>
+
+    <!-- ============ O · Programmes ============ -->
+    <div data-v="O">
+      <nav class="ways" aria-label="Nos façons d’intervenir"><div class="wrap">
+        <a href="#programmes"><span class="sc">Formation</span><b>Inter ou intra-entreprise</b><p>Vingt-deux programmes d’une à deux journées.</p><i>Voir les programmes →</i></a>
+        <a href="contact.html"><span class="sc">Sur mesure</span><b>Programme composé</b><p>Plusieurs formations combinées pour vos équipes.</p><i>Composer avec nous →</i></a>
+        <a href="conseil.html#interventions"><span class="sc">45 min à 4 h</span><b>Conférence, masterclass, atelier</b><p>Sensibiliser, inspirer, mettre en mouvement.</p><i>Découvrir →</i></a>
+        <a href="conseil.html"><span class="sc">Dans la durée</span><b>Conseil et accompagnement</b><p>Diagnostic, transformation, suivi des progrès.</p><i>En savoir plus →</i></a>
+      </div></nav>
+      <section class="prg" id="programmes" aria-labelledby="prg-t">
+        <div class="wrap">
+          <div class="prg__head"><div><p class="eyebrow">Nos programmes</p><h2 id="prg-t">Chaque programme, et à qui il s’adresse.</h2></div>
+            <p>Repérez votre public dans la colonne « Pour qui ». Chaque programme peut être suivi tel quel ou adapté à votre contexte après un échange.</p></div>
+          <div data-prg></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ P · Catalogue ============ -->
+    <div data-v="P">
+      <div class="kpi"><div class="wrap">
+        <div><b>22</b><span>formations au catalogue</span></div>
+        <div><b>5</b><span>pôles d’expertise</span></div>
+        <div><b>6 à 14 h</b><span>par formation</span></div>
+        <div><b>Inter · Intra</b><span>ou sur mesure</span></div>
+      </div></div>
+      <section class="cat" aria-label="Catalogue des formations">
+        <div class="cat__bar"><div class="wrap">
+          <label class="cat__search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="sc" style="position:absolute;left:-9999px">Rechercher</span>
+            <input type="search" data-q placeholder="Rechercher : réclamation, manager, vente, accueil…" autocomplete="off"></label>
+          <button type="button" class="cat__sel" data-basket-btn>Ma sélection <b data-count>0</b></button>
+        </div></div>
+        <div class="wrap cat__grid">
+          <nav class="cat__nav" aria-label="Pôles"><p class="sc">Thématiques</p><div data-catnav></div></nav>
+          <div data-cat></div>
+        </div>
+      </section>
+      <aside class="basket" data-basket aria-label="Ma sélection" aria-hidden="true">
+        <button type="button" class="basket__x" data-basket-x aria-label="Fermer la sélection">×</button>
+        <p class="sc">Ma sélection</p><h4>Votre demande de devis</h4><div data-basket-in></div>
+      </aside>
+    </div>
+
+    <section class="cta">
+      <img class="cta__bg" src="https://images.unsplash.com/photo-1675179181126-ccb9633ce790?auto=format&fit=crop&w=1800&q=70" alt="">
+      <div class="wrap">
+        <h2>Un besoin précis ? <em>Composons votre programme.</em></h2>
+        <div class="coda__row"><p>Nous combinons les formations, adaptons les durées et intégrons un suivi terrain selon vos objectifs.</p>
+          <a class="btn" href="contact.html">Demander une proposition <span class="arr">→</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sheet" data-sheet role="dialog" aria-modal="true" aria-labelledby="sh-t" aria-hidden="true"></div>
+
+  <div class="switch" role="group" aria-label="Choisir l’aperçu"><span>Aperçu</span>
+    <button type="button" data-sw="O" aria-pressed="true">O · Programmes</button>
+    <button type="button" data-sw="P" aria-pressed="false">P · Catalogue</button>
+  </div>
+
+  <div data-footer></div>
+  <script src="js/data.js?v=4"></script>
+  <script>
+  (() => {
+    const D = window.MAESTRIA, F = D.formations, P = D.poles;
+    const pole = id => P.find(p => p.id === id);
+    const byCode = c => F.find(f => f.code === c);
+    const inPole = id => F.filter(f => f.pole === id);
+    const days = f => parseInt(f.duree, 10) || 1;
+    const li = a => a.map(x => `<li>${x}</li>`).join("");
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    /* « Thème : détail » → thème en gras (comme les « Distinctive Topics » du Ritz-Carlton) */
+    const lead = s => { const i = s.indexOf(" : "); return i > 0 && i < 70 ? `<b>${s.slice(0, i)}</b> — ${s.slice(i + 3)}` : s; };
+    const roles = f => f.public.replace(/\.$/, "").split(/,\s*|\s+et\s+/).map(s => s.trim()).filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1));
+    const badges = f => [f.pole === "0" ? `<span class="badge badge--ink">Socle</span>` : "", days(f) > 1 ? `<span class="badge badge--gold">Parcours ${f.duree}</span>` : ""].join("");
+
+    /* ---------- O · Programmes ---------- */
+    document.querySelector("[data-prg]").innerHTML = P.map(p => `<div class="prg__pole">
+      <div class="prg__ph"><span>Pôle ${p.id}</span><h3>${p.nom}</h3></div>
+      <div class="prg__cols" aria-hidden="true"><span>Programme</span><span>Pour qui</span><span>Durée</span></div>
+      ${inPole(p.id).map(f => `<button type="button" class="prg__row" data-open="${f.code}">
+        <span><b>${f.titre}</b><span class="hook">« ${f.citation} »</span></span>
+        <span class="who">${f.public}</span>
+        <span class="dur">${f.duree}<small>${f.heures}</small></span></button>`).join("")}
+    </div>`).join("");
+
+    /* ---------- P · Catalogue ---------- */
+    const cat = document.querySelector("[data-cat]"), catnav = document.querySelector("[data-catnav]");
+    const sel = [];
+    function renderCat(q = "") {
+      const rx = q.trim().length > 1 ? new RegExp(esc(q.trim()), "i") : null;
+      const hit = f => !rx || rx.test(f.titre + " " + f.citation + " " + f.public + " " + f.finalite);
+      const hl = s => rx ? s.replace(new RegExp(esc(q.trim()), "gi"), m => `<mark>${m}</mark>`) : s;
+      const groups = P.map(p => ({ p, fs: inPole(p.id).filter(hit) })).filter(g => g.fs.length);
+      catnav.innerHTML = groups.map(({ p, fs }) => `<a href="#c-${p.id}" data-cn="${p.id}">${p.court}<span>${fs.length}</span></a>`).join("");
+      cat.innerHTML = groups.length ? groups.map(({ p, fs }) => `<section class="cat__sec" id="c-${p.id}" data-cs="${p.id}">
+        <h3>${p.nom}</h3><p>${p.texte}</p>
+        ${fs.map(f => `<div class="cat__row"><div><div class="t"><button type="button" class="open" data-open="${f.code}">${hl(f.titre)}</button>${badges(f)}</div>
+          <small>« ${hl(f.citation)} »</small></div>
+          <span class="dur">${f.duree}<span>${f.heures}</span></span>
+          <button type="button" class="star" data-star="${f.code}" aria-pressed="${sel.includes(f.code)}" aria-label="Ajouter « ${f.titre} » à ma sélection">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>${sel.includes(f.code) ? "Sélectionnée" : "Sélectionner"}</span></button></div>`).join("")}
+      </section>`).join("") : `<p class="cat__none">Aucune formation ne correspond à « ${q} ». Essayez un autre mot, ou <a class="link" href="contact.html">décrivez-nous votre besoin</a>.</p>`;
+      spy();
+    }
+    const qIn = document.querySelector("[data-q]");
+    qIn.addEventListener("input", () => renderCat(qIn.value));
+    function spy() {
+      if (document.body.dataset.show !== "P") return;
+      let cur = null;
+      cat.querySelectorAll("[data-cs]").forEach(s => { if (!cur || s.getBoundingClientRect().top < innerHeight * .4) cur = s.dataset.cs; });
+      catnav.querySelectorAll("[data-cn]").forEach(a => a.classList.toggle("on", a.dataset.cn === cur));
+    }
+    addEventListener("scroll", () => requestAnimationFrame(spy), { passive: true });
+
+    const basket = document.querySelector("[data-basket]"), bIn = document.querySelector("[data-basket-in]"), bBtn = document.querySelector("[data-basket-btn]");
+    function renderBasket() {
+      const fs = sel.map(byCode), tot = fs.reduce((s, f) => s + days(f), 0);
+      bBtn.querySelector("[data-count]").textContent = fs.length;
+      bBtn.classList.remove("bump"); void bBtn.offsetWidth; bBtn.classList.add("bump"); setTimeout(() => bBtn.classList.remove("bump"), 300);
+      bIn.innerHTML = fs.length ? `<ul>${fs.map(f => `<li><span>${f.titre}<small>${pole(f.pole).court} · ${f.duree}</small></span><button type="button" data-star="${f.code}" aria-label="Retirer « ${f.titre} »">×</button></li>`).join("")}</ul>
+        <p class="sum"><b>${fs.length} formation${fs.length > 1 ? "s" : ""}</b> · environ ${tot} jour${tot > 1 ? "s" : ""}</p>
+        <a class="btn" href="contact.html?formation=${encodeURIComponent(sel[0])}">Demander un devis <span class="arr">→</span></a>`
+        : `<p class="sum">Sélectionnez des formations avec l’étoile : elles s’ajoutent ici pour une seule demande de devis.</p>`;
+    }
+    function toggle(code) {
+      const i = sel.indexOf(code); i < 0 ? sel.push(code) : sel.splice(i, 1);
+      document.querySelectorAll(`[data-star="${code}"].star`).forEach(b => { b.setAttribute("aria-pressed", sel.includes(code)); const s = b.querySelector("span"); if (s) s.textContent = sel.includes(code) ? "Sélectionnée" : "Sélectionner"; });
+      renderBasket();
+      if (i < 0) openBasket(true);
+    }
+    function openBasket(on) { basket.classList.toggle("open", on); basket.setAttribute("aria-hidden", !on); }
+    bBtn.addEventListener("click", () => openBasket(!basket.classList.contains("open")));
+    document.querySelector("[data-basket-x]").addEventListener("click", () => openBasket(false));
+    renderCat(); renderBasket();
+
+    /* ---------- Fiches plein écran ---------- */
+    const sheet = document.querySelector("[data-sheet]");
+    let back = null, isOpen = false;
+    const top = (f, mode) => `<div class="sheet__top"><div class="wrap"><p>Formations / ${pole(f.pole).court} / <b>${f.titre}</b></p>
+      <button type="button" class="sheet__x" data-close>Fermer <span aria-hidden="true">×</span></button></div></div>`;
+    function sheetO(f) {
+      const p = pole(f.pole);
+      return top(f) + `<header class="so__hero"><div class="so__txt"><p class="sc">Pôle ${p.id} · ${p.nom}</p><q>${f.citation}</q><h1 id="sh-t">${f.titre}</h1></div>
+        <div class="so__img"><img src="${D.photo(p.photo, 1200)}" alt=""></div></header>
+        <div class="wrap so__body"><div>
+          <p class="so__intro">${f.finalite}</p>
+          <h2 class="lbl">Ce que vous aborderez</h2><ul class="so__topics">${f.contenu.map(c => `<li>${lead(c)}</li>`).join("")}</ul>
+          <h2 class="lbl">Pour qui</h2><div class="so__who">${roles(f).map(r => `<span>${r}</span>`).join("")}</div>
+          ${f.note ? `<p class="fx__note" style="margin-top:40px;padding:18px 20px;background:var(--sand);border-left:3px solid var(--c-accent)"><b>Point de vigilance.</b> ${f.note}</p>` : ""}
+        </div>
+        <aside class="so__side">
+          <div><h2 class="lbl">Disponible en</h2><div class="so__avail">
+            <div class="main"><b>Formation complète</b><span>${f.duree} · ${f.heures}</span></div>
+            <div><b>Atelier</b><span>2 à 4 h</span></div>
+            <div><b>Masterclass</b><span>1 h 30 à 3 h</span></div>
+            <div><b>Conférence</b><span>45 min à 1 h 30</span></div></div>
+            <p class="so__note">Formats courts construits sur le même thème, après cadrage.</p></div>
+          <div class="so__contact"><p>Parlons de vos équipes et de vos objectifs : nous adaptons le programme à votre contexte.</p>
+            <a class="btn" href="contact.html?formation=${encodeURIComponent(f.code)}">Organiser ce programme <span class="arr">→</span></a></div>
+        </aside></div>`;
+    }
+    function sheetP(f) {
+      const p = pole(f.pole);
+      const secs = [["pourqui", "Pour qui"], ["objectifs", "Objectif"], ["programme", "Programme"], ["pedagogie", "Pédagogie"], ["evaluation", "Évaluation"], ["organisation", "Organisation"]];
+      return top(f) + `<header class="sp__head"><div class="wrap">
+          <div class="sp__badges"><span class="badge">${p.court}</span>${badges(f)}</div>
+          <h1 id="sh-t">${f.titre}</h1><q>${f.citation}</q>
+          <div class="sp__facts"><div><span>Durée</span><b>${f.duree} · ${f.heures}</b></div><div><span>Format</span><b>Présentiel, inter ou intra</b></div>
+            <div><span>Évaluation</span><b>Initiale et finale</b></div><div><span>Tarif</span><b>Sur devis</b></div></div></div></header>
+        <nav class="sp__nav" aria-label="Sections de la fiche"><div class="wrap">${secs.map(([id, l], i) => `<a href="#s-${id}" data-sn="${id}"${i ? "" : ' class="on"'}>${l}</a>`).join("")}</div></nav>
+        <div class="wrap sp__grid"><div>
+          <section class="sp__sec" id="s-pourqui" data-ss="pourqui"><h2 class="lbl">Pour qui</h2><p>${f.public}</p></section>
+          <section class="sp__sec" id="s-objectifs" data-ss="objectifs"><h2 class="lbl">Objectif</h2><p style="font:700 20px/1.45 var(--head)">${f.finalite}</p></section>
+          <section class="sp__sec" id="s-programme" data-ss="programme"><h2 class="lbl">Programme</h2><ol class="sp__mods">${f.contenu.map(c => `<li><span>${lead(c)}</span></li>`).join("")}</ol></section>
+          <section class="sp__sec" id="s-pedagogie" data-ss="pedagogie"><h2 class="lbl">Pédagogie</h2><ul class="sp__ul">${li(f.pedagogie || D.pedagogieCommune)}</ul></section>
+          <section class="sp__sec" id="s-evaluation" data-ss="evaluation"><h2 class="lbl">Évaluation des acquis</h2><ul class="sp__ul">${li(f.evaluation || D.evaluationCommune)}</ul>
+            ${f.note ? `<p style="margin-top:18px;padding:16px 18px;background:var(--sand);border-left:3px solid var(--c-accent)"><b>Point de vigilance.</b> ${f.note}</p>` : ""}</section>
+          <section class="sp__sec" id="s-organisation" data-ss="organisation"><h2 class="lbl">Organisation</h2>
+            <div class="sp__tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="intra">Intra-entreprise</button><button type="button" role="tab" aria-selected="false" data-tab="inter">Inter-entreprises</button></div>
+            <div class="sp__panel" data-panel="intra"><b>Pour vos équipes, dans vos locaux ou un lieu choisi.</b><ul><li>Contenu adapté à votre secteur après un échange de cadrage.</li><li>Dates fixées avec vous.</li><li>Évaluation et bilan de la session.</li></ul></div>
+            <div class="sp__panel" data-panel="inter" hidden><b>Sessions ouvertes à plusieurs organisations.</b><ul><li>Calendrier des prochaines sessions : à venir.</li><li>Inscription possible pour un ou plusieurs collaborateurs.</li></ul></div></section>
+        </div>
+        <aside class="sp__aside"><p class="sc">${f.duree} · ${f.heures}</p><strong>Sur devis</strong><p>Tarif selon le format, le nombre de participants et l’adaptation du contenu.</p>
+          <a class="btn" href="contact.html?formation=${encodeURIComponent(f.code)}">Demander un devis <span class="arr">→</span></a>
+          <a class="ghost" href="contact.html?formation=${encodeURIComponent(f.code)}&rappel=1">Être rappelé</a>
+          <p class="mini"><a href="mailto:?subject=${encodeURIComponent("Formation MAESTRIA : " + f.titre)}&body=${encodeURIComponent(location.origin + location.pathname + "#f-" + f.code.replace(".", "-"))}">Envoyer à un collègue</a></p></aside>
+        </div>`;
+    }
+    function open(code) {
+      const f = byCode(code); if (!f) return;
+      if (!isOpen) back = document.activeElement;
+      isOpen = true;
+      sheet.innerHTML = document.body.dataset.show === "P" ? sheetP(f) : sheetO(f);
+      sheet.scrollTop = 0;
+      sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      history.replaceState(null, "", "#f-" + code.replace(".", "-"));
+      sheet.querySelector("[data-close]").focus({ preventScroll: true });
+    }
+    function close() {
+      isOpen = false;
+      sheet.classList.remove("open"); sheet.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      history.replaceState(null, "", location.pathname + location.search);
+      if (back) back.focus({ preventScroll: true });
+    }
+    sheet.addEventListener("scroll", () => {
+      let cur = "pourqui";
+      sheet.querySelectorAll("[data-ss]").forEach(s => { if (s.getBoundingClientRect().top < 220) cur = s.dataset.ss; });
+      sheet.querySelectorAll("[data-sn]").forEach(a => a.classList.toggle("on", a.dataset.sn === cur));
+    }, { passive: true });
+    document.addEventListener("click", e => {
+      const s = e.target.closest("[data-star]"); if (s) { toggle(s.dataset.star); return; }
+      const o = e.target.closest("[data-open]"); if (o) { open(o.dataset.open); return; }
+      if (e.target.closest("[data-close]")) { close(); return; }
+      const sn = e.target.closest("[data-sn]");
+      if (sn) { e.preventDefault(); const t = sheet.querySelector(`[data-ss="${sn.dataset.sn}"]`); sheet.scrollTo({ top: t.offsetTop - 130, behavior: "smooth" }); return; }
+      const tb = e.target.closest("[data-tab]");
+      if (tb) { sheet.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b === tb)); sheet.querySelectorAll("[data-panel]").forEach(p => (p.hidden = p.dataset.panel !== tb.dataset.tab)); }
+    });
+    addEventListener("keydown", e => { if (e.key === "Escape") { if (isOpen) close(); else openBasket(false); } });
+    /* ---------- Bascule ---------- */
+    const sw = document.querySelector(".switch");
+    if (/[?&]v=P\b/.test(location.search)) { document.body.dataset.show = "P"; sw.querySelectorAll("[data-sw]").forEach(x => x.setAttribute("aria-pressed", x.dataset.sw === "P")); }
+    const h = location.hash.match(/^#f-(\d)-(\d)$/); if (h) open(`${h[1]}.${h[2]}`);
+    sw.addEventListener("click", e => {
+      const b = e.target.closest("[data-sw]"); if (!b) return;
+      document.body.dataset.show = b.dataset.sw;
+      sw.querySelectorAll("[data-sw]").forEach(x => x.setAttribute("aria-pressed", x === b));
+      openBasket(false); spy();
+    });
+  })();
+  </script>
+  <script src="js/main.js?v=5"></script>
+</body>
+</html>

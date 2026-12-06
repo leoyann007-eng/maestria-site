@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — MAESTRIA</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta name="description" content="Contactez MAESTRIA pour une formation, un audit, un accompagnement ou une conférence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/motion-plus.css?v=1">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+</head>
+<body data-page="contact">
+  <div data-header></div>
+
+  <main id="contenu">
+    <header class="page-head">
+      <img class="page-head__bg" src="https://images.unsplash.com/photo-1573496528298-f0e9d3c7ce55?auto=format&fit=crop&w=1800&q=70" alt="">
+      <div class="wrap">
+        <p class="crumb sc"><a href="index.html">Accueil</a><span>/</span><span>Contact</span></p>
+        <h1>Commençons <em>par vous écouter.</em></h1>
+        <p>Décrivez votre besoin : nous revenons vers vous pour un échange initial, puis un cadrage et une proposition adaptée.</p>
+      </div>
+    </header>
+
+    <section class="mvt">
+      <div class="wrap contact-grid">
+        <div class="contact-card reveal">
+          <p class="sub">Coordonnées</p>
+          <dl class="coords" data-coords></dl>
+          <p class="sub" style="margin-top:36px">Ce qui se passe ensuite</p>
+          <ol class="steps">
+            <li><b>Échange</b><span>Comprendre votre contexte.</span></li>
+            <li><b>Cadrage</b><span>Objectifs, public, périmètre.</span></li>
+            <li><b>Proposition</b><span>Démarche, calendrier, budget.</span></li>
+          </ol>
+        </div>
+
+        <form class="form reveal" data-contact>
+          <div class="field"><label for="nom">Nom et prénom</label><input id="nom" name="nom" required autocomplete="name"></div>
+          <div class="field"><label for="organisation">Organisation</label><input id="organisation" name="organisation" autocomplete="organization"></div>
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+          <div class="field field--full"><label for="objet">Objet de la demande</label><select id="objet" name="objet" required></select></div>
+          <div class="field field--full"><label for="message">Votre besoin</label><textarea id="message" name="message" placeholder="Contexte, public concerné, nombre de participants, échéance…"></textarea></div>
+          <div class="form__foot">
+            <button class="btn" type="submit">Envoyer la demande <span class="arr">→</span></button>
+            <small>Le bouton ouvre votre messagerie avec la demande déjà rédigée. Vos informations restent confidentielles.</small>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
+  <script src="js/motion-plus.js?v=1"></script>
+  <script>
+    const c = MAESTRIA.contact;
+    document.querySelector("[data-coords]").innerHTML = [
+      ["Téléphone", c.telephone], ["E-mail", c.email], ["Adresse", c.adresse]
+    ].map(([k, v]) => `<div><dt class="sc">${k}</dt><dd>${v}</dd></div>`).join("");
+  </script>
+</body>
+</html>

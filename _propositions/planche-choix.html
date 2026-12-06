@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Choix</title>
+<style>body{margin:0;font:13px/1.2 Arial;background:#222;color:#fff}.g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:6px}figure{margin:0}img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}figcaption{padding:3px 2px}</style></head>
+<body><div class="g" id="g"></div><script src="../js/data.js"></script><script>
+fetch("../formations-apercu-4.html").then(r=>r.text()).then(t=>{const m=t.match(/const PHOTO = (\{[\s\S]*?\});/)[1];const PHOTO=Function("return "+m)();
+document.getElementById("g").innerHTML=MAESTRIA.formations.map(f=>`<figure><img src="${MAESTRIA.photo(PHOTO[f.code],400)}"><figcaption>${f.code} ${f.titre}</figcaption></figure>`).join("")});
+</script></body></html>

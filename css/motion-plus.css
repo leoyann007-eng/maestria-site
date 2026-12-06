@@ -1,0 +1,84 @@
+/* MAESTRIA — mouvements complémentaires (sobres)
+   Tout est conditionné à la classe .motion : rien ne bouge si le visiteur
+   a demandé moins d'animations (prefers-reduced-motion). */
+
+@keyframes mp-breathe { from { scale: 1; } to { scale: 1.06; } }
+@keyframes mp-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* 1. Arrivée et départ de page : fondu court */
+.motion body { animation: mp-in .5s ease backwards; }
+.motion body.is-leaving { opacity: 0; transition: opacity .25s ease; }
+
+/* 2. Titres de section : les mots montent un à un, derrière un masque */
+.mw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.mw__i { display: inline-block; }
+.motion .mwords .mw__i { transform: translateY(108%); transition: transform .9s var(--ease-out); transition-delay: calc(var(--w, 0) * 45ms); }
+.motion .mwords.in .mw__i { transform: none; }
+
+/* 3. Photos de contenu : dévoilement de bas en haut */
+.motion .mimg { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--ease-io); }
+.motion .mimg.in { clip-path: inset(0); }
+
+/* 4. Photo d'accueil : respiration très lente après l'entrée */
+.motion .hero__media img { animation: mv-settle 2.6s var(--ease-out) .1s backwards, mp-breathe 24s ease-in-out 2.7s infinite alternate; }
+
+/* 5. Boutons : la couleur de survol glisse de gauche à droite */
+.btn { --sw: var(--ink); }
+.btn--dark { --sw: var(--c-accent); }
+.on-dark .btn, .hero .btn, .cta .btn { --sw: var(--paper); }
+.motion .btn {
+  background-image: linear-gradient(var(--sw), var(--sw));
+  background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
+  transition: background-size .5s var(--ease-out), color .3s ease .05s, border-color .3s ease, transform .25s;
+}
+.motion .btn:hover { background-size: 100% 100%; }
+.motion .btn:hover,
+.motion .on-dark .btn:not(.btn--ghost):hover,
+.motion .hero .btn:not(.btn--ghost):hover,
+.motion .cta .btn:not(.btn--ghost):hover { background-color: var(--c-accent); background-image: linear-gradient(var(--sw), var(--sw)); border-color: var(--sw); }
+.motion .btn--dark:hover { background-color: var(--ink); }
+.motion .btn--ghost:hover,
+.motion .on-dark .btn--ghost:hover,
+.motion .hero .btn--ghost:hover,
+.motion .cta .btn--ghost:hover { background-color: transparent; background-image: linear-gradient(var(--sw), var(--sw)); }
+
+/* 6. Catalogue : les cartes réapparaissent en douceur quand on change de filtre */
+.motion .grid4.flt .tile:not([hidden]) { animation: mv-rise .6s var(--ease-out) backwards; animation-delay: calc(var(--t, 0) * 40ms); }
+
+/* ---------------------------------------------------------------------
+   Niveau 2 — un peu plus de vie, toujours sobre
+   --------------------------------------------------------------------- */
+
+/* 7. Photos en parallaxe : elles glissent légèrement dans leur cadre au défilement */
+.motion .plx { translate: 0 var(--ply, 0px); scale: 1.12; will-change: translate; }
+.motion .tile:hover .tile__img img.plx { scale: 1.17; }
+
+/* 8. Bandeau de mots-clés qui défile lentement (accueil) */
+@keyframes mp-marq { to { transform: translateX(-50%); } }
+.marq { background: var(--ink); color: var(--paper); overflow: hidden; padding: 22px 0; border-block: 1px solid color-mix(in srgb, var(--c-accent) 30%, var(--ink)); }
+.marq__track { display: flex; width: max-content; animation: mp-marq 48s linear infinite; }
+.marq:hover .marq__track { animation-play-state: paused; }
+.marq__track span { font: 800 clamp(22px, 2.4vw, 34px)/1 var(--head); letter-spacing: -.02em; white-space: nowrap; padding: 0 28px; display: inline-flex; align-items: center; gap: 56px; }
+.marq__track span::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c-accent); }
+.marq__track span:nth-child(even) { color: var(--c-accent); }
+
+/* 9. Halo doré qui suit la souris sur les blocs sombres */
+.motion .has-spot { isolation: isolate; }
+.motion .spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s ease;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c-accent) 16%, transparent), transparent 70%); }
+.motion .has-spot:hover .spot { opacity: 1; }
+
+/* 10. Méthode en cinq étapes : une ligne d'or se remplit au défilement */
+.motion .score { position: relative; padding-top: 34px; }
+.motion .score::before, .motion .score::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; }
+.motion .score::before { background: color-mix(in srgb, var(--c-light) 14%, transparent); }
+.motion .score::after { background: var(--c-accent); transform-origin: left; transform: scaleX(var(--prog, 0)); }
+.motion .score__step { transition: opacity .5s ease, transform .45s var(--ease-out), box-shadow .45s var(--ease-out); }
+.motion .score.tracking .score__step:not(.lit) { opacity: .45; }
+.motion .score__step.lit::before { color: var(--c-accent); transition: color .4s ease; }
+
+/* 11. Boutons principaux légèrement « aimantés » par la souris */
+.motion .btn { translate: var(--bx, 0) var(--by, 0); }
+.motion .btn.is-mag { transition: background-size .5s var(--ease-out), color .3s ease .05s, border-color .3s ease, transform .25s, translate .15s linear; }
+
+@media (max-width: 900px) { .motion .plx { scale: 1.08; } }

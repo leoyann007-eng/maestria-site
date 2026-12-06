@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Planche photos</title>
+<style>body{margin:0;font:12px/1.2 Arial;background:#222;color:#fff}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}figure{margin:0}img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}figcaption{padding:3px 2px;font-weight:bold}</style></head>
+<body><div class="g" id="g"></div>
+<script>
+const ids = {A:"1573164574572-cb89e39749b4",B:"1739298061707-cefee19941b7",C:"1573167627769-e201a7ddf409",D:"1779591211593-0d43f83540d6",E:"1790773459269-569e9aa6018a",F:"1713942686354-8b400056c666",G:"1653669486397-b802144ae64a",H:"1632923945736-f8d20278a302",I:"1744973055006-a1c7dd30da62",J:"1615891081220-9116de3e1afd",K:"1573497701240-345a300b8d36",L:"1768948166220-4de4adeeb3ff",M:"1653566031486-dc4ead13a35d",N:"1778940517298-b83d459971fd",O:"1573496267526-08a69e46a409",P:"1739303987830-ca19742b19bc"};
+document.getElementById("g").innerHTML = Object.entries(ids).map(([k,v])=>`<figure><img src="https://images.unsplash.com/photo-${v}?auto=format&fit=crop&w=300&q=60" alt=""><figcaption>${k}</figcaption></figure>`).join("");
+</script></body></html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propositions 2 — sans cartes · MAESTRIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-dark:#3B2A1F; --c-light:#F7F2EA; --c-accent:#E1A94D;
+  --ink: var(--c-dark); --paper: var(--c-light);
+  --muted: color-mix(in srgb, var(--c-dark) 70%, var(--c-light));
+  --rule: color-mix(in srgb, var(--c-dark) 16%, var(--c-light));
+  --rule-dark: color-mix(in srgb, var(--c-light) 18%, var(--c-dark));
+  --on-dark: color-mix(in srgb, var(--c-light) 78%, var(--c-dark));
+  --accent-ink: color-mix(in srgb, var(--c-accent) 62%, var(--c-dark));
+  --sand: color-mix(in srgb, var(--c-dark) 6%, var(--c-light));
+  --f: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--f); -webkit-font-smoothing: antialiased; }
+h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.025em; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+.wrap { width: min(100% - 48px, 1200px); margin-inline: auto; }
+.sc { font: 700 12px/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow { display: inline-flex; gap: 12px; align-items: center; color: var(--accent-ink); margin-bottom: 16px; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--c-accent); }
+.dark { background: var(--ink); color: var(--paper); }
+.dark .eyebrow { color: var(--c-accent); }
+.sandbg { background: var(--sand); }
+.sec { padding: 96px 0; position: relative; }
+.sec h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; max-width: 22ch; margin-bottom: 48px; }
+.lbl { position: absolute; top: 20px; right: 24px; color: var(--muted); z-index: 3; }
+.dark .lbl { color: var(--on-dark); }
+
+.picker { position: sticky; top: 0; z-index: 20; background: var(--ink); color: var(--paper); }
+.picker .wrap { display: flex; align-items: center; gap: 24px; padding: 14px 0; flex-wrap: wrap; }
+.picker b { font-weight: 800; letter-spacing: .16em; }
+.picker a { color: var(--on-dark); font-size: 14px; }
+.picker nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.picker button { background: transparent; color: var(--paper); border: 1.5px solid var(--rule-dark); padding: 10px 16px; font: 700 14px/1 var(--f); cursor: pointer; border-radius: 3px; }
+.picker button[aria-pressed="true"] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-dark); }
+.intro { padding: 40px 0 8px; }
+.intro h1 { font-size: clamp(26px, 3vw, 38px); font-weight: 800; letter-spacing: -.02em; margin: 0 0 10px; }
+.intro p { color: var(--muted); max-width: 72ch; }
+.tag { color: var(--accent-ink); margin-bottom: 6px; }
+
+[data-v] { display: none; }
+body[data-show="D"] [data-v="D"], body[data-show="E"] [data-v="E"], body[data-show="F"] [data-v="F"] { display: block; }
+
+/* =================== D · RÉCIT AU DÉFILEMENT =================== */
+/* Pôles : photo fixe à gauche qui change selon le texte lu à droite */
+.dP { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+.dP__media { position: sticky; top: 110px; height: calc(100vh - 160px); max-height: 620px; border-radius: 4px; overflow: hidden; background: var(--ink); }
+.dP__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.08; transition: opacity .8s ease, scale 1.8s var(--ease); }
+.dP__media img.on { opacity: 1; scale: 1; }
+.dP__count { position: absolute; left: 28px; bottom: 24px; z-index: 2; color: var(--paper); font: 800 64px/1 var(--f); letter-spacing: -.04em; }
+.dP__count small { font-size: 18px; color: var(--c-accent); letter-spacing: 0; margin-left: 6px; }
+.dP__text article { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--rule); opacity: .28; transition: opacity .6s ease; }
+.dP__text article.on { opacity: 1; }
+.dP__text .sc { color: var(--accent-ink); margin-bottom: 14px; }
+.dP__text h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 800; margin-bottom: 16px; }
+.dP__text p { color: var(--muted); font-size: 19px; max-width: 40ch; margin-bottom: 22px; }
+.dP__text a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--c-accent); padding-bottom: 4px; align-self: flex-start; }
+
+/* Méthode : écran épinglé, les étapes défilent sur place */
+.dM { height: 420vh; position: relative; }
+.dM__pin { position: sticky; top: 64px; height: calc(100vh - 64px); display: flex; align-items: center; overflow: hidden; }
+.dM__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; width: 100%; }
+.dM__big { position: relative; height: 1em; font: 800 clamp(160px, 22vw, 300px)/1 var(--f); letter-spacing: -.06em; color: var(--c-accent); }
+.dM__big span { position: absolute; inset: 0; opacity: 0; transform: translateY(40px); transition: opacity .6s ease, transform .8s var(--ease); }
+.dM__big span.on { opacity: 1; transform: none; }
+.dM__steps { position: relative; min-height: 190px; }
+.dM__steps div { position: absolute; inset: 0; opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .7s var(--ease); }
+.dM__steps div.on { opacity: 1; transform: none; }
+.dM__steps h3 { font-size: clamp(32px, 3.6vw, 52px); font-weight: 800; margin-bottom: 16px; }
+.dM__steps p { color: var(--on-dark); font-size: 20px; max-width: 34ch; }
+.dM__bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 40px; }
+.dM__bar i { display: block; height: 3px; background: var(--rule-dark); position: relative; overflow: hidden; }
+.dM__bar i::after { content: ""; position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--f, 0)); }
+.dM__bar span { display: block; margin-top: 10px; font-size: 12px; color: var(--on-dark); }
+
+/* Valeurs : bande horizontale entraînée par le défilement vertical */
+.dV { height: 300vh; position: relative; }
+.dV__pin { position: sticky; top: 64px; height: calc(100vh - 64px); overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.dV__track { display: flex; gap: 8vw; padding-left: max(24px, calc((100vw - 1200px) / 2)); will-change: transform; }
+.dV__item { flex: none; width: auto; min-width: min(420px, 70vw); }
+.dV__item b { white-space: nowrap; }
+.dV__item b { display: block; font: 800 clamp(56px, 7vw, 104px)/1 var(--f); letter-spacing: -.045em; margin-bottom: 20px; }
+.dV__item b em { font-style: normal; color: var(--c-accent); }
+.dV__item p { color: var(--muted); font-size: 19px; max-width: 34ch; border-top: 2px solid var(--c-accent); padding-top: 16px; }
+
+/* =================== E · PANNEAUX INTERACTIFS =================== */
+/* Pôles : bandes photo verticales, celle survolée s'ouvre */
+.eP { display: flex; gap: 8px; height: 520px; }
+.eP a { position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 4px; color: var(--paper); text-decoration: none; isolation: isolate; transition: flex-grow .8s var(--ease); }
+.eP a.on { flex-grow: 5; }
+.eP img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.eP a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--c-dark) 62%, transparent); transition: background .6s; }
+.eP a.on::before { background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--c-dark) 92%, transparent) 85%); }
+.eP .v { position: absolute; left: 50%; bottom: 28px; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); white-space: nowrap; font: 800 18px/1 var(--f); transition: opacity .3s; }
+.eP .v small { color: var(--c-accent); margin-bottom: 14px; font-size: 13px; letter-spacing: .14em; }
+.eP a.on .v { opacity: 0; }
+.eP .t { position: absolute; left: 32px; right: 32px; bottom: 30px; opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .6s var(--ease); }
+.eP a.on .t { opacity: 1; transform: none; transition-delay: .25s; }
+.eP .t .sc { color: var(--c-accent); }
+.eP .t h3 { font-size: 30px; font-weight: 800; margin: 10px 0 10px; max-width: 18ch; }
+.eP .t p { color: var(--on-dark); max-width: 44ch; }
+
+/* Méthode : grands numéros cliquables + avance automatique */
+.eM__nums { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--rule-dark); }
+.eM__nums button { all: unset; cursor: pointer; padding: 0 0 22px; position: relative; font: 800 clamp(48px, 6vw, 84px)/1 var(--f); letter-spacing: -.05em; color: var(--rule-dark); transition: color .4s; }
+.eM__nums button.on { color: var(--c-accent); }
+.eM__nums button::after { content: ""; position: absolute; left: 0; right: 16px; bottom: -1px; height: 3px; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
+.eM__nums button.on::after { animation: eFill 5s linear forwards; }
+@keyframes eFill { to { transform: scaleX(1); } }
+.eM__panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; padding-top: 40px; min-height: 180px; }
+.eM__panel h3 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; }
+.eM__panel p { color: var(--on-dark); font-size: 20px; }
+.eM__panel > * { animation: eIn .7s var(--ease); }
+@keyframes eIn { from { opacity: 0; transform: translateY(14px); } }
+
+/* Valeurs : un seul mot à la fois, au centre */
+.eVs { height: 520vh; position: relative; }
+.eV__pin { position: sticky; top: 64px; height: calc(100vh - 64px); display: flex; align-items: center; overflow: hidden; }
+.eV { text-align: center; }
+.eV__word { font: 800 clamp(48px, 8.6vw, 150px)/1.05 var(--f); letter-spacing: -.05em; min-height: 1.15em; position: relative; overflow: hidden; padding-bottom: .06em; }
+.eV__word span { display: inline-block; }
+.eV__word .w { position: absolute; left: 0; right: 0; top: 0; white-space: nowrap; }
+/* Le mot sortant part d'un bloc, vite ; le nouveau n'entre qu'une fois le premier sorti */
+.eV__word .w.out { animation: wOut .28s cubic-bezier(.55, 0, 1, .45) forwards; }
+.eV__word .w.in span { animation: lIn .85s var(--ease) backwards; animation-delay: calc(.3s + var(--k) * 24ms); }
+.eV__word.back .w.out { animation-name: wOutB; }
+.eV__word.back .w.in span { animation-name: lInB; }
+@keyframes wOut { to { transform: translateY(-38%); opacity: 0; } }
+@keyframes wOutB { to { transform: translateY(38%); opacity: 0; } }
+@keyframes lIn { from { transform: translateY(70%); opacity: 0; } }
+@keyframes lInB { from { transform: translateY(-70%); opacity: 0; } }
+.eV__desc span { display: inline-block; animation: eIn .7s var(--ease) .4s backwards; }
+.eV__desc.out span { animation: wOut .25s ease forwards; }
+.eV__track { width: min(320px, 60vw); height: 2px; margin: 26px auto 0; background: var(--rule); position: relative; }
+.eV__track i { position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.eV__desc { color: var(--muted); font-size: 21px; max-width: 46ch; margin: 22px auto 44px; min-height: 2.4em; }
+.eV__dots { display: inline-flex; gap: 10px; }
+.eV__dots button { all: unset; cursor: pointer; width: 48px; height: 48px; display: grid; place-items: center; border: 1.5px solid var(--rule); border-radius: 50%; font: 800 16px/1 var(--f); color: var(--muted); transition: all .3s; }
+.eV__dots button.on { background: var(--ink); border-color: var(--ink); color: var(--c-accent); }
+
+/* Formats : sélecteur à trois positions */
+.eF__switch { display: inline-flex; border: 1.5px solid var(--rule-dark); border-radius: 3px; padding: 4px; margin-bottom: 40px; position: relative; }
+.eF__switch button { all: unset; cursor: pointer; padding: 12px 22px; font: 700 15px/1 var(--f); position: relative; z-index: 1; color: var(--on-dark); transition: color .3s; }
+.eF__switch button.on { color: var(--c-dark); }
+.eF__switch i { position: absolute; top: 4px; bottom: 4px; left: 0; background: var(--c-accent); border-radius: 2px; transition: transform .5s var(--ease), width .5s var(--ease); }
+.eF__panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.eF__panel figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; }
+.eF__panel img { width: 100%; height: 100%; object-fit: cover; }
+.eF__panel h3 { font-size: clamp(30px, 3.2vw, 44px); font-weight: 800; margin-bottom: 18px; }
+.eF__panel p { color: var(--on-dark); font-size: 19px; }
+.eF__panel > * { animation: eIn .7s var(--ease); }
+
+/* =================== F · MANIFESTE =================== */
+/* Pôles : grands titres, la photo suit la souris */
+.fP { border-top: 2px solid var(--ink); position: relative; }
+.fP a { display: flex; align-items: baseline; gap: 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; position: relative; }
+.fP .n { font: 700 14px/1 var(--f); color: var(--accent-ink); letter-spacing: .14em; flex: none; width: 50px; }
+.fP h3 { font-size: clamp(28px, 4vw, 54px); font-weight: 800; letter-spacing: -.04em; transition: color .3s, transform .6s var(--ease); background: linear-gradient(var(--c-accent), var(--c-accent)) 0 92% / 0 6px no-repeat; transition: background-size .6s var(--ease), transform .6s var(--ease); }
+.fP a:hover h3 { background-size: 100% 6px; transform: translateX(10px); }
+.fP__float { position: fixed; left: 0; top: 0; width: 280px; height: 200px; pointer-events: none; z-index: 15; border-radius: 4px; overflow: hidden; opacity: 0; scale: .85; transition: opacity .3s ease, scale .5s var(--ease); }
+.fP__float.on { opacity: 1; scale: 1; }
+.fP__float img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Méthode : une seule phrase */
+.fM { font: 800 clamp(34px, 4.6vw, 64px)/1.22 var(--f); letter-spacing: -.035em; max-width: 20ch; }
+.fM span { color: var(--on-dark); }
+.fM em { font-style: normal; color: var(--c-accent); }
+.fM__notes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 56px; border-top: 1px solid var(--rule-dark); padding-top: 24px; }
+.fM__notes p { color: var(--on-dark); font-size: 15px; }
+.fM__notes b { display: block; color: var(--c-accent); font-size: 13px; letter-spacing: .12em; margin-bottom: 6px; }
+
+/* Valeurs : bandeau défilant */
+.fV { background: var(--c-accent); color: var(--c-dark); overflow: hidden; padding: 34px 0; border-block: 2px solid var(--c-dark); }
+.fV__row { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.fV__row span { font: 800 clamp(44px, 6vw, 84px)/1 var(--f); letter-spacing: -.04em; padding: 0 28px; white-space: nowrap; }
+.fV__row span::after { content: "✦"; font-size: .4em; vertical-align: middle; margin-left: 56px; }
+.fV:hover .fV__row { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.fV__def { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.fV__def b { display: block; font-size: 17px; margin-bottom: 6px; }
+.fV__def p { color: var(--muted); font-size: 15px; }
+
+/* Formats : trois affirmations */
+.fF div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end; padding: 34px 0; border-bottom: 1px solid var(--rule-dark); }
+.fF div:first-child { border-top: 1px solid var(--rule-dark); }
+.fF b { font: 800 clamp(40px, 5.4vw, 76px)/1 var(--f); letter-spacing: -.045em; }
+.fF b em { font-style: normal; color: var(--c-accent); }
+.fF h3 { font-size: 20px; margin-bottom: 6px; }
+.fF p { color: var(--on-dark); }
+
+@media (max-width: 900px) {
+  .dP { grid-template-columns: 1fr; } .dP__media { position: relative; top: 0; height: 300px; }
+  .dM__grid { grid-template-columns: 1fr; gap: 10px; } .dM__big { font-size: 120px; }
+  .eP { flex-direction: column; height: 760px; } .eP .v { writing-mode: horizontal-tb; transform: none; left: 24px; bottom: 50%; }
+  .eM__panel, .eF__panel, .fF div { grid-template-columns: 1fr; gap: 20px; }
+  .fM__notes, .fV__def { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .fV__row { animation: none; } * { transition: none !important; } }
+</style>
+</head>
+<body data-show="D">
+
+<div class="picker"><div class="wrap">
+  <b>MAESTRIA</b><span class="sc" style="color:var(--on-dark)">Propositions 2 · sans cartes</span>
+  <a href="cartes.html">← Propositions A, B, C</a>
+  <nav aria-label="Choisir une proposition">
+    <button data-p="D" aria-pressed="true">D · Récit au défilement</button>
+    <button data-p="E" aria-pressed="false">E · Panneaux interactifs</button>
+    <button data-p="F" aria-pressed="false">F · Manifeste</button>
+  </nav>
+</div></div>
+
+<div class="wrap intro"><p class="sc tag" id="tag"></p><h1 id="ttl"></h1><p id="txt"></p></div>
+
+<!-- ======================= D ======================= -->
+<div data-v="D">
+  <section class="sec sandbg"><span class="sc lbl">Accueil · les pôles</span><div class="wrap">
+    <p class="sc eyebrow">Nos pôles d’expertise</p><h2>Un socle fondateur, quatre pôles d’expertise.</h2>
+    <div class="dP"><div class="dP__media" id="dPm"></div><div class="dP__text" id="dPt"></div></div>
+  </div></section>
+
+  <section class="dark dM" id="dM"><span class="sc lbl">Accueil · la méthode</span>
+    <div class="dM__pin"><div class="wrap">
+      <p class="sc eyebrow">Notre méthode · cinq étapes</p>
+      <div class="dM__grid"><div class="dM__big" id="dMb"></div><div><div class="dM__steps" id="dMs"></div></div></div>
+      <div class="dM__bar" id="dMbar"></div>
+    </div></div>
+  </section>
+
+  <section class="dV" id="dV"><span class="sc lbl">Cabinet · les valeurs</span>
+    <div class="dV__pin">
+      <div class="wrap"><p class="sc eyebrow">Nos valeurs</p><h2 style="font-size:clamp(30px,3.4vw,46px);font-weight:800;margin-bottom:56px">Cinq valeurs qui guident nos interventions.</h2></div>
+      <div class="dV__track" id="dVt"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= E ======================= -->
+<div data-v="E">
+  <section class="sec sandbg"><span class="sc lbl">Accueil · les pôles</span><div class="wrap">
+    <p class="sc eyebrow">Nos pôles d’expertise</p><h2>Un socle fondateur, quatre pôles d’expertise.</h2>
+    <div class="eP" id="eP"></div>
+  </div></section>
+
+  <section class="sec dark"><span class="sc lbl">Accueil · la méthode</span><div class="wrap">
+    <p class="sc eyebrow">Notre méthode</p><h2>Un parcours de transformation en cinq étapes.</h2>
+    <div class="eM__nums" id="eMn"></div><div class="eM__panel" id="eMp"></div>
+  </div></section>
+
+  <section class="eVs" id="eVs"><span class="sc lbl">Cabinet · les valeurs</span>
+    <div class="eV__pin"><div class="wrap eV">
+      <p class="sc eyebrow">Nos valeurs</p>
+      <div class="eV__word" id="eVw"></div><p class="eV__desc" id="eVd"></p>
+      <div class="eV__dots" id="eVb"></div>
+      <div class="eV__track"><i id="eVp"></i></div>
+    </div></div>
+  </section>
+
+  <section class="sec dark"><span class="sc lbl">Conseil · les formats</span><div class="wrap">
+    <p class="sc eyebrow">Trois formats d’accompagnement</p><h2>Choisir le bon tempo.</h2>
+    <div class="eF__switch" id="eFs"><i></i></div><div class="eF__panel" id="eFp"></div>
+  </div></section>
+</div>
+
+<!-- ======================= F ======================= -->
+<div data-v="F">
+  <section class="sec"><span class="sc lbl">Accueil · les pôles</span><div class="wrap">
+    <p class="sc eyebrow">Nos pôles d’expertise</p>
+    <div class="fP" id="fP"></div>
+  </div><div class="fP__float" id="fPf"><img alt=""></div></section>
+
+  <section class="sec dark"><span class="sc lbl">Accueil · la méthode</span><div class="wrap">
+    <p class="sc eyebrow">Notre méthode</p>
+    <p class="fM"><em>Comprendre</em>, <span>puis</span> prendre conscience. <em>Expérimenter</em>, <span>puis</span> progresser. <span>Enfin,</span> <em>appliquer et transmettre.</em></p>
+    <div class="fM__notes" id="fMn"></div>
+  </div></section>
+
+  <div class="fV" aria-label="Nos valeurs"><div class="fV__row" id="fVr"></div></div>
+  <section class="sec" style="padding-top:56px"><span class="sc lbl">Cabinet · les valeurs</span><div class="wrap"><div class="fV__def" id="fVd"></div></div></section>
+
+  <section class="sec dark"><span class="sc lbl">Conseil · les formats</span><div class="wrap">
+    <p class="sc eyebrow">Trois formats d’accompagnement</p>
+    <div class="fF" id="fF"></div>
+  </div></section>
+</div>
+
+<script>
+const img = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const poles = [
+  ["0", "1573164574397-dd250bc8a598", "Culture de service", "Le socle fondateur : valeurs humaines, posture de service et comportements responsables."],
+  ["1", "1573879404555-3f82d0582798", "Expérience client et hospitalité", "Concevoir, délivrer et améliorer des expériences client de qualité."],
+  ["2", "1653566031587-74f7d86a2e71", "Management, leadership et performance collective", "Faire progresser les équipes et atteindre les résultats avec exigence et humanité."],
+  ["3", "1631131431211-4f768d89087d", "Développement humain et professionnalisme", "Renforcer la posture, les compétences relationnelles et le potentiel des personnes."],
+  ["4", "1758519288905-38b7b00c1023", "Développement commercial et performance des services", "Développer les ventes, les relations commerciales et la performance des activités de service."]
+];
+const etapes = [["Comprendre", "Les notions, les règles et les enjeux."], ["Prendre conscience", "Ses pratiques, ses écarts et ses leviers."], ["Expérimenter", "Jeux de rôle, simulations et mises en situation."], ["Progresser", "Feedback, autoévaluation et observation."], ["Appliquer et transmettre", "Plans d’action et accompagnement terrain."]];
+const valeurs = [["Excellence", "Rechercher la qualité, la rigueur et le progrès continu."], ["Humanité", "Placer la dignité, l’écoute, le respect et l’empathie au cœur des relations."], ["Professionnalisme", "Agir avec compétence, fiabilité, responsabilité et cohérence."], ["Apprentissage", "Faire de chaque expérience une occasion de comprendre, d’expérimenter et de progresser."], ["Impact", "Privilégier les changements observables et les résultats utiles."]];
+const formats = [["Ponctuel", "MAESTRIA Diagnostic", "Une photographie structurée de la situation, des points forts, des écarts et des priorités.", "1573167627769-e201a7ddf409", "Quelques <em>jours.</em>"], ["Projet", "MAESTRIA Transformation", "Un plan d’action accompagné, avec mobilisation des équipes et suivi des progrès.", "1573164574511-73c773193279", "Plusieurs <em>mois.</em>"], ["Dans la durée", "Partenaire de progrès", "Un accompagnement périodique pour soutenir la continuité, l’évaluation et l’amélioration.", "1573496528298-f0e9d3c7ce55", "Dans la <em>durée.</em>"]];
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+document.querySelectorAll("a[href='#']").forEach(a => a.addEventListener("click", e => e.preventDefault()));
+
+/* ---------- D ---------- */
+$("dPm").innerHTML = poles.map(([, ph], i) => `<img src="${img(ph, 1100)}" alt="" class="${i ? "" : "on"}">`).join("") + `<div class="dP__count" id="dPc">00<small>/ 04</small></div>`;
+$("dPt").innerHTML = poles.map(([n, , t, d], i) => `<article data-i="${i}" class="${i ? "" : "on"}"><span class="sc">Pôle ${n}</span><h3>${t}</h3><p>${d}</p><a href="#">Voir les formations →</a></article>`).join("");
+const dIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const i = +e.target.dataset.i;
+  document.querySelectorAll("#dPt article").forEach((a, j) => a.classList.toggle("on", i === j));
+  document.querySelectorAll("#dPm img").forEach((m, j) => m.classList.toggle("on", i === j));
+  $("dPc").innerHTML = `0${i}<small>/ 04</small>`;
+}), { rootMargin: "-45% 0px -45% 0px" });
+document.querySelectorAll("#dPt article").forEach(a => dIO.observe(a));
+
+$("dMb").innerHTML = etapes.map((_, i) => `<span class="${i ? "" : "on"}">0${i + 1}</span>`).join("");
+$("dMs").innerHTML = etapes.map(([t, d], i) => `<div class="${i ? "" : "on"}"><h3>${t}</h3><p>${d}</p></div>`).join("");
+$("dMbar").innerHTML = etapes.map(([t]) => `<div><i></i><span>${t}</span></div>`).join("");
+$("dVt").innerHTML = valeurs.map(([t, d], i) => `<div class="dV__item"><b>${t}<em>.</em></b><p>${d}</p></div>`).join("");
+
+function scrollD() {
+  if (document.body.dataset.show !== "D") return;
+  const m = $("dM").getBoundingClientRect();
+  const pm = clamp(-m.top / (m.height - innerHeight), 0, 1) * 5;
+  const cur = Math.min(4, Math.floor(pm));
+  document.querySelectorAll("#dMb span").forEach((s, j) => s.classList.toggle("on", j === cur));
+  document.querySelectorAll("#dMs > div").forEach((s, j) => s.classList.toggle("on", j === cur));
+  document.querySelectorAll("#dMbar i").forEach((b, j) => b.style.setProperty("--f", clamp(pm - j, 0, 1)));
+  const v = $("dV").getBoundingClientRect(), t = $("dVt");
+  const pv = clamp(-v.top / (v.height - innerHeight), 0, 1);
+  t.style.transform = `translateX(${-pv * Math.max(0, t.scrollWidth - innerWidth + 120)}px)`;
+}
+addEventListener("scroll", () => requestAnimationFrame(scrollD), { passive: true });
+
+/* ---------- E ---------- */
+$("eP").innerHTML = poles.map(([n, ph, t, d], i) => `<a href="#" class="${i ? "" : "on"}"><img src="${img(ph, 1100)}" alt=""><span class="v"><small>0${n}</small>${t.split(" ")[0]}…</span><div class="t"><span class="sc">Pôle ${n}</span><h3>${t}</h3><p>${d}</p></div></a>`).join("");
+document.querySelectorAll("#eP a").forEach(a => a.addEventListener("mouseenter", () => document.querySelectorAll("#eP a").forEach(b => b.classList.toggle("on", a === b))));
+
+let eStep = 0, eTimer;
+$("eMn").innerHTML = etapes.map((_, i) => `<button data-i="${i}">0${i + 1}</button>`).join("");
+function eGo(i) {
+  eStep = i;
+  document.querySelectorAll("#eMn button").forEach((b, j) => { b.classList.remove("on"); void b.offsetWidth; b.classList.toggle("on", j === i); });
+  $("eMp").innerHTML = `<h3>${etapes[i][0]}</h3><p>${etapes[i][1]}</p>`;
+  clearTimeout(eTimer); eTimer = setTimeout(() => eGo((eStep + 1) % 5), 5000);
+}
+document.querySelectorAll("#eMn button").forEach(b => b.addEventListener("click", () => eGo(+b.dataset.i)));
+eGo(0);
+
+/* Valeurs pilotées par le défilement : chaque valeur occupe une tranche de la section épinglée */
+let vStep = -1;
+$("eVb").innerHTML = valeurs.map(([t], i) => `<button data-i="${i}" aria-label="${t}">${t[0]}</button>`).join("");
+function vGo(i) {
+  if (i === vStep) return;
+  const w = $("eVw"), back = i < vStep;
+  w.classList.toggle("back", back);
+  // un seul mot sortant à la fois : les plus anciens disparaissent tout de suite
+  w.querySelectorAll(".w.out").forEach(o => o.remove());
+  w.querySelectorAll(".w").forEach(o => { o.classList.remove("in"); o.classList.add("out"); setTimeout(() => o.remove(), 300); });
+  const word = valeurs[i][0];
+  w.insertAdjacentHTML("beforeend", `<div class="w${vStep < 0 ? "" : " in"}">${[...word].map((c, k) => `<span style="--k:${k}">${c}</span>`).join("")}</div>`);
+  $("eVd").innerHTML = `<span>${valeurs[i][1]}</span>`;
+  document.querySelectorAll("#eVb button").forEach((b, j) => b.classList.toggle("on", j === i));
+  vStep = i;
+}
+function scrollE() {
+  if (document.body.dataset.show !== "E") return;
+  const r = $("eVs").getBoundingClientRect();
+  const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+  vGo(Math.min(4, Math.floor(p * 5)));
+  $("eVp").style.setProperty("--p", p.toFixed(3));
+}
+document.querySelectorAll("#eVb button").forEach(b => b.addEventListener("click", () => {
+  const s = $("eVs"), span = s.offsetHeight - innerHeight;
+  scrollTo({ top: s.offsetTop + span * ((+b.dataset.i + .5) / 5), behavior: "smooth" });
+}));
+addEventListener("scroll", () => requestAnimationFrame(scrollE), { passive: true });
+vGo(0);
+
+$("eFs").insertAdjacentHTML("beforeend", formats.map(([k], i) => `<button data-i="${i}">${k}</button>`).join(""));
+function fGo(i) {
+  const bs = document.querySelectorAll("#eFs button"), pill = $("eFs").querySelector("i");
+  bs.forEach((b, j) => b.classList.toggle("on", j === i));
+  pill.style.width = bs[i].offsetWidth + "px"; pill.style.transform = `translateX(${bs[i].offsetLeft}px)`;
+  const [k, t, d, ph] = formats[i];
+  $("eFp").innerHTML = `<figure><img src="${img(ph, 900)}" alt=""></figure><div><span class="sc" style="color:var(--c-accent)">${k}</span><h3>${t}</h3><p>${d}</p></div>`;
+}
+document.querySelectorAll("#eFs button").forEach(b => b.addEventListener("click", () => fGo(+b.dataset.i)));
+
+/* ---------- F ---------- */
+$("fP").innerHTML = poles.map(([n, ph, t], i) => `<a href="#" data-i="${i}"><span class="n">0${n}</span><h3>${t}</h3></a>`).join("");
+const fl = $("fPf"), fli = fl.querySelector("img");
+let fx = 0, fy = 0, tx = 0, ty = 0;
+document.querySelectorAll("#fP a").forEach(a => {
+  a.addEventListener("mouseenter", () => { fli.src = img(poles[+a.dataset.i][1], 600); fl.classList.add("on"); });
+  a.addEventListener("mouseleave", () => fl.classList.remove("on"));
+});
+addEventListener("mousemove", e => { tx = e.clientX + 24; ty = e.clientY - 100; });
+(function loop() { fx += (tx - fx) * .15; fy += (ty - fy) * .15; fl.style.transform = `translate(${fx}px, ${fy}px)`; requestAnimationFrame(loop); })();
+$("fMn").innerHTML = etapes.map(([t, d], i) => `<div><b>0${i + 1}</b><p>${d}</p></div>`).join("");
+const row = valeurs.map(([t]) => `<span>${t}</span>`).join("");
+$("fVr").innerHTML = row + row;
+$("fVd").innerHTML = valeurs.map(([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`).join("");
+$("fF").innerHTML = formats.map(([k, t, d, , big]) => `<div><b>${big}</b><div style="display:block;border:0;padding:0"><h3>${t}</h3><p>${d}</p></div></div>`).join("");
+
+/* ---------- choix ---------- */
+const info = {
+  D: ["Proposition D", "Récit au défilement", "La page se raconte pendant qu’on descend : la photo des pôles reste fixe et change selon le texte lu, la méthode s’épingle à l’écran et ses cinq étapes s’enchaînent au défilement, les valeurs glissent à l’horizontale. Très « site de marque », peu d’éléments à la fois."],
+  E: ["Proposition E", "Panneaux interactifs", "Compact et vivant : les pôles sont des bandes photo qui s’ouvrent au survol, la méthode avance seule d’étape en étape (on peut cliquer sur les numéros), les valeurs défilent une par une au centre, les formats se choisissent avec un sélecteur. Pages plus courtes."],
+  F: ["Proposition F", "Manifeste", "Tout passe par la typographie : les pôles sont de grands titres et la photo suit la souris, la méthode devient une seule phrase, les valeurs défilent sur un bandeau doré, les formats sont trois affirmations sur la durée. Ton affirmé, très éditorial."]
+};
+function show(v) {
+  document.body.dataset.show = v;
+  document.querySelectorAll(".picker button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === v));
+  $("tag").textContent = info[v][0]; $("ttl").textContent = info[v][1]; $("txt").textContent = info[v][2];
+  history.replaceState(null, "", "#" + v);
+  if (v === "E") fGo(0);
+  scrollD(); scrollE();
+}
+document.querySelectorAll(".picker button").forEach(b => b.addEventListener("click", () => show(b.dataset.p)));
+show(/^#[DEF]$/.test(location.hash) ? location.hash[1] : "D");
+</script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propositions — page Conseil · MAESTRIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-dark:#3B2A1F; --c-light:#F7F2EA; --c-accent:#E1A94D;
+  --ink: var(--c-dark); --paper: var(--c-light);
+  --muted: color-mix(in srgb, var(--c-dark) 70%, var(--c-light));
+  --rule: color-mix(in srgb, var(--c-dark) 16%, var(--c-light));
+  --rule-dark: color-mix(in srgb, var(--c-light) 18%, var(--c-dark));
+  --on-dark: color-mix(in srgb, var(--c-light) 75%, var(--c-dark));
+  --accent-ink: color-mix(in srgb, var(--c-accent) 62%, var(--c-dark));
+  --sand: color-mix(in srgb, var(--c-dark) 6%, var(--c-light));
+  --surface: color-mix(in srgb, var(--c-light) 45%, white);
+  --f: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --bar: 66px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--f); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.025em; }
+p, ol, ul { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: min(100% - 48px, 1240px); margin-inline: auto; }
+.eyebrow { display: inline-flex; gap: 12px; align-items: center; color: var(--accent-ink); font: 700 12px/1.3 var(--f); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 18px; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--c-accent); }
+.dark { background: var(--c-dark); color: var(--c-light); }
+.dark .eyebrow { color: var(--c-accent); }
+em { font-style: normal; color: var(--c-accent); }
+.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--c-accent); color: var(--c-dark); font-weight: 700; padding: 15px 24px; border-radius: 3px; font-size: 15px; }
+.btn--line { background: transparent; border: 1.5px solid currentColor; }
+.note { margin-top: 64px; padding: 18px 22px; border: 1px dashed var(--rule); color: var(--muted); font-size: 14.5px; border-radius: 6px; }
+.dark .note { border-color: var(--rule-dark); color: var(--on-dark); }
+
+/* Barre de choix */
+.picker { position: sticky; top: 0; z-index: 30; background: var(--ink); color: var(--paper); height: var(--bar); }
+.picker .wrap { display: flex; align-items: center; gap: 20px; height: 100%; }
+.picker b { font-weight: 800; letter-spacing: .16em; }
+.picker small { color: var(--on-dark); font-size: 14px; }
+.picker nav { display: flex; gap: 6px; margin-left: auto; }
+.picker button { background: transparent; color: var(--paper); border: 1.5px solid var(--rule-dark); padding: 9px 14px; font: 700 14px/1 var(--f); cursor: pointer; border-radius: 3px; white-space: nowrap; }
+.picker button[aria-pressed="true"] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-dark); }
+[data-v][hidden] { display: none; }
+
+/* ============ A · Par situation ============ */
+.A0 { padding: 110px 0 120px; }
+.A0 h1 { font-size: clamp(38px, 5vw, 68px); font-weight: 800; max-width: 17ch; margin-bottom: 22px; }
+.A0 h1 em { color: var(--accent-ink); }
+.A0 > .wrap > p { font-size: 19px; color: var(--muted); max-width: 56ch; margin-bottom: 64px; }
+.sit { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; }
+.sit ol { border-top: 1px solid var(--rule); }
+.sit li button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 24px 8px 24px 0; cursor: pointer; font: 700 clamp(18px, 1.7vw, 22px)/1.35 var(--f); letter-spacing: -.01em; color: var(--muted); transition: color .25s, padding .25s; }
+.sit li button::after { content: "→"; color: var(--c-accent); opacity: 0; transition: opacity .25s, transform .25s; transform: translateX(-8px); }
+.sit li button:hover { color: var(--ink); }
+.sit li button[aria-selected="true"] { color: var(--ink); padding-left: 18px; box-shadow: inset 3px 0 0 var(--c-accent); }
+.sit li button[aria-selected="true"]::after { opacity: 1; transform: none; }
+.ans { position: sticky; top: calc(var(--bar) + 24px); background: var(--c-dark); color: var(--c-light); border-radius: 8px; overflow: hidden; }
+.ans img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.ans .b { padding: 30px 32px 34px; }
+.ans .k { font: 700 12px/1.3 var(--f); letter-spacing: .16em; text-transform: uppercase; color: var(--c-accent); }
+.ans h2 { font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; margin: 10px 0 12px; }
+.ans p { color: var(--on-dark); font-size: 15.5px; }
+.ans dl { margin: 24px 0 28px; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--rule-dark); }
+.ans dt, .ans dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule-dark); font-size: 14.5px; }
+.ans dt { color: var(--on-dark); padding-right: 20px; }
+.ans dd { font-weight: 700; text-align: right; }
+.ans .fade { animation: fade .45s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+.A1 { padding: 64px 0; }
+.mini5 { display: grid; grid-template-columns: repeat(5, 1fr); }
+.mini5 li { padding: 0 20px 0 0; }
+.mini5 li + li { padding-left: 20px; border-left: 1px solid var(--rule-dark); }
+.mini5 b { display: block; font-size: 19px; margin-bottom: 4px; }
+.mini5 span { color: var(--on-dark); font-size: 14.5px; }
+
+/* ============ B · Éditorial ============ */
+.B0 { padding: 120px 0 100px; border-bottom: 1px solid var(--rule); }
+.B0 h1 { font-size: clamp(48px, 8vw, 120px); font-weight: 800; letter-spacing: -.045em; line-height: .96; }
+.B0 h1 em { color: var(--accent-ink); }
+.B0 .row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; margin-top: 56px; align-items: end; }
+.B0 .row p { font-size: 19px; color: var(--muted); }
+.B1 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 64px; padding: 100px 0; }
+.idx { position: sticky; top: calc(var(--bar) + 40px); align-self: start; }
+.idx a { display: block; padding: 12px 0 12px 16px; border-left: 2px solid var(--rule); color: var(--muted); font-weight: 600; font-size: 15px; transition: color .25s, border-color .25s; }
+.idx a.on { color: var(--ink); border-color: var(--c-accent); }
+.chap { padding-bottom: 96px; scroll-margin-top: calc(var(--bar) + 30px); }
+.chap:last-child { padding-bottom: 0; }
+.chap img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 6px; margin-bottom: 36px; }
+.chap .k { font: 700 12px/1.3 var(--f); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 14px; }
+.chap .g { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; }
+.chap h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; }
+.chap p { font-size: 18px; color: var(--muted); }
+
+/* ============ C · Trois offres ============ */
+.C0 { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); min-height: 560px; }
+.C0 .t { padding: 100px clamp(24px, 5vw, 80px) 90px max(24px, calc((100vw - 1240px) / 2)); display: flex; flex-direction: column; justify-content: center; }
+.C0 h1 { font-size: clamp(38px, 4.6vw, 64px); font-weight: 800; margin-bottom: 22px; }
+.C0 .t p { color: var(--on-dark); font-size: 18px; max-width: 46ch; margin-bottom: 34px; }
+.C0 figure { margin: 0; position: relative; }
+.C0 figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.C1 { padding: 110px 0; }
+.C1 > .wrap > h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; max-width: 22ch; margin-bottom: 56px; }
+.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.offer { padding: 40px 34px; display: flex; flex-direction: column; background: var(--surface); }
+.offer + .offer { border-left: 1px solid var(--rule); }
+.offer.hl { background: var(--c-dark); color: var(--c-light); }
+.offer .k { font: 700 12px/1.3 var(--f); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.offer.hl .k { color: var(--c-accent); }
+.offer h3 { font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; margin: 12px 0 12px; }
+.offer > p { color: var(--muted); font-size: 15.5px; margin-bottom: 28px; }
+.offer.hl > p { color: var(--on-dark); }
+.track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
+.track i { height: 8px; border-radius: 2px; background: var(--rule); }
+.offer.hl .track i { background: var(--rule-dark); }
+.offer .track i.on { background: var(--c-accent); }
+.trackl { font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 28px; }
+.offer.hl .trackl { color: var(--on-dark); }
+.offer h4 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; }
+.offer ul li { padding: 11px 0 11px 26px; border-top: 1px solid var(--rule); position: relative; font-size: 15px; }
+.offer.hl ul li { border-color: var(--rule-dark); }
+.offer ul li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink); font-weight: 800; }
+.offer.hl ul li::before { color: var(--c-accent); }
+.offer .btn { margin-top: 32px; align-self: flex-start; }
+.offer:not(.hl) .btn { background: var(--c-dark); color: var(--c-light); }
+.tix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 72px; }
+.tix div { border: 1.5px solid var(--rule); border-radius: 8px; padding: 26px 28px; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; }
+.tix h3 { font-size: 22px; font-weight: 800; }
+.tix b { color: var(--accent-ink); font-size: 14px; white-space: nowrap; align-self: center; }
+.tix p { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+
+/* ============ D · Une mission en scroll ============ */
+.D0 { padding: 110px 0 90px; text-align: center; }
+.D0 h1 { font-size: clamp(38px, 5vw, 68px); font-weight: 800; max-width: 18ch; margin: 0 auto 22px; }
+.D0 h1 em { color: var(--accent-ink); }
+.D0 p { font-size: 19px; color: var(--muted); max-width: 54ch; margin: 0 auto; }
+.D0 .eyebrow { justify-content: center; }
+.D1 { height: 500vh; position: relative; }
+.D1 .pin { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--c-dark); color: var(--c-light); overflow: hidden; }
+.D1 .txt { padding: clamp(32px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; }
+.D1 .cnt { font: 800 15px/1 var(--f); letter-spacing: .14em; color: var(--c-accent); margin-bottom: 26px; }
+.D1 .cnt span { color: var(--on-dark); }
+.D1 .stp { display: grid; }
+.D1 .stp > div { grid-area: 1 / 1; opacity: 0; transform: translateY(20px); transition: opacity .5s, transform .5s; pointer-events: none; }
+.D1 .stp > div.on { opacity: 1; transform: none; pointer-events: auto; }
+.D1 h2 { font-size: clamp(40px, 5vw, 72px); font-weight: 800; margin-bottom: 16px; }
+.D1 .stp p { color: var(--on-dark); font-size: 19px; max-width: 34ch; margin-bottom: 28px; }
+.D1 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.D1 .tags span { border: 1px solid var(--c-accent); color: var(--c-accent); border-radius: 40px; padding: 7px 13px; font-size: 13.5px; font-weight: 600; }
+.D1 .prog { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 44px; }
+.D1 .prog i { height: 4px; background: var(--rule-dark); border-radius: 2px; overflow: hidden; position: relative; }
+.D1 .prog i::after { content: ""; position: absolute; inset: 0; background: var(--c-accent); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.D1 .ph { position: relative; }
+.D1 .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 1.2s; }
+.D1 .ph img.on { opacity: 1; transform: none; }
+.D2 { padding: 100px 0; }
+
+@media (max-width: 900px) {
+  .picker small, .picker nav span { display: none; }
+  .sit, .B0 .row, .B1, .chap .g, .C0, .offers, .tix { grid-template-columns: minmax(0, 1fr); }
+  .ans { position: static; }
+  .mini5 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .mini5 li + li { padding-left: 0; border-left: 0; }
+  .B1 { gap: 32px; padding: 64px 0; }
+  .idx { position: static; display: none; }
+  .C0 figure { height: 280px; order: -1; }
+  .C0 .t { padding: 56px 24px; }
+  .offer + .offer { border-left: 0; border-top: 1px solid var(--rule); }
+  .D1 .pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: 38% 62%; }
+  .D1 .ph { order: -1; }
+  .D1 .txt { justify-content: flex-start; padding: 28px 24px; }
+  .D1 h2 { font-size: 36px; }
+  .D1 .stp p { font-size: 16px; margin-bottom: 18px; }
+  .D1 .prog { margin-top: 24px; }
+  .A0, .B0, .C1, .D0 { padding-block: 72px; }
+}
+</style>
+</head>
+<body>
+<div class="picker"><div class="wrap">
+  <b>MAESTRIA</b><small>Page Conseil · 4 directions</small>
+  <nav>
+    <button type="button" data-pick="A" aria-pressed="true">A<span> · Par situation</span></button>
+    <button type="button" data-pick="B" aria-pressed="false">B<span> · Éditorial</span></button>
+    <button type="button" data-pick="C" aria-pressed="false">C<span> · Trois offres</span></button>
+    <button type="button" data-pick="D" aria-pressed="false">D<span> · Mission</span></button>
+  </nav>
+</div></div>
+
+<!-- ================= A · Par situation ================= -->
+<div data-v="A">
+  <section class="A0">
+    <div class="wrap">
+      <p class="eyebrow">Conseil &amp; accompagnement</p>
+      <h1>Dites-nous ce que vous vivez. <em>Nous vous dirons par où commencer.</em></h1>
+      <p>Choisissez la situation qui ressemble le plus à la vôtre : nous vous indiquons la prestation et le format les plus adaptés.</p>
+      <div class="sit">
+        <ol role="tablist" data-sit></ol>
+        <aside class="ans" data-ans aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+  <section class="A1 dark">
+    <div class="wrap">
+      <p class="eyebrow">Quelle que soit la porte d’entrée, une même démarche</p>
+      <ol class="mini5">
+        <li><b>Comprendre</b><span>Le contexte, les enjeux et les attentes.</span></li>
+        <li><b>Diagnostiquer</b><span>Les forces, les écarts et les priorités.</span></li>
+        <li><b>Concevoir</b><span>Des solutions et un plan adaptés.</span></li>
+        <li><b>Accompagner</b><span>La mise en œuvre sur le terrain.</span></li>
+        <li><b>Mesurer et consolider</b><span>Les progrès et les ajustements.</span></li>
+      </ol>
+      <p class="note">Suite de la page : formats d’accompagnement, conférences et ateliers, Indice MAESTRIA, dans le même style.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= B · Éditorial ================= -->
+<div data-v="B" hidden>
+  <section class="B0">
+    <div class="wrap">
+      <p class="eyebrow">Conseil &amp; accompagnement</p>
+      <h1>Du diagnostic<br><em>à la mesure</em><br>des progrès.</h1>
+      <div class="row">
+        <p>Nous intervenons aux côtés des organisations pour comprendre leur situation, identifier les leviers de progrès, concevoir des solutions et soutenir leur mise en œuvre.</p>
+        <p><a class="btn" href="../contact.html">Demander un diagnostic →</a></p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap B1">
+    <nav class="idx" data-idx></nav>
+    <div data-chaps></div>
+  </div>
+  <div class="wrap"><p class="note" style="margin:0 0 80px">Suite de la page : démarche, formats, conférences et Indice, dans le même style éditorial.</p></div>
+</div>
+
+<!-- ================= C · Trois offres ================= -->
+<div data-v="C" hidden>
+  <section class="C0 dark">
+    <div class="t">
+      <p class="eyebrow">Conseil &amp; accompagnement</p>
+      <h1>Trois façons de <em>travailler ensemble.</em></h1>
+      <p>Une photographie ponctuelle, un projet de transformation accompagné ou un partenariat dans la durée : choisissez le tempo qui correspond à votre situation.</p>
+      <p><a class="btn" href="#offres">Comparer les formats →</a></p>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1653566031535-bcf33e1c2893?auto=format&fit=crop&w=1400&q=75" alt=""></figure>
+  </section>
+  <section class="C1" id="offres">
+    <div class="wrap">
+      <p class="eyebrow">Nos formats d’accompagnement</p>
+      <h2>Chaque format couvre une partie de notre démarche en cinq temps.</h2>
+      <div class="offers">
+        <article class="offer">
+          <span class="k">Ponctuel</span><h3>MAESTRIA Diagnostic</h3>
+          <p>Une photographie structurée de la situation, des points forts, des écarts et des priorités.</p>
+          <div class="track"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <p class="trackl">Comprendre → Diagnostiquer</p>
+          <h4>Prestations mobilisées</h4>
+          <ul><li>Audit de la culture de service</li><li>Diagnostic de l’expérience client</li><li>Diagnostic organisationnel et managérial</li></ul>
+          <a class="btn" href="../contact.html">En parler →</a>
+        </article>
+        <article class="offer hl">
+          <span class="k">Projet</span><h3>MAESTRIA Transformation</h3>
+          <p>Un plan d’action accompagné, avec mobilisation des équipes et suivi des progrès.</p>
+          <div class="track"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <p class="trackl">Les cinq temps, de Comprendre à Mesurer</p>
+          <h4>Prestations mobilisées</h4>
+          <ul><li>Diagnostic adapté au besoin</li><li>Conseil stratégique et plan de transformation</li><li>Accompagnement opérationnel</li><li>Évaluation des progrès</li></ul>
+          <a class="btn" href="../contact.html">En parler →</a>
+        </article>
+        <article class="offer">
+          <span class="k">Dans la durée</span><h3>Partenaire de progrès</h3>
+          <p>Un accompagnement périodique pour soutenir la continuité, l’évaluation et l’amélioration.</p>
+          <div class="track"><i></i><i></i><i></i><i class="on"></i><i class="on"></i></div>
+          <p class="trackl">Accompagner → Mesurer et consolider</p>
+          <h4>Prestations mobilisées</h4>
+          <ul><li>Accompagnement opérationnel</li><li>Évaluation et amélioration continue</li></ul>
+          <a class="btn" href="../contact.html">En parler →</a>
+        </article>
+      </div>
+      <div class="tix">
+        <div><h3>Conférence</h3><b>45 min à 1 h 30</b><p>Partager une vision, éveiller les consciences et ouvrir le débat.</p></div>
+        <div><h3>Masterclass</h3><b>1 h 30 à 3 h</b><p>Approfondir un thème et transmettre des repères pratiques.</p></div>
+        <div><h3>Atelier</h3><b>2 à 4 h</b><p>Expérimenter, échanger, résoudre une problématique et produire des engagements.</p></div>
+      </div>
+      <p class="note">Suite de la page : thématiques des conférences et Indice MAESTRIA.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= D · Mission en scroll ================= -->
+<div data-v="D" hidden>
+  <section class="D0">
+    <div class="wrap">
+      <p class="eyebrow">Conseil &amp; accompagnement</p>
+      <h1>Une mission MAESTRIA, <em>de l’intérieur.</em></h1>
+      <p>Faites défiler : voici comment nous avançons avec vous, du premier échange à la consolidation des progrès.</p>
+    </div>
+  </section>
+  <section class="D1" data-mission>
+    <div class="pin">
+      <div class="txt">
+        <p class="cnt">TEMPS <b data-n>I</b> <span>/ V</span></p>
+        <div class="stp" data-stp></div>
+        <div class="prog" data-prog><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="ph" data-ph></div>
+    </div>
+  </section>
+  <section class="D2">
+    <div class="wrap"><p class="note" style="margin:0">Suite de la page : formats d’accompagnement, conférences et ateliers, Indice MAESTRIA.</p></div>
+  </section>
+</div>
+
+<script>
+const img = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const SVC = [
+  { t: "Audit de la culture de service", s: "Diagnostiquer", p: "1653669487003-7d89b2020f3c", d: "Analyser les valeurs vécues, les comportements, les pratiques managériales et les mécanismes qui influencent la qualité du service." },
+  { t: "Diagnostic de l’expérience client", s: "Diagnostiquer", p: "1752757026671-4c91969e9347", d: "Examiner les parcours, points de contact, irritants, attentes et écarts entre promesse et expérience réelle." },
+  { t: "Diagnostic organisationnel et managérial", s: "Diagnostiquer", p: "1632835223280-8ef429ec3eba", d: "Évaluer la clarté des rôles, la coordination, les pratiques de management et les conditions de performance collective." },
+  { t: "Conseil stratégique et plan de transformation", s: "Concevoir", p: "1653566031535-bcf33e1c2893", d: "Définir une ambition, des priorités, des actions, des responsabilités et des indicateurs adaptés." },
+  { t: "Accompagnement opérationnel", s: "Accompagner", p: "1724230758718-406bab979e67", d: "Soutenir les équipes dans la mise en œuvre : standards, routines, coaching, ateliers et ajustements terrain." },
+  { t: "Évaluation et amélioration continue", s: "Mesurer", p: "1637979910474-38e3ad8d5cab", d: "Mesurer les progrès, analyser les écarts et proposer les ajustements nécessaires." }
+];
+
+/* A · situations */
+const SIT = [
+  { q: "Nos clients ne vivent pas la promesse que nous annonçons.", i: 1, f: "MAESTRIA Diagnostic" },
+  { q: "Nos valeurs sont affichées, mais peu vécues au quotidien.", i: 0, f: "MAESTRIA Diagnostic" },
+  { q: "Les rôles sont flous et la coordination entre services est difficile.", i: 2, f: "MAESTRIA Diagnostic" },
+  { q: "Nous savons ce qui ne va pas : il nous faut un plan.", i: 3, f: "MAESTRIA Transformation" },
+  { q: "Le plan existe, mais il peine à se concrétiser sur le terrain.", i: 4, f: "MAESTRIA Transformation" },
+  { q: "Nous voulons mesurer nos progrès et les consolider.", i: 5, f: "Partenaire de progrès" },
+  { q: "Nous voulons mobiliser nos équipes lors d’un événement.", ev: true }
+];
+const sitEl = document.querySelector("[data-sit]"), ans = document.querySelector("[data-ans]");
+sitEl.innerHTML = SIT.map((s, k) => `<li><button type="button" role="tab" aria-selected="${k === 0}" data-k="${k}">${s.q}</button></li>`).join("");
+function answer(k) {
+  const s = SIT[k];
+  sitEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k == k));
+  const body = s.ev
+    ? `<img src="${img("1573164574511-73c773193279", 900)}" alt=""><div class="b"><span class="k">Nous recommandons</span><h2>Conférence, masterclass ou atelier</h2><p>Sensibiliser, inspirer et mettre en mouvement, en événement public ou professionnel.</p><dl><dt>Conférence</dt><dd>45 min à 1 h 30</dd><dt>Masterclass</dt><dd>1 h 30 à 3 h</dd><dt>Atelier</dt><dd>2 à 4 h</dd></dl><a class="btn" href="../contact.html">En parler →</a></div>`
+    : `<img src="${img(SVC[s.i].p, 900)}" alt=""><div class="b"><span class="k">Nous recommandons</span><h2>${SVC[s.i].t}</h2><p>${SVC[s.i].d}</p><dl><dt>Étape de la démarche</dt><dd>${SVC[s.i].s}</dd><dt>Format conseillé</dt><dd>${s.f}</dd></dl><a class="btn" href="../contact.html">En parler →</a></div>`;
+  ans.innerHTML = `<div class="fade">${body}</div>`;
+}
+sitEl.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) answer(+b.dataset.k); });
+answer(0);
+
+/* B · éditorial */
+document.querySelector("[data-idx]").innerHTML = SVC.map((s, k) => `<a href="#ch${k}">${s.t}</a>`).join("");
+document.querySelector("[data-chaps]").innerHTML = SVC.map((s, k) => `<article class="chap" id="ch${k}"><img src="${img(s.p, 1400)}" alt="" loading="lazy"><div class="g"><div><p class="k">${s.s}</p><h2>${s.t}</h2></div><p>${s.d}</p></div></article>`).join("");
+const idxLinks = [...document.querySelectorAll("[data-idx] a")];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) idxLinks.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll(".chap").forEach(c => io.observe(c));
+
+/* D · mission en scroll */
+const STEPS = [
+  { t: "Comprendre", d: "Le contexte, les enjeux et les attentes.", tags: ["Échange initial", "Cadrage"], p: "1655720357872-ce227e4164ba" },
+  { t: "Diagnostiquer", d: "Les forces, les écarts et les priorités.", tags: ["Audit de la culture de service", "Diagnostic de l’expérience client", "Diagnostic organisationnel"], p: "1653669487003-7d89b2020f3c" },
+  { t: "Concevoir", d: "Des solutions et un plan adaptés.", tags: ["Conseil stratégique", "Plan de transformation"], p: "1653566031535-bcf33e1c2893" },
+  { t: "Accompagner", d: "La mise en œuvre sur le terrain.", tags: ["Standards et routines", "Coaching", "Ateliers terrain"], p: "1724230758718-406bab979e67" },
+  { t: "Mesurer et consolider", d: "Les progrès et les ajustements.", tags: ["Évaluation", "Amélioration continue"], p: "1637979910474-38e3ad8d5cab" }
+];
+const R = ["I", "II", "III", "IV", "V"];
+document.querySelector("[data-stp]").innerHTML = STEPS.map(s => `<div><h2>${s.t}</h2><p>${s.d}</p><div class="tags">${s.tags.map(t => `<span>${t}</span>`).join("")}</div></div>`).join("");
+document.querySelector("[data-ph]").innerHTML = STEPS.map(s => `<img src="${img(s.p, 1400)}" alt="">`).join("");
+const mission = document.querySelector("[data-mission]"), stps = [...document.querySelectorAll("[data-stp] > div")], phs = [...document.querySelectorAll("[data-ph] img")], bars = [...document.querySelectorAll("[data-prog] i")], nEl = document.querySelector("[data-n]");
+let cur = -1;
+function onScroll() {
+  if (mission.closest("[data-v]").hidden) return;
+  const r = mission.getBoundingClientRect(), span = mission.offsetHeight - innerHeight;
+  const f = Math.min(1, Math.max(0, -r.top / span)) * 5;
+  const k = Math.min(4, Math.floor(f));
+  bars.forEach((b, i) => b.style.setProperty("--p", Math.min(1, Math.max(0, f - i))));
+  if (k !== cur) { cur = k; stps.forEach((s, i) => s.classList.toggle("on", i === k)); phs.forEach((p, i) => p.classList.toggle("on", i === k)); nEl.textContent = R[k]; }
+}
+addEventListener("scroll", onScroll, { passive: true });
+
+/* Barre de choix */
+const show = v => {
+  document.querySelectorAll("[data-v]").forEach(s => s.hidden = s.dataset.v !== v);
+  document.querySelectorAll("[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === v));
+  history.replaceState(null, "", "?v=" + v); scrollTo(0, 0); cur = -1; onScroll();
+};
+document.querySelector(".picker nav").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (b) show(b.dataset.pick); });
+const q = new URLSearchParams(location.search).get("v"); show(/^[ABCD]$/.test(q || "") ? q : "A");
+</script>
+</body>
+</html>

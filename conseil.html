@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conseil, audit et accompagnement — MAESTRIA</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta name="description" content="Audit de la culture de service, diagnostic de l’expérience client, conseil stratégique, accompagnement opérationnel, conférences et masterclasses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/motion-plus.css?v=1">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+  <style>
+    :root { --rule-dark: color-mix(in srgb, var(--c-light) 18%, var(--c-dark)); }
+    [id] { scroll-margin-top: calc(var(--mast-h, 118px) + 24px); }
+    .cx-h2 { font-size: clamp(32px, 3.8vw, 52px); font-weight: 800; }
+    .cx-h2 em { font-style: normal; color: var(--accent-ink); }
+    .on-dark .cx-h2 em { color: var(--c-accent); }
+    .cx-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; margin-bottom: clamp(44px, 5vw, 64px); }
+    .cx-head .lede { margin: 0; }
+
+    /* En-tête : par situation */
+    .sit-hero { padding: clamp(64px, 8vw, 110px) 0 clamp(80px, 9vw, 120px); }
+    .sit-hero .crumb { color: var(--muted); }
+    .sit-hero h1 { font-size: clamp(38px, 5vw, 68px); font-weight: 800; letter-spacing: -.035em; line-height: 1.04; max-width: 17ch; margin-bottom: 22px; }
+    .sit-hero h1 em { font-style: normal; color: var(--accent-ink); }
+    .sit-hero .lede { max-width: 58ch; margin: 0 0 clamp(40px, 5vw, 64px); }
+    .sit { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; }
+    .sit__q { font: 700 12px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 14px; }
+    .sit ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+    .sit li button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 22px 8px 22px 0; cursor: pointer; font: 700 clamp(17px, 1.6vw, 21px)/1.35 var(--head); letter-spacing: -.01em; color: var(--muted); transition: color .25s, padding .25s, box-shadow .25s; }
+    .sit li button::after { content: "→"; color: var(--c-accent); opacity: 0; transform: translateX(-8px); transition: opacity .25s, transform .25s; }
+    .sit li button:hover { color: var(--ink); }
+    .sit li button[aria-selected="true"] { color: var(--ink); padding-left: 18px; box-shadow: inset 3px 0 0 var(--c-accent); }
+    .sit li button[aria-selected="true"]::after { opacity: 1; transform: none; }
+    .ans { scroll-margin-top: calc(var(--mast-h, 118px) + 16px); position: sticky; top: calc(var(--mast-h, 118px) + 24px); background: var(--c-dark); color: var(--c-light); border-radius: var(--r); overflow: hidden; }
+    .ans img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .ans__b { padding: 28px 32px 32px; }
+    .ans__k { font: 700 12px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--c-accent); }
+    .ans h2 { font-size: clamp(23px, 2.1vw, 29px); font-weight: 800; margin: 10px 0 12px; }
+    .ans p { margin: 0; color: var(--on-dark); font-size: 15.5px; }
+    .ans dl { margin: 22px 0 26px; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--rule-dark); }
+    .ans dt, .ans dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule-dark); font-size: 14.5px; }
+    .ans dt { color: var(--on-dark); padding-right: 20px; }
+    .ans dd { font-weight: 700; text-align: right; }
+    .ans dd a { color: var(--c-accent); border-bottom: 1px solid; }
+    .ans__fade { animation: ansIn .45s ease; }
+    @keyframes ansIn { from { opacity: 0; transform: translateY(6px); } }
+
+    /* Démarche */
+    .flow5 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+    .flow5::before { content: ""; position: absolute; left: 0; right: 0; top: 27px; height: 2px; background: var(--rule-dark); }
+    .flow5 li { position: relative; padding-right: 24px; }
+    .flow5 .dot { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--c-dark); border: 2px solid var(--c-accent); color: var(--c-accent); font: 800 15px/1 var(--head); margin-bottom: 26px; position: relative; }
+    .flow5 li:last-child .dot { background: var(--c-accent); color: var(--c-dark); }
+    .flow5 h3 { font-size: clamp(20px, 1.8vw, 24px); font-weight: 800; margin-bottom: 10px; }
+    .flow5 p { margin: 0; color: var(--on-dark); font-size: 15.5px; }
+    .proof { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; margin-top: clamp(64px, 8vw, 96px); padding-top: clamp(48px, 6vw, 72px); border-top: 1px solid var(--rule-dark); }
+    .proof blockquote { margin: 0; font: 700 clamp(24px, 2.6vw, 34px)/1.3 var(--head); letter-spacing: -.02em; }
+    .proof blockquote em { font-style: normal; color: var(--c-accent); }
+    .proof__k { display: block; font: 700 12px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 14px; }
+    .proof ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+    .proof li { padding: 18px 0 18px 30px; border-top: 1px solid var(--rule-dark); position: relative; color: var(--on-dark); }
+    .proof li::before { content: ""; position: absolute; left: 0; top: 30px; width: 16px; height: 2px; background: var(--c-accent); }
+
+    /* Prestations : mosaïque par étape */
+    .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(300px, auto)); gap: 16px; }
+    .bx { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r); color: var(--c-light); display: flex; flex-direction: column; justify-content: flex-end; padding: 30px 32px; min-height: 300px; }
+    .bx > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s; }
+    .bx:hover > img { transform: scale(1.05); }
+    .bx::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--c-dark) 94%, transparent) 15%, color-mix(in srgb, var(--c-dark) 25%, transparent) 75%); }
+    .bx__k { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; font: 700 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--c-dark); background: var(--c-accent); padding: 8px 11px; border-radius: 3px; margin-bottom: auto; }
+    .bx h3 { font-size: clamp(21px, 1.9vw, 26px); font-weight: 800; margin: 24px 0 10px; }
+    .bx p { margin: 0; color: var(--on-dark); font-size: 15px; max-width: 46ch; }
+    .bx--diag { grid-row: 1 / 3; background: var(--c-dark); justify-content: flex-start; padding: 0; }
+    .bx--diag::before { display: none; }
+    .bx--diag figure { margin: 0; height: 230px; position: relative; overflow: hidden; }
+    .bx--diag figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+    .bx--diag:hover figure img { transform: scale(1.05); }
+    .bx--diag .bx__k { position: absolute; left: 24px; top: 24px; }
+    .bx--diag .bx__in { padding: 10px 32px 30px; display: flex; flex-direction: column; flex: 1; }
+    .bx--diag .bx__lead { color: var(--c-light); max-width: none; font: 800 clamp(24px, 2.2vw, 30px)/1.15 var(--head); letter-spacing: -.02em; margin: 22px 0 6px; }
+    .bx--diag .bx__sub { color: var(--on-dark); font-size: 15px; margin-bottom: 14px; }
+    .bx--diag ul { list-style: none; margin: auto 0 0; padding: 0; }
+    .bx--diag li { padding: 18px 0; border-top: 1px solid var(--rule-dark); }
+    .bx--diag li h3 { font-size: 18px; margin: 0 0 6px; }
+    .bx--diag li p { font-size: 14.5px; }
+    .bx--wide { grid-column: 2 / 4; }
+    /* Formats */
+    .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
+    .offer { padding: 40px 34px; display: flex; flex-direction: column; background: var(--surface); transition: box-shadow .4s; scroll-margin-top: calc(var(--mast-h, 118px) + 40px); }
+    .offer + .offer { border-left: 1px solid var(--rule); }
+    .offer.hl { background: var(--c-dark); color: var(--c-light); }
+    .offer.flash { box-shadow: inset 0 0 0 3px var(--c-accent); }
+    .offer__k { font: 700 12px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+    .offer.hl .offer__k { color: var(--c-accent); }
+    .offer h3 { font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; margin: 12px 0; }
+    .offer > p { margin: 0 0 28px; color: var(--muted); font-size: 15.5px; }
+    .offer.hl > p { color: var(--on-dark); }
+    .track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 10px; }
+    .track i { height: 8px; border-radius: 2px; background: var(--rule); }
+    .offer.hl .track i { background: var(--rule-dark); }
+    .offer .track i.on { background: var(--c-accent); }
+    .offer .cover { margin: 0 0 28px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .offer.hl .cover { color: var(--on-dark); }
+    .offer h4 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px; }
+    .offer ul { list-style: none; margin: 0; padding: 0; }
+    .offer ul li { padding: 11px 0 11px 26px; border-top: 1px solid var(--rule); position: relative; font-size: 15px; }
+    .offer.hl ul li { border-color: var(--rule-dark); }
+    .offer ul li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink); font-weight: 800; }
+    .offer.hl ul li::before { color: var(--c-accent); }
+    .offer .btn { margin-top: 32px; align-self: flex-start; }
+
+    /* Conférences et ateliers */
+    .tix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: clamp(56px, 7vw, 80px); }
+    .tix > div { background: var(--surface); border-radius: var(--r); padding: 28px 30px; border-top: 4px solid var(--c-accent); }
+    .tix h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 800; margin-bottom: 6px; }
+    .tix b { display: block; color: var(--accent-ink); font-size: 14px; margin-bottom: 14px; }
+    .tix p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .themes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
+    .themes h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; }
+    .run { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .run li { background: var(--surface); border-radius: var(--r); padding: 18px 20px; }
+    .run b { display: block; font-weight: 800; margin-bottom: 4px; }
+    .run span { color: var(--muted); font-size: 14.5px; }
+    .themes .caveat { margin-top: 24px; }
+    .topics { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+    .topics li { padding: 17px 0; border-bottom: 1px solid var(--rule); font: 700 clamp(17px, 1.5vw, 20px)/1.35 var(--head); letter-spacing: -.01em; transition: color .25s, padding .25s; }
+    .topics li:hover { color: var(--accent-ink); padding-left: 10px; }
+
+    @media (max-width: 900px) {
+      .cx-head, .sit, .proof, .themes { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .ans { position: static; }
+      .flow5 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .flow5::before { left: 27px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+      .flow5 li { padding: 0 0 0 80px; }
+      .flow5 .dot { position: absolute; left: 0; top: 0; }
+      .proof ul, .run, .tix { grid-template-columns: minmax(0, 1fr); }
+      .bento { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+      .bx--diag, .bx--wide { grid-row: auto; grid-column: auto; }
+      .bx { padding: 24px; }
+      .bx--diag { padding: 0; } .bx--diag .bx__in { padding: 6px 24px 24px; }
+      .offers { grid-template-columns: minmax(0, 1fr); }
+      .offer + .offer { border-left: 0; border-top: 1px solid var(--rule); }
+    }
+  </style>
+</head>
+<body data-page="conseil">
+  <div data-header></div>
+
+  <main id="contenu">
+    <section class="sit-hero">
+      <div class="wrap">
+        <p class="crumb sc"><a href="index.html">Accueil</a><span>/</span><span>Conseil &amp; accompagnement</span></p>
+        <h1>Dites-nous ce que vous vivez. <em>Nous vous dirons par où commencer.</em></h1>
+        <p class="lede">Choisissez la situation qui ressemble le plus à la vôtre : nous vous indiquons la prestation et le format d’accompagnement les plus adaptés.</p>
+        <div class="sit">
+          <div><p class="sit__q">Votre situation</p><ol role="tablist" aria-label="Situations" data-sit></ol></div>
+          <aside class="ans" data-ans aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="mvt on-dark" id="demarche">
+      <div class="wrap">
+        <div class="cx-head reveal">
+          <div><p class="eyebrow">Notre démarche</p><h2 class="cx-h2">Quelle que soit la porte d’entrée, <em>un seul fil.</em></h2></div>
+          <p class="lede">Chaque mission suit les mêmes cinq temps, du premier échange à la consolidation des progrès.</p>
+        </div>
+        <ol class="flow5 reveal">
+          <li><span class="dot">I</span><h3>Comprendre</h3><p>Le contexte, les enjeux et les attentes.</p></li>
+          <li><span class="dot">II</span><h3>Diagnostiquer</h3><p>Les forces, les écarts et les priorités.</p></li>
+          <li><span class="dot">III</span><h3>Concevoir</h3><p>Des solutions et un plan adaptés.</p></li>
+          <li><span class="dot">IV</span><h3>Accompagner</h3><p>La mise en œuvre sur le terrain.</p></li>
+          <li><span class="dot">V</span><h3>Mesurer et consolider</h3><p>Les progrès et les ajustements.</p></li>
+        </ol>
+        <div class="proof reveal">
+          <blockquote>Ce qui compte, c’est <em>ce qui change réellement</em> dans les pratiques.</blockquote>
+          <div><span class="proof__k">Indicateurs de suivi possibles</span>
+            <ul><li>Taux d’application des actions décidées.</li><li>Évolution des comportements ciblés.</li><li>Évolution des indicateurs opérationnels retenus.</li><li>Niveau d’atteinte des objectifs de transformation.</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mvt" id="prestations">
+      <div class="wrap">
+        <div class="cx-head reveal">
+          <div><p class="eyebrow">Nos prestations</p><h2 class="cx-h2">Six interventions, <em>transversales à tous les pôles.</em></h2></div>
+          <p class="lede">Chaque prestation peut être menée seule ou intégrée à une mission complète.</p>
+        </div>
+        <div class="bento reveal">
+          <article class="bx bx--diag">
+            <figure><img src="https://images.unsplash.com/photo-1739298061707-cefee19941b7?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy"><span class="bx__k">II · Diagnostiquer</span></figure>
+            <div class="bx__in">
+              <p class="bx__lead">Trois diagnostics pour voir clair.</p>
+              <p class="bx__sub">Comprendre ce qui se joue avant d’agir.</p>
+              <ul>
+                <li><h3>Audit de la culture de service</h3><p>Analyser les valeurs vécues, les comportements, les pratiques managériales et les mécanismes qui influencent la qualité du service.</p></li>
+                <li><h3>Diagnostic de l’expérience client</h3><p>Examiner les parcours, points de contact, irritants, attentes et écarts entre promesse et expérience réelle.</p></li>
+                <li><h3>Diagnostic organisationnel et managérial</h3><p>Évaluer la clarté des rôles, la coordination, les pratiques de management et les conditions de performance collective.</p></li>
+              </ul>
+            </div>
+          </article>
+          <article class="bx bx--wide"><img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=1400&q=75" alt="" loading="lazy"><span class="bx__k">III · Concevoir</span><h3>Conseil stratégique et plan de transformation</h3><p>Définir une ambition, des priorités, des actions, des responsabilités et des indicateurs adaptés.</p></article>
+          <article class="bx"><img src="https://images.unsplash.com/photo-1779591211593-0d43f83540d6?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy"><span class="bx__k">IV · Accompagner</span><h3>Accompagnement opérationnel</h3><p>Soutenir les équipes dans la mise en œuvre : standards, routines, coaching, ateliers et ajustements terrain.</p></article>
+          <article class="bx"><img src="https://images.unsplash.com/photo-1573167627769-e201a7ddf409?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy"><span class="bx__k">V · Mesurer</span><h3>Évaluation et amélioration continue</h3><p>Mesurer les progrès, analyser les écarts et proposer les ajustements nécessaires.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mvt mvt--deep" id="formats">
+      <div class="wrap">
+        <div class="cx-head reveal">
+          <div><p class="eyebrow">Trois formats d’accompagnement</p><h2 class="cx-h2">Choisir <em>le bon tempo.</em></h2></div>
+          <p class="lede">Chaque format couvre une partie de notre démarche en cinq temps.</p>
+        </div>
+        <div class="offers reveal">
+          <article class="offer" id="format-diagnostic">
+            <span class="offer__k">Ponctuel</span><h3>MAESTRIA Diagnostic</h3>
+            <p>Une photographie structurée de la situation, des points forts, des écarts et des priorités.</p>
+            <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+            <p class="cover">Comprendre → Diagnostiquer</p>
+            <h4>Prestations mobilisées</h4>
+            <ul><li>Audit de la culture de service</li><li>Diagnostic de l’expérience client</li><li>Diagnostic organisationnel et managérial</li></ul>
+            <a class="btn btn--dark" href="contact.html">En parler <span class="arr">→</span></a>
+          </article>
+          <article class="offer hl" id="format-transformation">
+            <span class="offer__k">Projet</span><h3>MAESTRIA Transformation</h3>
+            <p>Un plan d’action accompagné, avec mobilisation des équipes et suivi des progrès.</p>
+            <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            <p class="cover">Les cinq temps, de Comprendre à Mesurer</p>
+            <h4>Prestations mobilisées</h4>
+            <ul><li>Diagnostic adapté au besoin</li><li>Conseil stratégique et plan de transformation</li><li>Accompagnement opérationnel</li><li>Évaluation des progrès</li></ul>
+            <a class="btn" href="contact.html">En parler <span class="arr">→</span></a>
+          </article>
+          <article class="offer" id="format-partenaire">
+            <span class="offer__k">Dans la durée</span><h3>Partenaire de progrès</h3>
+            <p>Un accompagnement périodique pour soutenir la continuité, l’évaluation et l’amélioration.</p>
+            <div class="track" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i class="on"></i></div>
+            <p class="cover">Accompagner → Mesurer et consolider</p>
+            <h4>Prestations mobilisées</h4>
+            <ul><li>Accompagnement opérationnel</li><li>Évaluation et amélioration continue</li></ul>
+            <a class="btn btn--dark" href="contact.html">En parler <span class="arr">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mvt" id="interventions">
+      <div class="wrap">
+        <div class="cx-head reveal">
+          <div><p class="eyebrow">Conférences, masterclasses et ateliers</p><h2 class="cx-h2">Sensibiliser, inspirer, <em>mettre en mouvement.</em></h2></div>
+          <p class="lede">En intervention sur mesure, en événement public ou professionnel, en cycle thématique, ou intégré à une mission de conseil.</p>
+        </div>
+        <div class="tix reveal">
+          <div><h3>Conférence</h3><b>45 min à 1 h 30</b><p>Partager une vision, éveiller les consciences et ouvrir le débat.</p></div>
+          <div><h3>Masterclass</h3><b>1 h 30 à 3 h</b><p>Approfondir un thème et transmettre des repères pratiques.</p></div>
+          <div><h3>Atelier</h3><b>2 à 4 h</b><p>Expérimenter, échanger, résoudre une problématique et produire des engagements.</p></div>
+        </div>
+        <div class="themes reveal">
+          <div>
+            <p class="eyebrow">Déroulement type</p>
+            <h3>Quatre temps pour passer de l’écoute à l’engagement.</h3>
+            <ol class="run">
+              <li><b>Éveiller</b><span>Introduire le sujet et ses enjeux.</span></li>
+              <li><b>Comprendre</b><span>Partager des repères et exemples concrets.</span></li>
+              <li><b>Expérimenter</b><span>Faire participer les personnes.</span></li>
+              <li><b>S’engager</b><span>Formaliser une action à mettre en œuvre.</span></li>
+            </ol>
+          </div>
+          <div>
+            <p class="eyebrow">Thématiques possibles</p>
+            <ul class="topics">
+              <li>La culture de service : une responsabilité individuelle et collective.</li>
+              <li>L’hospitalité comme avantage concurrentiel.</li>
+              <li>L’expérience client : de la promesse à la réalité vécue.</li>
+              <li>Manager avec exigence et humanité.</li>
+              <li>Le professionnalisme comme facteur de confiance.</li>
+              <li>Les valeurs humaines au cœur de la performance.</li>
+              <li>La qualité de service comme levier de développement commercial.</li>
+              <li>La culture du service dans les familles et les communautés.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <img class="cta__bg" src="https://images.unsplash.com/photo-1594098882270-66ce9399b040?auto=format&fit=crop&w=1800&q=70" alt="">
+      <div class="wrap">
+        <h2>Commençons par <em>un diagnostic.</em></h2>
+        <div class="coda__row"><p>Un échange initial suffit pour cadrer le besoin et proposer le format adapté à votre organisation.</p>
+          <a class="btn" href="contact.html">Prendre contact <span class="arr">→</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <script src="js/data.js?v=5"></script>
+  <script>
+    (() => {
+      const img = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+      const SVC = [
+        { t: "Audit de la culture de service", s: "Diagnostiquer", p: "1653669487003-7d89b2020f3c", d: "Analyser les valeurs vécues, les comportements, les pratiques managériales et les mécanismes qui influencent la qualité du service." },
+        { t: "Diagnostic de l’expérience client", s: "Diagnostiquer", p: "1752757026671-4c91969e9347", d: "Examiner les parcours, points de contact, irritants, attentes et écarts entre promesse et expérience réelle." },
+        { t: "Diagnostic organisationnel et managérial", s: "Diagnostiquer", p: "1632835223280-8ef429ec3eba", d: "Évaluer la clarté des rôles, la coordination, les pratiques de management et les conditions de performance collective." },
+        { t: "Conseil stratégique et plan de transformation", s: "Concevoir", p: "1653566031535-bcf33e1c2893", d: "Définir une ambition, des priorités, des actions, des responsabilités et des indicateurs adaptés." },
+        { t: "Accompagnement opérationnel", s: "Accompagner", p: "1724230758718-406bab979e67", d: "Soutenir les équipes dans la mise en œuvre : standards, routines, coaching, ateliers et ajustements terrain." },
+        { t: "Évaluation et amélioration continue", s: "Mesurer", p: "1637979910474-38e3ad8d5cab", d: "Mesurer les progrès, analyser les écarts et proposer les ajustements nécessaires." }
+      ];
+      const F = { d: ["MAESTRIA Diagnostic", "format-diagnostic"], t: ["MAESTRIA Transformation", "format-transformation"], p: ["Partenaire de progrès", "format-partenaire"] };
+      const SIT = [
+        { q: "Nos clients ne vivent pas la promesse que nous annonçons.", i: 1, f: "d" },
+        { q: "Nos valeurs sont affichées, mais peu vécues au quotidien.", i: 0, f: "d" },
+        { q: "Les rôles sont flous et la coordination entre services est difficile.", i: 2, f: "d" },
+        { q: "Nous savons ce qui ne va pas : il nous faut un plan.", i: 3, f: "t" },
+        { q: "Le plan existe, mais il peine à se concrétiser sur le terrain.", i: 4, f: "t" },
+        { q: "Nous voulons mesurer nos progrès et les consolider.", i: 5, f: "p" },
+        { q: "Nous voulons mobiliser nos équipes lors d’un événement.", ev: true }
+      ];
+
+
+      const list = document.querySelector("[data-sit]"), ans = document.querySelector("[data-ans]");
+      list.innerHTML = SIT.map((s, k) => `<li><button type="button" role="tab" aria-selected="${k === 0}" data-k="${k}">${s.q}</button></li>`).join("");
+      function answer(k) {
+        const s = SIT[k];
+        list.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k == k));
+        const body = s.ev
+          ? `<img src="${img("1573164574511-73c773193279", 900)}" alt=""><div class="ans__b"><span class="ans__k">Nous recommandons</span><h2>Conférence, masterclass ou atelier</h2><p>Sensibiliser, inspirer et mettre en mouvement, en événement public ou professionnel.</p><dl><dt>Conférence</dt><dd>45 min à 1 h 30</dd><dt>Masterclass</dt><dd>1 h 30 à 3 h</dd><dt>Atelier</dt><dd>2 à 4 h</dd></dl><a class="btn" href="contact.html">En parler <span class="arr">→</span></a></div>`
+          : `<img src="${img(SVC[s.i].p, 900)}" alt=""><div class="ans__b"><span class="ans__k">Nous recommandons</span><h2>${SVC[s.i].t}</h2><p>${SVC[s.i].d}</p><dl><dt>Étape de la démarche</dt><dd>${SVC[s.i].s}</dd><dt>Format conseillé</dt><dd><a href="#${F[s.f][1]}" data-fmt="${F[s.f][1]}">${F[s.f][0]}</a></dd></dl><a class="btn" href="contact.html">En parler <span class="arr">→</span></a></div>`;
+        ans.innerHTML = `<div class="ans__fade">${body}</div>`;
+      }
+      list.addEventListener("click", e => {
+        const b = e.target.closest("[data-k]"); if (!b) return;
+        answer(+b.dataset.k);
+        if (matchMedia("(max-width: 900px)").matches) ans.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      });
+      list.addEventListener("keydown", e => {
+        if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+        const bs = [...list.querySelectorAll("button")], i = bs.indexOf(document.activeElement); if (i < 0) return;
+        e.preventDefault(); const n = (i + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length; bs[n].focus(); answer(n);
+      });
+      ans.addEventListener("click", e => {
+        const a = e.target.closest("[data-fmt]"); if (!a) return;
+        const o = document.getElementById(a.dataset.fmt);
+        setTimeout(() => { o.classList.add("flash"); setTimeout(() => o.classList.remove("flash"), 1800); }, 500);
+      });
+      answer(0);
+    })();
+  </script>
+  <script src="js/main.js?v=6"></script>
+  <script src="js/motion-plus.js?v=1"></script>
+</body>
+</html>
