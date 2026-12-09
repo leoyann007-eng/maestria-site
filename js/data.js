@@ -4,8 +4,8 @@
 
 window.MAESTRIA = {
   /* Réglages ---------------------------------------------------------- */
-  // Version officielle : ebene (noir et or). Sur l’adresse cacao--… (branche cacao sur Netlify), l’alternative cacao.
-  palette: /^cacao--/.test(location.hostname) ? "cacao" : "ebene", // cacao | nuit | foret | bordeaux | ebene (voir css/styles.css)
+  // Version officielle : cacao (choix de la cliente). Sur l’adresse ebene--… (branche ebene sur Netlify), l’ancienne version noir et or.
+  palette: /^ebene--/.test(location.hostname) ? "ebene" : "cacao", // cacao | nuit | foret | bordeaux | ebene (voir css/styles.css)
 
   contact: {
     /* Coordonnées provisoires (placeholders) — à remplacer par les vraies */
