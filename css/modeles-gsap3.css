@@ -233,3 +233,4 @@
   .p-t .foot { margin: 0 8px 8px; border-radius: 0 0 30px 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .t-pan small { opacity: 1; } }
+.p-r, .p-s, .p-t { overflow-x: clip; }

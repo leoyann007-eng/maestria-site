@@ -1,0 +1,84 @@
+/* Version « photo plein écran, translucide » : la première photo occupe toute la largeur, sans cadre,
+   sous un voile de la couleur du modèle ; l'en-tête et les cartes deviennent du verre dépoli. */
+html.plein { --mp-bars: 84px; --mp-pull: 0px; --mp-h: calc(100svh - var(--mp-bars)); }
+
+/* La photo devient translucide sur la couleur sombre du modèle */
+html.plein .m-a .hero__frame, html.plein .p-h .hero, html.plein .j-hero, html.plein .k-hero,
+html.plein .r-hero__box, html.plein .s-hero, html.plein .t-hero { background: var(--dark); }
+html.plein .m-a .hero__frame > img, html.plein .p-h .hero__bg, html.plein .j-hero > img, html.plein .k-hero > img,
+html.plein .r-hero__box > img, html.plein .s-hero > img, html.plein .t-hero > img, html.plein .mi-hero img { opacity: .82; }
+
+/* Verre dépoli */
+html.plein .r-card, html.plein .j-card, html.plein .m-a .hero__card, html.plein .r-chip, html.plein .j-tag {
+  background: color-mix(in srgb, var(--dark) 32%, transparent); color: #fff;
+  -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid color-mix(in srgb, #fff 26%, transparent); box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .65); }
+html.plein .r-card h1, html.plein .j-card h1 { color: #fff; }
+html.plein .r-card__foot p, html.plein .j-card__foot p { color: color-mix(in srgb, #fff 84%, transparent); }
+
+/* En-tête translucide tant qu'il est posé sur la photo */
+html.plein header.mp-over { background: color-mix(in srgb, var(--light) 60%, transparent) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4) !important; backdrop-filter: blur(18px) saturate(1.4) !important;
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 35%, transparent) !important; }
+html.plein .p-h header.mp-over { background: color-mix(in srgb, var(--dark) 42%, transparent) !important; }
+html.plein .mi-sub { position: relative; z-index: 45; background: color-mix(in srgb, var(--light) 60%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom-color: transparent; }
+html.plein .mi-dark .mi-sub { background: color-mix(in srgb, var(--dark) 45%, transparent); }
+
+/* A · Lumière */
+html.plein .m-a .hero { padding: 0; }
+html.plein .m-a .hero__frame { border-radius: 0; max-width: none; min-height: var(--mp-h); }
+html.plein .m-a .hero__card { top: calc(var(--mp-pull) + 28px); }
+/* H · Nocturne */
+html.plein .p-h .hero { margin: 0; border-radius: 0; min-height: var(--mp-h); }
+/* J · Atelier */
+html.plein .j-hero { margin: 0; border-radius: 0; height: var(--mp-h); }
+html.plein .j-tag { top: calc(var(--mp-pull) + 24px); }
+/* K · Pastel */
+html.plein .k-hero { border-radius: 0; height: var(--mp-h); max-height: none; }
+/* R · Ivoire */
+html.plein .r-hero { padding: 0; }
+html.plein .r-hero > .wrap { width: 100%; max-width: none; margin: 0; padding: 0; }
+html.plein .r-hero__box, html.plein .r-hero--in .r-hero__box { border-radius: 0; height: var(--mp-h); max-height: none; }
+html.plein .r-card { top: calc(var(--mp-pull) + 36px); left: max(28px, 5vw); }
+/* S · Cacao doux */
+html.plein .s-hero, html.plein .s-hero--in { margin: 0; border-radius: 0; height: var(--mp-h); }
+html.plein .s-hero__top { top: calc(var(--mp-pull) + 30px); }
+/* T · Clairière */
+html.plein .t-hero, html.plein .t-hero--in { margin: 0; border-radius: 0; height: var(--mp-h); }
+html.plein .t-hero__txt { top: calc(50% + var(--mp-pull) / 2); }
+
+/* Pages intérieures A, H, J, K : l'en-tête de page devient une photo plein écran */
+html.plein .mi-hero:not(.mi-hero--full) { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--mp-h);
+  padding: calc(var(--mp-pull) + 50px) 0 clamp(40px, 6vw, 80px); background: var(--dark); color: #fff; }
+html.plein .mi-hero:not(.mi-hero--full) .mi-img { position: absolute; inset: 0; z-index: 0; width: auto; height: auto; margin: 0; border-radius: 0; background: none; }
+html.plein .mi-hero:not(.mi-hero--full)::after { content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--dark) 88%, transparent) 5%, color-mix(in srgb, var(--dark) 40%, transparent) 55%, color-mix(in srgb, var(--dark) 22%, transparent)); }
+html.plein .mi-hs > div, html.plein .mi-hb__txt, html.plein .mi-hc { position: relative; z-index: 1; }
+html.plein .mi-hs { display: block; max-width: 1200px; }
+html.plein .mi-hs > div { max-width: 760px; }
+html.plein .mi-hb { display: block; margin: 0 auto; width: min(1200px, 100% - 2 * var(--mi-gut)); padding: 0; border-radius: 0; background: none; }
+html.plein .mi-hb__txt { max-width: 760px; }
+html.plein .mi-hc { padding-top: 0; }
+html.plein .mi-hero .mi-eye, html.plein .mi-hero .mi-lead, html.plein .mi-hb p { color: color-mix(in srgb, #fff 84%, transparent); }
+html.plein .mi-hero em { color: color-mix(in srgb, var(--accent) 70%, white); }
+html.plein .mi-hero .mi-btn--ac { background: var(--accent); color: var(--dark); }
+html.plein .mi-hero .mi-btn--ac i { background: var(--dark); color: var(--light); }
+html.plein .mi-hero--full { padding: 0; }
+html.plein .mi-hf { margin: 0; border-radius: 0; height: var(--mp-h); }
+html.plein .mi-hf__txt { bottom: clamp(30px, 5vw, 70px); }
+
+/* Bouton de choix dans la barre des couleurs */
+.switch--pal .mp-lab { margin-left: 14px; padding-left: 14px; border-left: 1px solid #ffffff2e; }
+.switch--pal [data-photo] { padding-left: 12px !important; }
+
+@media (max-width: 900px) {
+  html.plein { --mp-h: max(560px, calc(100svh - var(--mp-bars))); }
+  html.plein .r-card { left: 16px; right: 16px; width: auto; top: auto; bottom: 16px; }
+  html.plein .r-hero--in .r-hero__box { height: auto; min-height: var(--mp-h); }
+  html.plein .r-hero--in .r-card { position: absolute; }
+  html.plein .j-card { left: 14px; right: 14px; bottom: 14px; width: auto; }
+  html.plein .mi-hb { width: calc(100% - 2 * var(--mi-gut)); }
+}
+html.plein .s-hero::after { background: linear-gradient(to top, color-mix(in srgb, var(--dark) 72%, transparent), transparent 50%), linear-gradient(to bottom, color-mix(in srgb, var(--dark) 70%, transparent), transparent 38%); }
+html.plein .r-hero--in .r-hero__box > img { object-position: 72% 22%; }
+@media (max-width: 900px) { html.plein .r-card, html.plein .j-card { background: color-mix(in srgb, var(--dark) 48%, transparent); } }
