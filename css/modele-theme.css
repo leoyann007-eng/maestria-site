@@ -1,0 +1,63 @@
+/* Pages intérieures habillées au style du modèle visité (html[data-modele]).
+   Couleurs, polices et graisse des titres viennent du modèle (js/modele-theme.js). */
+html[data-modele] { --r: 22px; }
+html[data-modele] body { font-family: var(--body); font-weight: 300; }
+html[data-modele] h1, html[data-modele] h2,
+html[data-modele] .hero h1, html[data-modele] .page-head h1, html[data-modele] .cta h2, html[data-modele] .coda h2,
+html[data-modele] .pole-block__head h2 { font-family: var(--head); font-weight: var(--hw); letter-spacing: -.015em; }
+html[data-modele] h3, html[data-modele] h4 { font-family: var(--head); font-weight: max(400, var(--hw)); letter-spacing: -.01em; }
+html[data-modele] .stats b, html[data-modele] .ledger__row dt, html[data-modele] .hero__badge b, html[data-modele] .quote,
+html[data-modele] .footer__motto, html[data-modele] .fiche__code, html[data-modele] .register__no, html[data-modele] .value i { font-weight: 400; }
+html[data-modele] strong, html[data-modele] b { font-weight: 500; }
+
+/* Le logo reste celui du site, quel que soit le modèle */
+html[data-modele] .brand__name { font: 800 21px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .18em; }
+html[data-modele] .brand__tag { font: 600 10px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .16em; }
+
+/* Titres et accents restés en gras dans la feuille du site */
+html[data-modele] :is(.mvt__head h2, .split h2, .comp__head h2, .comp__split h2, .valeurs__word, .valeurs__title, .stair h3, .score__step::before) { font-weight: var(--hw); }
+html[data-modele] :is(.mods6 h3, .chain h3, .steps b, .fiche__meta h4, .fiche__body h4, .field label, .coords dd, .stair__tag, .valeurs__list li, .fiche ol li, .marq__track span, .sub) { font-weight: 500; }
+html[data-modele] :is(.pull, .quote) { font-weight: 400; }
+html[data-modele] .stair { gap: 10px; }
+html[data-modele] .stair li { border-left: 0; border-radius: 24px; }
+html[data-modele] :is(.score__step, .steps li) { border-radius: 24px; border-top: 0; }
+html[data-modele] .level__bar { border-radius: 999px; }
+
+/* Formes arrondies */
+html[data-modele] .btn, html[data-modele] .tabs button, html[data-modele] .nav-toggle,
+html[data-modele] .pole__no, html[data-modele] .fiche__dur, html[data-modele] .field input, html[data-modele] .field select { border-radius: 999px; }
+html[data-modele] .btn { font-weight: 500; }
+html[data-modele] .field textarea { border-radius: 18px; }
+html[data-modele] .eyebrow, html[data-modele] .crumb, html[data-modele] .sc, html[data-modele] .link, html[data-modele] .pole__go, html[data-modele] .footer h4 { font-weight: 500; }
+html[data-modele] .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; }
+html[data-modele] .quote, html[data-modele] .register__row, html[data-modele] .fiche, html[data-modele] .format, html[data-modele] .ledger__row,
+html[data-modele] .value, html[data-modele] .contact-card, html[data-modele] .banner, html[data-modele] .pole { border-radius: 24px; }
+html[data-modele] .format::after { display: none; }
+html[data-modele] .ledger__row { border-top: 0; }
+html[data-modele] .quote { border-left: 0; }
+html[data-modele] .split__media img { border-radius: 30px; }
+html[data-modele] .split__media::after { border-radius: 36px; border-width: 1px; }
+
+/* En-tête clair, grands bandeaux en panneaux arrondis */
+html[data-modele] .masthead__top { display: none; }
+html[data-modele] .masthead { background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(14px); }
+html[data-modele] .nav a:not(.btn) { font-weight: 400; }
+html[data-modele] .page-head, html[data-modele] .hero { margin: 12px 12px 0; border-radius: 36px; }
+html[data-modele] .cta, html[data-modele] .coda { margin: 0 12px; border-radius: 36px; overflow: hidden; }
+html[data-modele] .footer { margin: 12px; border-radius: 36px; background: var(--c-dark); }
+html[data-modele] .mvt--deep { background: color-mix(in oklab, var(--c-dark) 6%, var(--c-light)); }
+
+/* Barre de navigation entre modèles */
+.mt-bar { box-sizing: border-box; width: 100%; max-width: 100vw; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #111; color: #eee; font: 400 13px/1 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; }
+.mt-bar a, .mt-bar button { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; color: inherit; background: none; border: 0; font: inherit; cursor: pointer; }
+.mt-bar a:hover, .mt-bar button:hover { background: #2a2a2a; }
+.mt-bar .mt-bar__m { background: #fff; color: #111; font-weight: 600; }
+.mt-bar__p { display: inline-flex; gap: 4px; margin: 0 auto 0 8px; }
+.mt-bar button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #777; }
+.mt-bar i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px #0004; margin-right: -3px; }
+.mt-bar i:last-of-type { margin-right: 4px; }
+@media (max-width: 900px) {
+  html[data-modele] .page-head, html[data-modele] .hero { margin: 8px 8px 0; border-radius: 28px; }
+  html[data-modele] .cta, html[data-modele] .coda { margin: 0 8px; border-radius: 28px; }
+  html[data-modele] .footer { margin: 8px; border-radius: 28px; }
+}
