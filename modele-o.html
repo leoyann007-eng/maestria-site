@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèle O · Sillage — MAESTRIA (proposition)</title>
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add("js");setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove("js")},4000)</script>
+<link rel="icon" type="image/svg+xml" href="img/favicon-cacao.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>:root{--dark:#163236;--light:#F6F3EE;--accent:#5FA3A0;--head:'Instrument Serif',Georgia,serif;--body:'Geist',system-ui,sans-serif;--hw:400}</style>
+<link rel="stylesheet" href="css/modeles-anim.css?v=4">
+<link rel="stylesheet" href="css/modeles-gsap.css?v=3">
+<link rel="stylesheet" href="css/modeles-gsap2.css?v=2">
+<link rel="stylesheet" href="css/popup.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/logo.css?v=1">
+</head>
+<body class="p-o">
+<div class="prog" aria-hidden="true"></div>
+<nav class="switch" aria-label="Choisir un modèle"><span>Modèle</span><a href="modeles.html">Tous les modèles</a><a href="modele-a.html">A · Lumière</a><a href="modele-b.html">B · Velours</a><a href="modele-c.html">C · Nuit cacao</a><a href="modele-d.html">D · Institut</a><a href="modele-e.html">E · Sauge</a><a href="modele-f.html">F · Maison</a><a href="modele-g.html">G · Galerie</a><a href="modele-h.html">H · Nocturne</a><a href="modele-i.html">I · Horizon</a><a href="modele-j.html">J · Atelier</a><a href="modele-k.html">K · Pastel</a><a href="modele-l.html">L · Prisme ✦</a><a href="modele-m.html">M · Velours nuit ✦</a><a href="modele-n.html">N · Lumière 3D ✦</a><a href="modele-o.html" aria-current=page>O · Sillage ✦</a><a href="modele-p.html">P · Profondeur ✦</a><a href="modele-q.html">Q · Aquarelle ✦</a><a href="modele-r.html">R · Ivoire ●</a><a href="modele-s.html">S · Cacao doux ●</a><a href="modele-t.html">T · Clairière ●</a></nav>
+<nav class="switch switch--pal" aria-label="Choisir les couleurs"><span>Couleurs</span><button data-pal="nacre-canard"><i style="background:#163236"></i><i style="background:#5FA3A0"></i><i style="background:#F6F3EE"></i>Nacre & canard</button><button data-pal="porcelaine-indigo"><i style="background:#1C1F3B"></i><i style="background:#8C93D9"></i><i style="background:#F5F5F2"></i>Porcelaine & indigo</button><button data-pal="sable-corail"><i style="background:#2A2626"></i><i style="background:#E3876F"></i><i style="background:#F8F3EE"></i>Sable & corail</button></nav>
+<header class="top"><div class="wrap top__bar"><a class="brand" href="index.html" aria-label="MAESTRIA, accueil"><svg class="brand__mark" viewBox="0 0 1850 1850" aria-hidden="true">
+      <defs><linearGradient id="or-cacao" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="79.86" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#AF8727"/><stop offset=".18" stop-color="#F6EE89"/><stop offset=".37" stop-color="#EDC968"/><stop offset="1" stop-color="#EDC968"/></linearGradient></defs><rect width="1850" height="1850" rx="150" fill="#3A200F"/><path transform="translate(351 288)" fill="url(#or-cacao)" d="M4 0 0 1 0 1274 0 1275 30 1275 29 1 29 0ZM83 0 80 1 80 1274 80 1275 110 1275 109 1 109 0ZM163 0 160 1 160 1274 160 1275 189 1275 189 1 189 0ZM239 132 239 1274 239 1275 269 1275 269 133 269 132ZM319 243 319 1274 319 1275 325 1275 349 1223 349 244 349 243ZM403 339 399 340 399 1109 399 1110 400 1110 429 1047 429 340 429 339ZM428 1162 399 1227 399 1274 399 1275 429 1275 429 1163 429 1162ZM479 410 479 934 479 935 480 935 509 872 509 411 509 410ZM508 984 479 1049 479 1101 479 1102 509 1102 509 985 509 984ZM479 1144 479 1274 479 1275 509 1275 509 1145 509 1144ZM563 771 559 772 559 1101 559 1102 589 1102 588 772 588 771ZM559 1144 559 1274 559 1275 589 1275 589 1145 589 1144ZM639 410 639 873 668 935 668 936 669 936 669 411 669 410ZM639 987 639 1101 639 1102 669 1102 669 1052 640 988 640 987ZM639 1144 639 1274 639 1275 669 1275 669 1145 669 1144ZM722 339 719 340 719 1048 747 1109 747 1110 748 1110 748 340 748 339ZM719 1165 719 1274 719 1275 748 1275 748 1229 720 1166 720 1165ZM799 243 798 1220 823 1274 823 1275 828 1275 828 244 828 243ZM878 132 878 1274 878 1275 908 1275 908 133 908 132ZM962 0 958 1 958 1274 958 1275 988 1275 988 1 988 0ZM1042 0 1038 1 1038 1274 1038 1275 1068 1275 1067 1 1067 0ZM1122 0 1118 1 1118 1274 1118 1275 1148 1275 1147 1 1147 0Z"/></svg><span class="brand__txt"><span class="brand__name">MAESTRIA</span><span class="brand__tag">L’expertise en culture de service</span></span></a><nav class="nav"><a href="cabinet.html">Le cabinet</a><a href="fondatrice.html">La fondatrice</a><a href="formations.html">Formations</a><a href="conseil.html">Conseil</a><a href="contact.html">Contact</a></nav><a class="btn btn--sm" href="#rdv" data-open>Rendez-vous<i aria-hidden="true"></i></a></div></header>
+<main>
+<section class="o-hero"><div class="wrap">
+  <h1 class="o-h1" aria-label="Faire du service une signature"><span class="o-row">Faire du <span class="o-pill"><img src="https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=700&q=80" alt=""></span> service</span><span class="o-row">une <span class="o-pill o-pill--w"><img src="https://images.unsplash.com/photo-1653566031535-bcf33e1c2893?auto=format&fit=crop&w=900&q=80" alt=""></span> <em>signature</em>.</span></h1>
+  <div class="o-hero__meta">
+    <p data-fade data-delay=".8">MAESTRIA conseille, forme et accompagne les organisations de Côte d’Ivoire qui veulent faire de la qualité de service une force durable.</p>
+    <div data-fade data-delay=".95"><a class="btn " href="#rdv" data-open>Prendre rendez-vous<i aria-hidden="true"></i></a></div>
+    <div class="o-badge" aria-hidden="true"><svg viewBox="0 0 128 128"><defs><path id="oc" d="M64,64 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#oc">Conseil · Formation · Accompagnement ·</textPath></text></svg><b>↓</b></div>
+  </div>
+</div>
+<div class="o-band"><img src="https://images.unsplash.com/photo-1655720357872-ce227e4164ba?auto=format&fit=crop&w=2200&q=80" alt="Échange entre professionnelles">
+  <div class="o-band__card"><blockquote>Bâtir une Afrique du service bien fait.</blockquote><small>La vision de MAESTRIA</small></div></div>
+</section>
+
+<section class="o-sec"><div class="wrap">
+  <div class="o-head"><h2 data-split>Trois métiers, <em>une même exigence</em></h2><p data-fade>Chaque prestation peut être menée seule ou intégrée à une mission complète. Survolez un panneau pour l’ouvrir.</p></div>
+  <div class="o-panels"><article class="o-panel"><img src="https://images.unsplash.com/photo-1573164574511-73c773193279?auto=format&fit=crop&w=1000&q=80" alt=""><div><small>Six prestations</small><h3>Conseil & audit</h3><p>Audit de la culture de service, diagnostics de l’expérience client et de l’organisation, puis plan de transformation.</p><ul><li>MAESTRIA Diagnostic</li><li>Transformation</li></ul></div></article><article class="o-panel"><img src="https://images.unsplash.com/photo-1573879404555-3f82d0582798?auto=format&fit=crop&w=1000&q=80" alt=""><div><small>22 formations</small><h3>Formation</h3><p>Cinq pôles, de la culture de service au développement commercial, pour des compétences vécues puis appliquées sur le terrain.</p><ul><li>Présentiel</li><li>Visio</li></ul></div></article><article class="o-panel"><img src="https://images.unsplash.com/photo-1653566031587-74f7d86a2e71?auto=format&fit=crop&w=1000&q=80" alt=""><div><small>Dans la durée</small><h3>Accompagnement</h3><p>Soutenir les équipes dans la mise en œuvre : standards, routines, coaching, ateliers et ajustements terrain.</p><ul><li>Partenaire de progrès</li></ul></div></article></div>
+</div></section>
+
+<section class="o-drum"><div class="wrap o-drum__grid">
+  <div><div class="o-drum__big" data-count="22">22</div><p class="o-drum__lab">formations, réparties en cinq pôles.</p>
+    <div class="o-drum__pole"><i></i><span>Culture de service</span><span>Expérience client et hospitalité</span><span>Management et leadership</span><span>Développement humain</span><span>Développement commercial</span></div><a class="btn btn--ac" href="formations.html">Voir le catalogue<i aria-hidden="true"></i></a></div>
+  <div class="o-wheel"><ol><li data-pole="0"><small>0.1</small><span>Parcours Culture de service pour les individus</span></li><li data-pole="0"><small>0.2</small><span>Parcours Culture de service pour les organisations</span></li><li data-pole="1"><small>1.1</small><span>L’Hospitalité d’excellence</span></li><li data-pole="1"><small>1.2</small><span>Concevoir une expérience client mémorable</span></li><li data-pole="1"><small>1.3</small><span>Transformer les réclamations en opportunités de fidélisation</span></li><li data-pole="1"><small>1.4</small><span>L’Excellence du service en action</span></li><li data-pole="1"><small>1.5</small><span>Fidéliser par la qualité de l’expérience client</span></li><li data-pole="2"><small>2.1</small><span>Manager autrement</span></li><li data-pole="2"><small>2.2</small><span>Devenir un manager qui fait grandir ses équipes</span></li><li data-pole="2"><small>2.3</small><span>Communiquer efficacement pour mieux travailler ensemble</span></li><li data-pole="2"><small>2.4</small><span>Mobiliser une équipe autour d’un objectif commun</span></li><li data-pole="2"><small>2.5</small><span>Piloter la performance sans perdre l’humain</span></li><li data-pole="3"><small>3.1</small><span>Le Passeport du professionnel</span></li><li data-pole="3"><small>3.2</small><span>Les valeurs qui nous élèvent</span></li><li data-pole="3"><small>3.3</small><span>Révéler et développer son potentiel</span></li><li data-pole="3"><small>3.4</small><span>Intelligence émotionnelle et maîtrise de soi</span></li><li data-pole="3"><small>3.5</small><span>Les clés des relations humaines</span></li><li data-pole="4"><small>4.1</small><span>Vendre sans forcer</span></li><li data-pole="4"><small>4.2</small><span>Prospecter avec méthode et efficacité</span></li><li data-pole="4"><small>4.3</small><span>Maîtriser l’art de la négociation commerciale</span></li><li data-pole="4"><small>4.4</small><span>Fidéliser ses clients et développer son portefeuille</span></li><li data-pole="4"><small>4.5</small><span>Transformer la qualité de service en performance commerciale</span></li></ol></div>
+</div></section>
+
+<section class="o-meth">
+  <div class="o-line" aria-hidden="true"><span>Comprendre</span><i></i><span class=o>Diagnostiquer</span><i></i><span>Concevoir</span><i></i><span class=o>Accompagner</span><i></i><span>Mesurer et consolider</span></div>
+  <div class="wrap"><ol class="o-steps"><li><b>Comprendre</b><span>Le contexte, les enjeux et les attentes.</span></li><li><b>Diagnostiquer</b><span>Les forces, les écarts et les priorités.</span></li><li><b>Concevoir</b><span>Des solutions et un plan adaptés.</span></li><li><b>Accompagner</b><span>La mise en œuvre sur le terrain.</span></li><li><b>Mesurer et consolider</b><span>Les progrès et les ajustements.</span></li></ol></div>
+</section>
+
+<section class="o-sec" style="padding-top:20px"><div class="wrap o-found__grid">
+  <div class="o-spot"><img class="o-spot__b" src="img/fondatrice-1.jpg" alt=""><img class="o-spot__c" src="img/fondatrice-1.jpg" alt="Aimée Josiane Benie, fondatrice de MAESTRIA"></div>
+  <div class="o-found"><blockquote data-split>« La performance ne se décrète pas : elle se construit. »</blockquote><p data-fade>Aimée Josiane Benie, fondatrice. Directrice d’hôtel et enseignante à Vatel Côte d’Ivoire.</p><div data-fade><a class="btn " href="fondatrice.html">Son parcours<i aria-hidden="true"></i></a></div></div>
+</div></section>
+
+<section class="o-end"><span class="o-cur o-cur--l"></span><span class="o-cur o-cur--r"></span><div class="wrap">
+  <h2>Parlons de<br><em>votre projet</em>.</h2>
+  <p>Un projet de formation, un diagnostic ou une simple question : à Abidjan ou en visio.</p>
+  <a class="btn " href="#rdv" data-open>Prendre rendez-vous<i aria-hidden="true"></i></a>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot__grid">
+    <div><a class="brand" href="index.html" aria-label="MAESTRIA, accueil"><svg class="brand__mark" viewBox="0 0 1850 1850" aria-hidden="true">
+      <defs><linearGradient id="or-cacao" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="79.86" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#AF8727"/><stop offset=".18" stop-color="#F6EE89"/><stop offset=".37" stop-color="#EDC968"/><stop offset="1" stop-color="#EDC968"/></linearGradient></defs><rect width="1850" height="1850" rx="150" fill="#3A200F"/><path transform="translate(351 288)" fill="url(#or-cacao)" d="M4 0 0 1 0 1274 0 1275 30 1275 29 1 29 0ZM83 0 80 1 80 1274 80 1275 110 1275 109 1 109 0ZM163 0 160 1 160 1274 160 1275 189 1275 189 1 189 0ZM239 132 239 1274 239 1275 269 1275 269 133 269 132ZM319 243 319 1274 319 1275 325 1275 349 1223 349 244 349 243ZM403 339 399 340 399 1109 399 1110 400 1110 429 1047 429 340 429 339ZM428 1162 399 1227 399 1274 399 1275 429 1275 429 1163 429 1162ZM479 410 479 934 479 935 480 935 509 872 509 411 509 410ZM508 984 479 1049 479 1101 479 1102 509 1102 509 985 509 984ZM479 1144 479 1274 479 1275 509 1275 509 1145 509 1144ZM563 771 559 772 559 1101 559 1102 589 1102 588 772 588 771ZM559 1144 559 1274 559 1275 589 1275 589 1145 589 1144ZM639 410 639 873 668 935 668 936 669 936 669 411 669 410ZM639 987 639 1101 639 1102 669 1102 669 1052 640 988 640 987ZM639 1144 639 1274 639 1275 669 1275 669 1145 669 1144ZM722 339 719 340 719 1048 747 1109 747 1110 748 1110 748 340 748 339ZM719 1165 719 1274 719 1275 748 1275 748 1229 720 1166 720 1165ZM799 243 798 1220 823 1274 823 1275 828 1275 828 244 828 243ZM878 132 878 1274 878 1275 908 1275 908 133 908 132ZM962 0 958 1 958 1274 958 1275 988 1275 988 1 988 0ZM1042 0 1038 1 1038 1274 1038 1275 1068 1275 1067 1 1067 0ZM1122 0 1118 1 1118 1274 1118 1275 1148 1275 1147 1 1147 0Z"/></svg><span class="brand__txt"><span class="brand__name">MAESTRIA</span><span class="brand__tag">L’expertise en culture de service</span></span></a><p>Conseil, formation et accompagnement en culture de service.</p></div>
+    <div><h4>Le cabinet</h4><ul><li><a class="ul" href="cabinet.html">Qui sommes-nous</a></li><li><a class="ul" href="fondatrice.html">La fondatrice</a></li><li><a class="ul" href="conseil.html">Conseil</a></li><li><a class="ul" href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Formations</h4><ul><li><a class="ul" href="formations.html#pole-0">Culture de service</a></li><li><a class="ul" href="formations.html#pole-1">Expérience client et hospitalité</a></li><li><a class="ul" href="formations.html#pole-2">Management et leadership</a></li><li><a class="ul" href="formations.html#pole-3">Développement humain</a></li><li><a class="ul" href="formations.html#pole-4">Développement commercial</a></li></ul></div>
+    <div><h4>Nous joindre</h4><ul><li>Abidjan, Côte d’Ivoire</li><li>En présentiel ou en visio</li><li><a class="ul" href="#rdv" data-open>Prendre rendez-vous</a></li></ul></div>
+  </div>
+  <div class="foot__bot"><span>© 2026 MAESTRIA</span><span>Culture de service · Côte d’Ivoire</span></div>
+</div></footer>
+<div class="modal" id="rdv" role="dialog" aria-modal="true" aria-labelledby="rdv-t" hidden>
+  <div class="modal__box">
+    <div class="modal__top"><span class="modal__eb"><i></i>Parlons de votre projet</span><span class="modal__tag"><i></i>Abidjan ou en visio</span>
+      <button class="modal__x" data-close aria-label="Fermer">×</button></div>
+    <h2 id="rdv-t">Comment pouvons-nous vous aider ?</h2>
+    <p class="modal__lead">Formation, conseil ou accompagnement : choisissez la façon d’échanger qui vous convient.</p>
+    <ul class="opts">
+      <li class="opt is-hi"><span class="opt__n">01</span><div><b>Un rendez-vous ou un appel</b><span>30 minutes pour comprendre votre besoin, à Abidjan ou en visio.</span></div><a class="pill pill--fill" href="contact.html?sujet=rendez-vous">Réserver</a></li>
+      <li class="opt"><span class="opt__n">02</span><div><b>Demander un devis de formation</b><span>Choisissez une formation, nous vous proposons une offre adaptée.</span></div><a class="pill" href="formations.html">Demander</a></li>
+      <li class="opt"><span class="opt__n">03</span><div><b>Écrire un message</b><span>Une question, un projet : nous vous répondons.</span></div><a class="pill" href="contact.html">Écrire</a></li>
+    </ul>
+    <p class="modal__foot"><b>22 formations</b> réparties en 5 pôles d’expertise. <a href="formations.html">Voir le catalogue</a></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+const PAL = {"nacre-canard": ["#163236", "#F6F3EE", "#5FA3A0"], "porcelaine-indigo": ["#1C1F3B", "#F5F5F2", "#8C93D9"], "sable-corail": ["#2A2626", "#F8F3EE", "#E3876F"]}, KEY = "maestria-pal-o";
+const setPal = k => { const p = PAL[k]; if (!p) return; const r = document.documentElement.style;
+  r.setProperty("--dark", p[0]); r.setProperty("--light", p[1]); r.setProperty("--accent", p[2]);
+  document.querySelectorAll("[data-pal]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pal === k)); localStorage.setItem(KEY, k); };
+document.querySelectorAll("[data-pal]").forEach(b => b.addEventListener("click", () => setPal(b.dataset.pal)));
+setPal(new URLSearchParams(location.search).get("couleurs") || localStorage.getItem(KEY) || "nacre-canard");
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const mm = gsap.matchMedia();
+/* Défilement fluide (Lenis) synchronisé avec ScrollTrigger */
+let lenis = null;
+if (!reduce && window.Lenis) { lenis = new Lenis({ lerp: .085, wheelMultiplier: .95 }); lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+window.__lenis = lenis;
+document.querySelectorAll('a[href^="#"]:not([data-open])').forEach(a => a.addEventListener("click", e => {
+  const t = document.querySelector(a.getAttribute("href")); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t) : t.scrollIntoView(); }));
+const hdr = document.querySelector(".top");
+ScrollTrigger.create({ start: 60, end: "max", onToggle: s => hdr && hdr.classList.toggle("sc", s.isActive) });
+gsap.to(".prog", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .2 } });
+
+if (reduce) gsap.set("[data-split],[data-fade]", { visibility: "visible" });
+else {
+  /* Textes : lignes masquées, lettres, mots flous */
+  document.querySelectorAll("[data-split]").forEach(el => {
+    const kind = el.dataset.split, d = +el.dataset.delay || 0, st = { trigger: el, start: "top 87%" };
+    const cfg = { type: kind === "chars" ? "lines,words,chars" : "lines,words", autoSplit: true, onSplit(self) {
+      gsap.set(el, { visibility: "visible" });
+      if (kind === "chars") return gsap.from(self.chars, { yPercent: 115, rotate: 8, duration: 1.3, ease: "expo.out", stagger: .022, delay: d, scrollTrigger: st });
+      if (kind === "blur") return gsap.from(self.words, { opacity: 0, filter: "blur(14px)", y: 18, duration: 1.2, ease: "power3.out", stagger: .045, delay: d, scrollTrigger: st });
+      return gsap.from(self.lines, { yPercent: 112, duration: 1.25, ease: "expo.out", stagger: .1, delay: d, scrollTrigger: st });
+    } };
+    if (kind !== "blur") cfg.mask = "lines";
+    SplitText.create(el, cfg);
+  });
+  document.querySelectorAll("[data-fade]").forEach(el => gsap.fromTo(el, { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: 1.2, ease: "power3.out", delay: +el.dataset.delay || 0, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  /* Images : ouverture d’un cadre arrondi + zoom arrière */
+  document.querySelectorAll("[data-reveal]").forEach(el => { const img = el.querySelector("img"), r = el.dataset.reveal || "30px";
+    gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%" } })
+      .fromTo(el, { clipPath: `inset(16% 14% 16% 14% round ${r})` }, { clipPath: `inset(0% 0% 0% 0% round ${r})`, duration: 1.7, ease: "expo.out" })
+      .fromTo(img, { scale: 1.4 }, { scale: 1, duration: 2, ease: "expo.out" }, 0); });
+  /* Parallaxe interne */
+  document.querySelectorAll("[data-par]").forEach(el => gsap.fromTo(el, { yPercent: -+el.dataset.par }, { yPercent: +el.dataset.par, ease: "none",
+    scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
+  /* Chiffres réels qui défilent */
+  document.querySelectorAll("[data-count]").forEach(el => { const o = { v: 0 };
+    gsap.to(o, { v: +el.dataset.count, duration: 2.2, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" }, onUpdate: () => el.textContent = Math.round(o.v) }); });
+}
+/* Micro-interaction : boutons aimantés */
+if (fine && !reduce) document.querySelectorAll(".btn, .mag").forEach(b => {
+  const xTo = gsap.quickTo(b, "x", { duration: .6, ease: "power3" }), yTo = gsap.quickTo(b, "y", { duration: .6, ease: "power3" });
+  b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .28); yTo((e.clientY - r.top - r.height / 2) * .4); });
+  b.addEventListener("mouseleave", () => { xTo(0); yTo(0); }); });
+/* Popup */
+const m = document.getElementById("rdv"); let last;
+const open = e => { e && e.preventDefault(); last = e && e.currentTarget; m.hidden = false; lenis && lenis.stop(); requestAnimationFrame(() => m.classList.add("on")); document.body.style.overflow = "hidden"; m.querySelector(".pill").focus(); };
+const close = () => { m.classList.remove("on"); document.body.style.overflow = ""; lenis && lenis.start(); setTimeout(() => m.hidden = true, 250); last && last.focus(); };
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", open));
+m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) close(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) close(); });
+
+/* Roue des 22 formations */
+const lis = gsap.utils.toArray(".o-wheel li"), NN = lis.length, AA = 15, poleS = gsap.utils.toArray(".o-drum__pole span"), wheelSt = { p: 0 }; let act = -1;
+const drawW = () => { const r = innerWidth < 900 ? 210 : 330, cur = wheelSt.p * (NN - 1), k = Math.round(cur);
+  lis.forEach((li, i) => { const a = (i - cur) * AA, c = Math.cos(a * Math.PI / 180);
+    li.style.transform = `translateZ(${-r}px) rotateX(${-a}deg) translateZ(${r}px)`;
+    li.style.opacity = Math.abs(a) > 84 ? 0 : (.12 + .88 * c ** 8).toFixed(3); });
+  if (k !== act) { act = k; lis.forEach((li, i) => li.classList.toggle("on", i === k)); poleS.forEach((s, i) => s.classList.toggle("on", i === +lis[k].dataset.pole)); } };
+drawW(); addEventListener("resize", drawW);
+/* Portrait : la couleur s’allume là où regarde la souris */
+const spot = document.querySelector(".o-spot");
+const full = () => Math.hypot(spot.offsetWidth, spot.offsetHeight) + "px";
+const centre = () => gsap.set(spot, { "--x": spot.offsetWidth / 2 + "px", "--y": spot.offsetHeight * .38 + "px" });
+centre();
+if (reduce) gsap.set(spot, { "--r": full() });
+else {
+  /* Héros : les lignes glissent en sens opposés, les photos glissent dans les pastilles */
+  gsap.from(".o-row", { yPercent: 60, opacity: 0, duration: 1.5, ease: "expo.out", stagger: .14, delay: .15 });
+  gsap.fromTo(".o-pill", { clipPath: "inset(0% 50% 0% 50% round 999px)" }, { clipPath: "inset(0% 0% 0% 0% round 999px)", duration: 1.5, ease: "expo.inOut", stagger: .15, delay: .55 });
+  const hs = { trigger: ".o-hero", start: "top top", end: "bottom top", scrub: true };
+  gsap.to(".o-row:first-child", { xPercent: -14, ease: "none", scrollTrigger: hs });
+  gsap.to(".o-row:last-child", { xPercent: 10, ease: "none", scrollTrigger: hs });
+  gsap.to(".o-pill img", { yPercent: 16, ease: "none", scrollTrigger: hs });
+  gsap.to(".o-badge svg", { rotation: 360, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .6 } });
+  /* La grande photo s’ouvre jusqu’aux bords, la carte flotte devant */
+  gsap.fromTo(".o-band", { clipPath: () => innerWidth < 900 ? "inset(0% 3% 0% 3% round 28px)" : "inset(0% 9% 0% 9% round 44px)" },
+    { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: ".o-band", start: "top 85%", end: "top 5%", scrub: true, invalidateOnRefresh: true } });
+  const bs = { trigger: ".o-band", start: "top bottom", end: "bottom top", scrub: true };
+  gsap.fromTo(".o-band > img", { yPercent: -7 }, { yPercent: 7, ease: "none", scrollTrigger: bs });
+  gsap.fromTo(".o-band__card", { y: 160 }, { y: -120, ease: "none", scrollTrigger: bs });
+  /* Métiers : les panneaux montent l’un après l’autre */
+  gsap.fromTo(".o-panel", { yPercent: 16, clipPath: "inset(26% 0% 0% 0% round 30px)" }, { yPercent: 0, clipPath: "inset(0% 0% 0% 0% round 30px)", duration: 1.6, ease: "expo.out", stagger: .13, scrollTrigger: { trigger: ".o-panels", start: "top 85%" } });
+  /* Moment fort : la roue tourne au défilement */
+  gsap.from(".o-drum__big, .o-drum__lab, .o-drum__pole", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: ".o-drum", start: "top 60%" } });
+  gsap.to(wheelSt, { p: 1, ease: "none", onUpdate: drawW, scrollTrigger: { trigger: ".o-drum", start: "top top", end: "+=340%", pin: true, scrub: .7 } });
+  /* Méthode : la ligne des cinq temps défile de côté */
+  const line = document.querySelector(".o-line");
+  gsap.fromTo(line, { x: () => innerWidth * .1 }, { x: () => -(line.scrollWidth - innerWidth * .9), ease: "none", scrollTrigger: { trigger: ".o-meth", start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
+  gsap.from(".o-steps li", { y: 50, opacity: 0, stagger: .1, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".o-steps", start: "top 88%" } });
+  /* Portrait */
+  gsap.to(spot, { "--r": full, duration: 2, ease: "expo.inOut", scrollTrigger: { trigger: spot, start: "top 70%" } });
+  if (fine) { spot.addEventListener("mouseenter", () => gsap.to(spot, { "--r": "150px", duration: .8, ease: "power3", overwrite: "auto" }));
+    spot.addEventListener("mousemove", e => { const r = spot.getBoundingClientRect(); gsap.to(spot, { "--x": e.clientX - r.left + "px", "--y": e.clientY - r.top + "px", duration: .5, ease: "power3", overwrite: "auto" }); });
+    spot.addEventListener("mouseleave", () => { gsap.to(spot, { "--r": full(), duration: 1.1, ease: "power3.inOut" }); }); }
+  /* Fin : le rideau s’ouvre */
+  gsap.timeline({ scrollTrigger: { trigger: ".o-end", start: "top 90%", end: "top 25%", scrub: true } })
+    .to(".o-cur--l", { xPercent: -100, borderTopRightRadius: 160, borderBottomRightRadius: 160, ease: "none" }, 0)
+    .to(".o-cur--r", { xPercent: 100, borderTopLeftRadius: 160, borderBottomLeftRadius: 160, ease: "none" }, 0)
+    .from(".o-end .wrap", { scale: .86, opacity: .2, ease: "none" }, 0);
+}
+ScrollTrigger.sort();
+
+</script>
+</body>
+</html>

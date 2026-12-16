@@ -1,0 +1,8 @@
+/* Logo officiel MAESTRIA (identique au site actuel), commun à tous les modèles.
+   Chargé en dernier : les couleurs du logo ne suivent pas la palette du modèle. */
+.brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; font: inherit; letter-spacing: normal; text-decoration: none; }
+.brand .brand__mark { width: 44px; height: 44px; flex: none; border-radius: 0; display: block; }
+.brand__txt { display: block; text-align: left; }
+.brand__name { display: block; font: 800 19px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .18em; }
+.brand__tag { display: block; margin-top: 6px; font: 600 9.5px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; opacity: .62; }
+@media (max-width: 420px) { .brand__tag { display: none; } .brand .brand__mark { width: 40px; height: 40px; } .brand__name { font-size: 17px; } }

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèle P · Profondeur — MAESTRIA (proposition)</title>
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add("js");setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove("js")},4000)</script>
+<link rel="icon" type="image/svg+xml" href="img/favicon-cacao.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>:root{--dark:#141428;--light:#F4F2FA;--accent:#A99BE6;--head:'Outfit',system-ui,sans-serif;--body:'Outfit',system-ui,sans-serif;--hw:200}</style>
+<link rel="stylesheet" href="css/modeles-anim.css?v=4">
+<link rel="stylesheet" href="css/modeles-gsap.css?v=3">
+<link rel="stylesheet" href="css/modeles-gsap2.css?v=2">
+<link rel="stylesheet" href="css/popup.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/logo.css?v=1">
+</head>
+<body class="p-p">
+<div class="prog" aria-hidden="true"></div>
+<nav class="switch" aria-label="Choisir un modèle"><span>Modèle</span><a href="modeles.html">Tous les modèles</a><a href="modele-a.html">A · Lumière</a><a href="modele-b.html">B · Velours</a><a href="modele-c.html">C · Nuit cacao</a><a href="modele-d.html">D · Institut</a><a href="modele-e.html">E · Sauge</a><a href="modele-f.html">F · Maison</a><a href="modele-g.html">G · Galerie</a><a href="modele-h.html">H · Nocturne</a><a href="modele-i.html">I · Horizon</a><a href="modele-j.html">J · Atelier</a><a href="modele-k.html">K · Pastel</a><a href="modele-l.html">L · Prisme ✦</a><a href="modele-m.html">M · Velours nuit ✦</a><a href="modele-n.html">N · Lumière 3D ✦</a><a href="modele-o.html">O · Sillage ✦</a><a href="modele-p.html" aria-current=page>P · Profondeur ✦</a><a href="modele-q.html">Q · Aquarelle ✦</a><a href="modele-r.html">R · Ivoire ●</a><a href="modele-s.html">S · Cacao doux ●</a><a href="modele-t.html">T · Clairière ●</a></nav>
+<nav class="switch switch--pal" aria-label="Choisir les couleurs"><span>Couleurs</span><button data-pal="minuit-lavande"><i style="background:#141428"></i><i style="background:#A99BE6"></i><i style="background:#F4F2FA"></i>Minuit & lavande</button><button data-pal="ocean-sable"><i style="background:#0F2A3A"></i><i style="background:#E6B98A"></i><i style="background:#F7F3EC"></i>Océan & sable</button><button data-pal="vert-pistache"><i style="background:#14261E"></i><i style="background:#B5CF7A"></i><i style="background:#F3F5EE"></i>Vert & pistache</button></nav>
+<header class="top"><div class="wrap top__bar"><a class="brand" href="index.html" aria-label="MAESTRIA, accueil"><svg class="brand__mark" viewBox="0 0 1850 1850" aria-hidden="true">
+      <defs><linearGradient id="or-cacao" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="79.86" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#AF8727"/><stop offset=".18" stop-color="#F6EE89"/><stop offset=".37" stop-color="#EDC968"/><stop offset="1" stop-color="#EDC968"/></linearGradient></defs><rect width="1850" height="1850" rx="150" fill="#3A200F"/><path transform="translate(351 288)" fill="url(#or-cacao)" d="M4 0 0 1 0 1274 0 1275 30 1275 29 1 29 0ZM83 0 80 1 80 1274 80 1275 110 1275 109 1 109 0ZM163 0 160 1 160 1274 160 1275 189 1275 189 1 189 0ZM239 132 239 1274 239 1275 269 1275 269 133 269 132ZM319 243 319 1274 319 1275 325 1275 349 1223 349 244 349 243ZM403 339 399 340 399 1109 399 1110 400 1110 429 1047 429 340 429 339ZM428 1162 399 1227 399 1274 399 1275 429 1275 429 1163 429 1162ZM479 410 479 934 479 935 480 935 509 872 509 411 509 410ZM508 984 479 1049 479 1101 479 1102 509 1102 509 985 509 984ZM479 1144 479 1274 479 1275 509 1275 509 1145 509 1144ZM563 771 559 772 559 1101 559 1102 589 1102 588 772 588 771ZM559 1144 559 1274 559 1275 589 1275 589 1145 589 1144ZM639 410 639 873 668 935 668 936 669 936 669 411 669 410ZM639 987 639 1101 639 1102 669 1102 669 1052 640 988 640 987ZM639 1144 639 1274 639 1275 669 1275 669 1145 669 1144ZM722 339 719 340 719 1048 747 1109 747 1110 748 1110 748 340 748 339ZM719 1165 719 1274 719 1275 748 1275 748 1229 720 1166 720 1165ZM799 243 798 1220 823 1274 823 1275 828 1275 828 244 828 243ZM878 132 878 1274 878 1275 908 1275 908 133 908 132ZM962 0 958 1 958 1274 958 1275 988 1275 988 1 988 0ZM1042 0 1038 1 1038 1274 1038 1275 1068 1275 1067 1 1067 0ZM1122 0 1118 1 1118 1274 1118 1275 1148 1275 1147 1 1147 0Z"/></svg><span class="brand__txt"><span class="brand__name">MAESTRIA</span><span class="brand__tag">L’expertise en culture de service</span></span></a><nav class="nav"><a href="cabinet.html">Le cabinet</a><a href="fondatrice.html">La fondatrice</a><a href="formations.html">Formations</a><a href="conseil.html">Conseil</a><a href="contact.html">Contact</a></nav><a class="btn btn--sm" href="#rdv" data-open>Rendez-vous<i aria-hidden="true"></i></a></div></header>
+<main>
+<section class="p-hero p-dark">
+  <div class="p-scene" aria-hidden="true"><div class="p-tilt"><div class="p-ring"><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1573879404555-3f82d0582798?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1653566031587-74f7d86a2e71?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1631131431211-4f768d89087d?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1758519288905-38b7b00c1023?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1573496799515-eebbb63814f2?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1655720357872-ce227e4164ba?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1573164574511-73c773193279?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div><div class="p-c3"><div class="f"><img src="https://images.unsplash.com/photo-1752757026671-4c91969e9347?auto=format&fit=crop&w=500&q=80" alt=""></div><div class="b"></div></div></div></div></div>
+  <div class="p-hero__veil"></div>
+  <div class="p-hero__txt">
+    <h1 data-split="chars" data-delay=".3">Donner du relief<br>au <em>service</em></h1>
+    <p data-fade data-delay=".8">Conseil, formation et accompagnement en culture de service pour les organisations de Côte d’Ivoire, à Abidjan ou en visio.</p>
+    <div data-fade data-delay=".95"><a class="btn " href="#rdv" data-open>Prendre rendez-vous<i aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="p-sec p-intro"><div class="wrap p-intro__grid">
+  <p class="big" data-split="blur">La qualité du service ne dépend pas d’abord des procédures. Elle commence par <em>la manière d’être</em>.</p>
+  <div class="p-facts" data-fade><div><b data-count="22">22</b><span>formations</span></div><div><b data-count="5">5</b><span>pôles d’expertise</span></div><div><b data-count="6">6</b><span>prestations de conseil</span></div><div><b data-count="3">3</b><span>formats d’accompagnement</span></div></div>
+</div></section>
+
+<section class="p-tunnel p-dark">
+  <div class="p-tunnel__head"><h2>Avancez dans <em>nos cinq pôles</em></h2></div>
+  <div class="p-tun"><article class="p-tc"><figure><img src="https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=80" alt=""></figure><div><small>Pôle 1 sur 5</small><h3>Culture de service</h3><p>Le socle fondateur : valeurs humaines, posture de service et comportements responsables.</p><a class="ul" href="formations.html#pole-0">Voir les formations du pôle</a></div></article><article class="p-tc"><figure><img src="https://images.unsplash.com/photo-1573879404555-3f82d0582798?auto=format&fit=crop&w=900&q=80" alt=""></figure><div><small>Pôle 2 sur 5</small><h3>Expérience client et hospitalité</h3><p>Concevoir, délivrer et améliorer des expériences client de qualité.</p><a class="ul" href="formations.html#pole-1">Voir les formations du pôle</a></div></article><article class="p-tc"><figure><img src="https://images.unsplash.com/photo-1653566031587-74f7d86a2e71?auto=format&fit=crop&w=900&q=80" alt=""></figure><div><small>Pôle 3 sur 5</small><h3>Management et leadership</h3><p>Faire progresser les équipes avec exigence et humanité.</p><a class="ul" href="formations.html#pole-2">Voir les formations du pôle</a></div></article><article class="p-tc"><figure><img src="https://images.unsplash.com/photo-1631131431211-4f768d89087d?auto=format&fit=crop&w=900&q=80" alt=""></figure><div><small>Pôle 4 sur 5</small><h3>Développement humain</h3><p>Renforcer la posture, les compétences relationnelles et le potentiel.</p><a class="ul" href="formations.html#pole-3">Voir les formations du pôle</a></div></article><article class="p-tc"><figure><img src="https://images.unsplash.com/photo-1758519288905-38b7b00c1023?auto=format&fit=crop&w=900&q=80" alt=""></figure><div><small>Pôle 5 sur 5</small><h3>Développement commercial</h3><p>Développer les ventes et la performance des activités de service.</p><a class="ul" href="formations.html#pole-4">Voir les formations du pôle</a></div></article></div>
+  <div class="p-tunnel__bar" aria-hidden="true"><i></i></div>
+</section>
+
+<section class="p-sec"><div class="wrap">
+  <div class="p-head"><h2 data-split>Trois formats <em>pour avancer</em></h2><p data-fade>Chaque format couvre une partie de notre démarche en cinq temps.</p></div>
+  <div class="p-fmts"><article class="p-flip"><div class="fr"><span class="k">Ponctuel</span><h3>MAESTRIA Diagnostic</h3><p>Une photographie structurée de la situation, des points forts, des écarts et des priorités.</p><div class="p-track" aria-hidden="true"><i class=on></i><i class=on></i><i></i><i></i><i></i></div><p class="cv">Comprendre, puis diagnostiquer</p><ul><li>Audit de la culture de service</li><li>Diagnostic de l’expérience client</li><li>Diagnostic organisationnel et managérial</li></ul></div><div class="bk" aria-hidden="true"><span class="k">Ponctuel</span><b>MAESTRIA Diagnostic</b></div></article><article class="p-flip"><div class="fr"><span class="k">Projet</span><h3>MAESTRIA Transformation</h3><p>Un plan d’action accompagné, avec mobilisation des équipes et suivi des progrès.</p><div class="p-track" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></div><p class="cv">Les cinq temps, de Comprendre à Mesurer</p><ul><li>Diagnostic adapté au besoin</li><li>Conseil stratégique et plan de transformation</li><li>Accompagnement opérationnel</li><li>Évaluation des progrès</li></ul></div><div class="bk" aria-hidden="true"><span class="k">Projet</span><b>MAESTRIA Transformation</b></div></article><article class="p-flip"><div class="fr"><span class="k">Dans la durée</span><h3>Partenaire de progrès</h3><p>Un accompagnement périodique pour soutenir la continuité, l’évaluation et l’amélioration.</p><div class="p-track" aria-hidden="true"><i></i><i></i><i></i><i class=on></i><i class=on></i></div><p class="cv">Accompagner, puis mesurer et consolider</p><ul><li>Accompagnement opérationnel</li><li>Évaluation et amélioration continue</li></ul></div><div class="bk" aria-hidden="true"><span class="k">Dans la durée</span><b>Partenaire de progrès</b></div></article></div>
+</div></section>
+
+<section class="p-sec" style="padding-top:20px"><div class="wrap">
+  <div class="p-head"><h2 data-split>Cinq temps, <em>un seul fil</em></h2><p data-fade>Du premier échange à la consolidation des progrès.</p></div>
+  <ol class="p-meth__row"><span class="p-meth__line"><i></i></span><li><b>Comprendre</b><span>Le contexte, les enjeux et les attentes.</span></li><li><b>Diagnostiquer</b><span>Les forces, les écarts et les priorités.</span></li><li><b>Concevoir</b><span>Des solutions et un plan adaptés.</span></li><li><b>Accompagner</b><span>La mise en œuvre sur le terrain.</span></li><li><b>Mesurer et consolider</b><span>Les progrès et les ajustements.</span></li></ol>
+</div></section>
+
+<section class="p-sec" style="padding-top:40px"><div class="wrap p-found__grid">
+  <div class="p-tiltcard"><div><img src="img/fondatrice-1.jpg" alt="Aimée Josiane Benie, fondatrice de MAESTRIA"></div></div>
+  <div class="p-found"><blockquote data-split>« La performance ne se décrète pas : elle se construit. »</blockquote><p data-fade>Aimée Josiane Benie, fondatrice. Directrice d’hôtel et enseignante à Vatel Côte d’Ivoire.</p><div data-fade><a class="btn " href="fondatrice.html">Son parcours<i aria-hidden="true"></i></a></div></div>
+</div></section>
+
+<section class="p-end p-dark">
+  <h2 data-split>Parlons de<br><em>votre projet</em></h2>
+  <p data-fade>Un projet de formation, un diagnostic ou une simple question : à Abidjan ou en visio.</p>
+  <div data-fade><a class="btn " href="#rdv" data-open>Prendre rendez-vous<i aria-hidden="true"></i></a></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot__grid">
+    <div><a class="brand" href="index.html" aria-label="MAESTRIA, accueil"><svg class="brand__mark" viewBox="0 0 1850 1850" aria-hidden="true">
+      <defs><linearGradient id="or-cacao" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="79.86" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#AF8727"/><stop offset=".18" stop-color="#F6EE89"/><stop offset=".37" stop-color="#EDC968"/><stop offset="1" stop-color="#EDC968"/></linearGradient></defs><rect width="1850" height="1850" rx="150" fill="#3A200F"/><path transform="translate(351 288)" fill="url(#or-cacao)" d="M4 0 0 1 0 1274 0 1275 30 1275 29 1 29 0ZM83 0 80 1 80 1274 80 1275 110 1275 109 1 109 0ZM163 0 160 1 160 1274 160 1275 189 1275 189 1 189 0ZM239 132 239 1274 239 1275 269 1275 269 133 269 132ZM319 243 319 1274 319 1275 325 1275 349 1223 349 244 349 243ZM403 339 399 340 399 1109 399 1110 400 1110 429 1047 429 340 429 339ZM428 1162 399 1227 399 1274 399 1275 429 1275 429 1163 429 1162ZM479 410 479 934 479 935 480 935 509 872 509 411 509 410ZM508 984 479 1049 479 1101 479 1102 509 1102 509 985 509 984ZM479 1144 479 1274 479 1275 509 1275 509 1145 509 1144ZM563 771 559 772 559 1101 559 1102 589 1102 588 772 588 771ZM559 1144 559 1274 559 1275 589 1275 589 1145 589 1144ZM639 410 639 873 668 935 668 936 669 936 669 411 669 410ZM639 987 639 1101 639 1102 669 1102 669 1052 640 988 640 987ZM639 1144 639 1274 639 1275 669 1275 669 1145 669 1144ZM722 339 719 340 719 1048 747 1109 747 1110 748 1110 748 340 748 339ZM719 1165 719 1274 719 1275 748 1275 748 1229 720 1166 720 1165ZM799 243 798 1220 823 1274 823 1275 828 1275 828 244 828 243ZM878 132 878 1274 878 1275 908 1275 908 133 908 132ZM962 0 958 1 958 1274 958 1275 988 1275 988 1 988 0ZM1042 0 1038 1 1038 1274 1038 1275 1068 1275 1067 1 1067 0ZM1122 0 1118 1 1118 1274 1118 1275 1148 1275 1147 1 1147 0Z"/></svg><span class="brand__txt"><span class="brand__name">MAESTRIA</span><span class="brand__tag">L’expertise en culture de service</span></span></a><p>Conseil, formation et accompagnement en culture de service.</p></div>
+    <div><h4>Le cabinet</h4><ul><li><a class="ul" href="cabinet.html">Qui sommes-nous</a></li><li><a class="ul" href="fondatrice.html">La fondatrice</a></li><li><a class="ul" href="conseil.html">Conseil</a></li><li><a class="ul" href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Formations</h4><ul><li><a class="ul" href="formations.html#pole-0">Culture de service</a></li><li><a class="ul" href="formations.html#pole-1">Expérience client et hospitalité</a></li><li><a class="ul" href="formations.html#pole-2">Management et leadership</a></li><li><a class="ul" href="formations.html#pole-3">Développement humain</a></li><li><a class="ul" href="formations.html#pole-4">Développement commercial</a></li></ul></div>
+    <div><h4>Nous joindre</h4><ul><li>Abidjan, Côte d’Ivoire</li><li>En présentiel ou en visio</li><li><a class="ul" href="#rdv" data-open>Prendre rendez-vous</a></li></ul></div>
+  </div>
+  <div class="foot__bot"><span>© 2026 MAESTRIA</span><span>Culture de service · Côte d’Ivoire</span></div>
+</div></footer>
+<div class="modal" id="rdv" role="dialog" aria-modal="true" aria-labelledby="rdv-t" hidden>
+  <div class="modal__box">
+    <div class="modal__top"><span class="modal__eb"><i></i>Parlons de votre projet</span><span class="modal__tag"><i></i>Abidjan ou en visio</span>
+      <button class="modal__x" data-close aria-label="Fermer">×</button></div>
+    <h2 id="rdv-t">Comment pouvons-nous vous aider ?</h2>
+    <p class="modal__lead">Formation, conseil ou accompagnement : choisissez la façon d’échanger qui vous convient.</p>
+    <ul class="opts">
+      <li class="opt is-hi"><span class="opt__n">01</span><div><b>Un rendez-vous ou un appel</b><span>30 minutes pour comprendre votre besoin, à Abidjan ou en visio.</span></div><a class="pill pill--fill" href="contact.html?sujet=rendez-vous">Réserver</a></li>
+      <li class="opt"><span class="opt__n">02</span><div><b>Demander un devis de formation</b><span>Choisissez une formation, nous vous proposons une offre adaptée.</span></div><a class="pill" href="formations.html">Demander</a></li>
+      <li class="opt"><span class="opt__n">03</span><div><b>Écrire un message</b><span>Une question, un projet : nous vous répondons.</span></div><a class="pill" href="contact.html">Écrire</a></li>
+    </ul>
+    <p class="modal__foot"><b>22 formations</b> réparties en 5 pôles d’expertise. <a href="formations.html">Voir le catalogue</a></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+const PAL = {"minuit-lavande": ["#141428", "#F4F2FA", "#A99BE6"], "ocean-sable": ["#0F2A3A", "#F7F3EC", "#E6B98A"], "vert-pistache": ["#14261E", "#F3F5EE", "#B5CF7A"]}, KEY = "maestria-pal-p";
+const setPal = k => { const p = PAL[k]; if (!p) return; const r = document.documentElement.style;
+  r.setProperty("--dark", p[0]); r.setProperty("--light", p[1]); r.setProperty("--accent", p[2]);
+  document.querySelectorAll("[data-pal]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pal === k)); localStorage.setItem(KEY, k); };
+document.querySelectorAll("[data-pal]").forEach(b => b.addEventListener("click", () => setPal(b.dataset.pal)));
+setPal(new URLSearchParams(location.search).get("couleurs") || localStorage.getItem(KEY) || "minuit-lavande");
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const mm = gsap.matchMedia();
+/* Défilement fluide (Lenis) synchronisé avec ScrollTrigger */
+let lenis = null;
+if (!reduce && window.Lenis) { lenis = new Lenis({ lerp: .085, wheelMultiplier: .95 }); lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+window.__lenis = lenis;
+document.querySelectorAll('a[href^="#"]:not([data-open])').forEach(a => a.addEventListener("click", e => {
+  const t = document.querySelector(a.getAttribute("href")); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t) : t.scrollIntoView(); }));
+const hdr = document.querySelector(".top");
+ScrollTrigger.create({ start: 60, end: "max", onToggle: s => hdr && hdr.classList.toggle("sc", s.isActive) });
+gsap.to(".prog", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .2 } });
+
+if (reduce) gsap.set("[data-split],[data-fade]", { visibility: "visible" });
+else {
+  /* Textes : lignes masquées, lettres, mots flous */
+  document.querySelectorAll("[data-split]").forEach(el => {
+    const kind = el.dataset.split, d = +el.dataset.delay || 0, st = { trigger: el, start: "top 87%" };
+    const cfg = { type: kind === "chars" ? "lines,words,chars" : "lines,words", autoSplit: true, onSplit(self) {
+      gsap.set(el, { visibility: "visible" });
+      if (kind === "chars") return gsap.from(self.chars, { yPercent: 115, rotate: 8, duration: 1.3, ease: "expo.out", stagger: .022, delay: d, scrollTrigger: st });
+      if (kind === "blur") return gsap.from(self.words, { opacity: 0, filter: "blur(14px)", y: 18, duration: 1.2, ease: "power3.out", stagger: .045, delay: d, scrollTrigger: st });
+      return gsap.from(self.lines, { yPercent: 112, duration: 1.25, ease: "expo.out", stagger: .1, delay: d, scrollTrigger: st });
+    } };
+    if (kind !== "blur") cfg.mask = "lines";
+    SplitText.create(el, cfg);
+  });
+  document.querySelectorAll("[data-fade]").forEach(el => gsap.fromTo(el, { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: 1.2, ease: "power3.out", delay: +el.dataset.delay || 0, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  /* Images : ouverture d’un cadre arrondi + zoom arrière */
+  document.querySelectorAll("[data-reveal]").forEach(el => { const img = el.querySelector("img"), r = el.dataset.reveal || "30px";
+    gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%" } })
+      .fromTo(el, { clipPath: `inset(16% 14% 16% 14% round ${r})` }, { clipPath: `inset(0% 0% 0% 0% round ${r})`, duration: 1.7, ease: "expo.out" })
+      .fromTo(img, { scale: 1.4 }, { scale: 1, duration: 2, ease: "expo.out" }, 0); });
+  /* Parallaxe interne */
+  document.querySelectorAll("[data-par]").forEach(el => gsap.fromTo(el, { yPercent: -+el.dataset.par }, { yPercent: +el.dataset.par, ease: "none",
+    scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
+  /* Chiffres réels qui défilent */
+  document.querySelectorAll("[data-count]").forEach(el => { const o = { v: 0 };
+    gsap.to(o, { v: +el.dataset.count, duration: 2.2, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" }, onUpdate: () => el.textContent = Math.round(o.v) }); });
+}
+/* Micro-interaction : boutons aimantés */
+if (fine && !reduce) document.querySelectorAll(".btn, .mag").forEach(b => {
+  const xTo = gsap.quickTo(b, "x", { duration: .6, ease: "power3" }), yTo = gsap.quickTo(b, "y", { duration: .6, ease: "power3" });
+  b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .28); yTo((e.clientY - r.top - r.height / 2) * .4); });
+  b.addEventListener("mouseleave", () => { xTo(0); yTo(0); }); });
+/* Popup */
+const m = document.getElementById("rdv"); let last;
+const open = e => { e && e.preventDefault(); last = e && e.currentTarget; m.hidden = false; lenis && lenis.stop(); requestAnimationFrame(() => m.classList.add("on")); document.body.style.overflow = "hidden"; m.querySelector(".pill").focus(); };
+const close = () => { m.classList.remove("on"); document.body.style.overflow = ""; lenis && lenis.start(); setTimeout(() => m.hidden = true, 250); last && last.focus(); };
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", open));
+m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) close(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) close(); });
+
+/* Anneau de photos en 3D */
+const c3 = gsap.utils.toArray(".p-c3");
+const placeRing = () => { const R = innerWidth < 900 ? 240 : 520; c3.forEach((c, i) => c.style.transform = `rotateY(${i * 360 / c3.length}deg) translateZ(${R}px)`); };
+placeRing(); addEventListener("resize", placeRing);
+/* Tunnel des pôles */
+const tcs = gsap.utils.toArray(".p-tc"), tunSt = { p: 0 }, bar = document.querySelector(".p-tunnel__bar i");
+const drawT = () => { const mob = innerWidth < 900, D = mob ? 760 : 1150, pos = tunSt.p * (tcs.length - 1);
+  tcs.forEach((c, i) => { const d = i - pos, side = mob ? 0 : (i % 2 ? 1 : -1);
+    gsap.set(c, { xPercent: -50, yPercent: -50, x: d > 0 ? side * Math.min(d, 2) * innerWidth * .13 : 0, y: d > 0 ? -Math.min(d, 2) * 30 : 0, z: d < 0 ? -d * D * .55 : -d * D,
+      rotationY: d > 0 ? -side * Math.min(d, 1) * 12 : 0, opacity: d < 0 ? Math.max(0, 1 + d * 4.5) : Math.max(0, 1 - d * .34), pointerEvents: Math.abs(d) < .5 ? "auto" : "none" }); });
+  bar && gsap.set(bar, { scaleX: tunSt.p }); };
+if (!reduce) {
+  drawT(); addEventListener("resize", drawT);
+  gsap.to(".p-ring", { rotationY: -360, duration: 80, ease: "none", repeat: -1 });
+  gsap.from(".p-c3 > *", { opacity: 0, duration: 1.6, stagger: .05, ease: "power2.out", delay: .2 });
+  gsap.fromTo(".p-scene", { rotationX: -8, scale: .9 }, { rotationX: 30, y: () => innerHeight * .14, scale: 1.6, ease: "none", scrollTrigger: { trigger: ".p-hero", start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
+  gsap.from(".p-tilt", { scale: .4, duration: 2.2, ease: "expo.out" });
+  gsap.to(".p-hero__txt", { y: -100, opacity: 0, ease: "none", scrollTrigger: { trigger: ".p-hero", start: "top top", end: "65% top", scrub: true } });
+  if (fine) { const ry = gsap.quickTo(".p-tilt", "rotationY", { duration: 1.4, ease: "power3" }), rx = gsap.quickTo(".p-tilt", "rotationX", { duration: 1.4, ease: "power3" });
+    document.querySelector(".p-hero").addEventListener("mousemove", e => { ry((e.clientX / innerWidth - .5) * 18); rx(-(e.clientY / innerHeight - .5) * 10); }); }
+  /* Moment fort : on avance dans le tunnel, pôle après pôle */
+  gsap.to(tunSt, { p: 1, ease: "none", onUpdate: drawT, scrollTrigger: { trigger: ".p-tunnel", start: "top top", end: "+=460%", pin: true, scrub: .8 } });
+  /* Formats : les cartes se retournent */
+  gsap.utils.toArray(".p-flip").forEach((f, i) => gsap.fromTo(f, { rotationY: 180 }, { rotationY: 0, ease: "power2.inOut",
+    scrollTrigger: { trigger: ".p-fmts", start: () => innerWidth < 900 ? "top+=" + f.offsetTop + " 88%" : `top ${92 - i * 9}%`, end: () => innerWidth < 900 ? "top+=" + f.offsetTop + " 40%" : `top ${40 - i * 9}%`, scrub: .6, invalidateOnRefresh: true } }));
+  /* Méthode */
+  mm.add("(min-width: 901px)", () => {
+    gsap.to(".p-meth__line i", { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".p-meth__row", start: "top 78%", end: "top 30%", scrub: true } });
+    gsap.utils.toArray(".p-meth__row li").forEach((li, i) => ScrollTrigger.create({ trigger: ".p-meth__row", start: `top ${78 - i * 12}%`, toggleClass: { targets: li, className: "on" }, end: "+=100000" }));
+  });
+  mm.add("(max-width: 900px)", () => {
+    gsap.to(".p-meth__line i", { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".p-meth__row", start: "top 70%", end: "bottom 60%", scrub: true } });
+    gsap.utils.toArray(".p-meth__row li").forEach(li => ScrollTrigger.create({ trigger: li, start: "top 68%", toggleClass: { targets: li, className: "on" }, end: "+=100000" }));
+  });
+  /* Portrait : carte inclinable, photo en parallaxe */
+  gsap.fromTo(".p-tiltcard img", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".p-tiltcard", start: "top bottom", end: "bottom top", scrub: true } });
+  if (fine) { const tc = document.querySelector(".p-tiltcard > div"), rx = gsap.quickTo(tc, "rotationX", { duration: .8, ease: "power3" }), ry = gsap.quickTo(tc, "rotationY", { duration: .8, ease: "power3" });
+    tc.addEventListener("mousemove", e => { const r = tc.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 16); rx(-((e.clientY - r.top) / r.height - .5) * 16); });
+    tc.addEventListener("mouseleave", () => { rx(0); ry(0); }); }
+  /* Fin : le panneau sombre s’avance */
+  gsap.fromTo(".p-end", { scale: .84, borderRadius: 120 }, { scale: 1, borderRadius: () => innerWidth < 900 ? 30 : 40, ease: "none", scrollTrigger: { trigger: ".p-end", start: "top bottom", end: "top 30%", scrub: true, invalidateOnRefresh: true } });
+} else document.querySelectorAll(".p-meth__row li").forEach(li => li.classList.add("on"));
+ScrollTrigger.sort();
+
+</script>
+</body>
+</html>
